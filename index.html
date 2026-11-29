@@ -620,10 +620,11 @@
         <div class="card">
           <h3 class="section-title">Mon solde total simulé</h3>
           <div class="stat-value" id="savings-balance">0 FCFA</div>
-          <div class="stat-note"><span id="savings-count">0</span> dépôt(s) fictif(s) enregistré(s)</div>
+          <div class="stat-note"><span id="savings-count">0</span> dépôt(s) fictif(s) confirmé(s)</div>
+          <div class="stat-note"><span id="savings-pending-count">0</span> demande(s) en attente de vérification</div>
         </div>
         <div class="card">
-          <h3 class="section-title">Enregistrer une opération fictive</h3>
+          <h3 class="section-title">Soumettre une demande de dépôt fictive</h3>
           <div class="field">
             <label for="deposit-product">Formule d'épargne</label>
             <select id="deposit-product">
@@ -650,7 +651,7 @@
             <label for="deposit-note">Description (facultatif)</label>
             <input type="text" id="deposit-note" maxlength="120" placeholder="Exemple : Contribution du jour">
           </div>
-          <button class="btn" id="deposit-button">Enregistrer l'opération fictive</button>
+          <button class="btn" id="deposit-button">Soumettre la demande de dépôt</button>
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
         <div class="card">
@@ -735,7 +736,7 @@
       <section class="page" id="history">
         <div class="welcome">
           <h1>Historique des opérations</h1>
-          <p>Retrouvez les versements fictifs effectués dans le prototype.</p>
+          <p>Consultez les demandes de dépôt et les opérations fictives confirmées.</p>
         </div>
 
         <div class="card">
@@ -789,10 +790,11 @@
     return "MP-"+stamp+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
   }
   function productBalance(product) {
-    return state.operations.filter(op=>op.product===product).reduce((sum,op)=>sum+op.amount,0);
+    return state.operations.filter(op=>op.product===product&&op.status==="confirmed").reduce((sum,op)=>sum+op.amount,0);
   }
 
   function openReceipt(operation) {
+    if(operation.status!=="confirmed"){alert("Le reçu sera disponible uniquement après validation administrative.");return;}
     const receiptWindow=window.open("","_blank");
     if(!receiptWindow){alert("Autorisez les fenêtres pop-up pour consulter le reçu, puis réessayez.");return;}
     const safe=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
@@ -845,16 +847,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       const today=new Date().toLocaleDateString("fr-CA");
       if(state.operations.some(op=>op.product==="Compte Mobikisi"&&op.dayKey===today)){alert("Une contribution Mobikisi a déjà été enregistrée aujourd'hui dans cette démonstration.");return;}
     }
-    const confirmedAt=new Date();
-    const maturityDate=product==="Épargne Bloquée"?new Date(confirmedAt.getFullYear()+1,confirmedAt.getMonth(),confirmedAt.getDate()).toLocaleDateString("fr-FR"):null;
-    const operation={amount,product,note:note||"Opération simulée",date:confirmedAt.toLocaleString("fr-FR"),timestamp:confirmedAt.toISOString(),dayKey:confirmedAt.toLocaleDateString("fr-CA"),reference:makeReference(),status:"confirmed",balanceAfter:state.balance+amount,maturityDate};
-    state.balance+=amount;state.operations.unshift(operation);saveState();
+    const requestedAt=new Date();
+    const maturityDate=product==="Épargne Bloquée"?new Date(requestedAt.getFullYear()+1,requestedAt.getMonth(),requestedAt.getDate()).toLocaleDateString("fr-FR"):null;
+    const operation={amount,product,note:note||"Demande de dépôt simulée",date:requestedAt.toLocaleString("fr-FR"),timestamp:requestedAt.toISOString(),dayKey:requestedAt.toLocaleDateString("fr-CA"),reference:makeReference(),status:"pending",submittedAt:requestedAt.toISOString(),balanceAfter:null,maturityDate};
+    state.operations.unshift(operation);saveState();
     depositAmount.value="";noteInput.value="";
     const result=document.getElementById("deposit-result");result.style.display="block";result.replaceChildren();
-    const message=document.createElement("p");message.textContent="Dépôt fictif confirmé : "+money(amount)+" — "+operation.reference;
-    const receiptButton=document.createElement("button");receiptButton.className="btn btn-light";receiptButton.style.marginTop="12px";
-    receiptButton.textContent="Consulter / enregistrer le reçu PDF";receiptButton.addEventListener("click",()=>openReceipt(operation));
-    result.append(message,receiptButton);updateInterface();
+    const message=document.createElement("p");message.textContent="Demande fictive enregistrée : "+money(amount)+" — "+operation.reference+". Statut : en attente de vérification administrative. Le solde n'est pas crédité et aucun reçu définitif n'est émis.";
+    result.append(message);updateInterface();
   });
 
   function todayKey(){return new Date().toLocaleDateString("fr-CA");}
@@ -878,9 +878,9 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(state.withdrawalRequests.some(item=>item.monthKey===monthKey)){
       document.getElementById("simple-withdrawal-result").textContent="Une demande de retrait mensuel a déjà été enregistrée pour ce mois dans la démonstration.";
     } else {
-      const request={monthKey,date:new Date().toLocaleString("fr-FR"),reference:makeReference(),status:"demande fictive"};
+      const request={monthKey,date:new Date().toLocaleString("fr-FR"),reference:makeReference(),status:"pending"};
       state.withdrawalRequests.push(request);saveState();
-      document.getElementById("simple-withdrawal-result").textContent="Demande de retrait mensuel fictive enregistrée : "+request.reference+". Aucun fonds n'est versé.";
+      document.getElementById("simple-withdrawal-result").textContent="Demande de retrait mensuel fictive enregistrée : "+request.reference+". Elle reste locale à cette démonstration et n'est pas encore transmise à MATA-PAY ADMIN. Aucun fonds n'est versé.";
     }
     document.getElementById("simple-withdrawal-result").style.display="block";
   });
@@ -900,23 +900,28 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(!operations.length){container.className="empty";container.textContent="Aucune opération enregistrée.";return;}
     container.className="table-wrap";
     const table=document.createElement("table"),head=document.createElement("tr");
-    ["Date et heure","Formule","Description","Montant","Reçu"].forEach(label=>{const th=document.createElement("th");th.textContent=label;head.appendChild(th);});
+    ["Date et heure","Formule","Description","Montant","Statut","Reçu"].forEach(label=>{const th=document.createElement("th");th.textContent=label;head.appendChild(th);});
     table.appendChild(head);
     operations.forEach(operation=>{
       const row=document.createElement("tr");
-      [operation.date,operation.product||"Épargne Simple",operation.note,"+"+money(operation.amount)].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
-      const cell=document.createElement("td"),button=document.createElement("button");button.className="btn btn-light";button.textContent="Voir le reçu";
-      button.addEventListener("click",()=>openReceipt(operation));cell.appendChild(button);row.appendChild(cell);table.appendChild(row);
+      [operation.date,operation.product||"Épargne Simple",operation.note,"+"+money(operation.amount),operation.status==="confirmed"?"Confirmé — simulation":"En attente de vérification"].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
+      const cell=document.createElement("td");
+      if(operation.status==="confirmed"){const button=document.createElement("button");button.className="btn btn-light";button.textContent="Voir le reçu";button.addEventListener("click",()=>openReceipt(operation));cell.appendChild(button);}
+      else{cell.textContent="Disponible après validation";}
+      row.appendChild(cell);table.appendChild(row);
     });
     container.replaceChildren(table);
   }
 
   function updateInterface() {
-    const count=state.operations.length,balanceText=money(state.balance);
+    const confirmedOperations=state.operations.filter(op=>op.status==="confirmed");
+    const pendingOperations=state.operations.filter(op=>op.status==="pending");
+    const count=confirmedOperations.length,balanceText=money(state.balance);
     document.getElementById("dashboard-balance").textContent=balanceText;
     document.getElementById("dashboard-count").textContent=count;
     document.getElementById("savings-balance").textContent=balanceText;
     document.getElementById("savings-count").textContent=count;
+    document.getElementById("savings-pending-count").textContent=pendingOperations.length;
     document.getElementById("mobikisi-total").textContent=money(productBalance("Compte Mobikisi"));
     document.getElementById("mobikisi-count").textContent=state.operations.filter(op=>op.product==="Compte Mobikisi").length;
     document.getElementById("simple-balance").textContent=money(productBalance("Épargne Simple"));
@@ -934,10 +939,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     try{
       const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(!saved||!Array.isArray(saved.operations))return;
       state.operations=saved.operations.filter(op=>op&&Number.isSafeInteger(op.amount)&&op.amount>0&&typeof op.note==="string"&&typeof op.date==="string")
-        .map(op=>({...op,product:op.product||"Épargne Simple",reference:op.reference||"MP-ANCIEN-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"confirmed"}));
+        .map(op=>({...op,product:op.product||"Épargne Simple",reference:op.reference||"MP-ANCIEN-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:op.status==="pending"?"pending":"confirmed"}));
       state.dailyChecks=Array.isArray(saved.dailyChecks)?saved.dailyChecks:[];
       state.withdrawalRequests=Array.isArray(saved.withdrawalRequests)?saved.withdrawalRequests:[];
-      state.balance=state.operations.reduce((total,op)=>total+op.amount,0);saveState();
+      state.balance=state.operations.filter(op=>op.status==="confirmed").reduce((total,op)=>total+op.amount,0);saveState();
     }catch(error){console.warn("Données locales non récupérables :",error);}
   }
   loadState();updateDepositRule();updateInterface();refreshSavingsTracking();

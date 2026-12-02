@@ -890,7 +890,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           </div>
 
           <button class="btn" type="button" id="credit-button"><span class="button-icon" data-icon="calculator" aria-hidden="true"></span><span>Calculer ma simulation</span></button>
-          <div class="result" id="credit-result"></div>
+          <div class="result" id="credit-result" role="status" aria-live="polite"></div>
         </div>
       </section>
 
@@ -1062,6 +1062,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   }
   loadProfileData();
   document.getElementById("profile-save").addEventListener("click",()=>{
+    const emailField=document.getElementById("profile-email");
+    if(!emailField.checkValidity()){
+      emailField.reportValidity();
+      document.getElementById("profile-save-status").textContent="Vérifiez le format de l’adresse e-mail.";
+      return;
+    }
     const data={};
     profileFields.forEach(key=>{data[key]=document.getElementById("profile-"+key).value.trim();});
     // Conserve aussi le champ historique pour compatibilité avec les anciennes versions.

@@ -1118,9 +1118,17 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("savings-count").textContent=count;
     document.getElementById("mobikisi-total").textContent=money(productBalance("Compte Mobikisi"));
     document.getElementById("mobikisi-count").textContent=state.operations.filter(op=>op.product==="Compte Mobikisi").length;
-    document.getElementById("simple-balance").textContent=money(productBalance("Épargne Simple"));
-    document.getElementById("blocked-balance").textContent=money(productBalance("Épargne Bloquée"));
-    document.getElementById("mobikisi-savings-balance").textContent=money(productBalance("Compte Mobikisi"));
+    // Certains emplacements secondaires peuvent être absents selon la page affichée.
+    // Leur absence ne doit pas interrompre le rafraîchissement du reste de l'interface.
+    const optionalBalances=[
+      ["simple-balance",money(productBalance("Épargne Simple"))],
+      ["blocked-balance",money(productBalance("Épargne Bloquée"))],
+      ["mobikisi-savings-balance",money(productBalance("Compte Mobikisi"))]
+    ];
+    optionalBalances.forEach(([id,value])=>{
+      const element=document.getElementById(id);
+      if(element)element.textContent=value;
+    });
     renderOperations("recent-activity",5);
     renderOperations("mobikisi-history",5,"Compte Mobikisi");
     renderOperations("savings-history",5);

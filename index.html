@@ -488,6 +488,54 @@
         font-size: 23px;
       }
     }
+
+/* MATA-PAY CLIENT — REFONTE VISUELLE */
+:root{--green:#124B35;--green-light:#EAF3ED;--gold:#D9AD45;--gold-light:#FBF4E3;--bg:#F4F7F3;--text:#20352A;--muted:#738177;--border:#E3EAE4;--shadow:0 12px 32px rgba(18,75,53,.075)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);letter-spacing:-.01em}
+.sidebar{background:linear-gradient(180deg,#103F2D 0%,#124B35 62%,#0D3828 100%);padding:30px 17px}
+.brand{font-size:27px;letter-spacing:.4px}.brand small{font-size:9px;letter-spacing:1.8px}
+.menu-label{margin-top:42px;font-weight:700}
+.nav-btn{border-radius:12px;padding:14px 13px;font-weight:550;transition:background .18s,transform .18s}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.14);color:#F2D27F;transform:translateX(2px)}
+.main{background:var(--bg)}
+.topbar{height:78px;padding:0 clamp(18px,4vw,46px);box-shadow:0 2px 12px rgba(20,50,32,.025);position:sticky;top:0;z-index:8}
+.topbar h2{font-size:17px;font-weight:750;color:#183C2B}.user{gap:12px;font-weight:650;color:#234333}
+.avatar{width:42px;height:42px;border:2px solid #F0E2B9;box-shadow:0 3px 10px rgba(18,75,53,.1)}
+.content{max-width:1240px;padding:34px clamp(16px,3vw,38px) 46px}
+.welcome{position:relative;overflow:hidden;padding:30px 32px;border-radius:22px;background:linear-gradient(115deg,#124B35 0%,#1B6849 72%,#267451 100%);color:#fff;margin-bottom:24px;box-shadow:0 15px 34px rgba(18,75,53,.16)}
+.welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-68px;top:-128px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.welcome h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin-bottom:10px;color:#fff;position:relative;z-index:1}
+.welcome p{font-size:14px;color:#E1EEE5;max-width:620px;position:relative;z-index:1}
+.grid{gap:16px;margin-bottom:20px}
+.card{border:1px solid #E5ECE6;border-radius:18px;padding:23px;background:#fff;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{box-shadow:0 15px 34px rgba(18,75,53,.10)}
+.stat-label{font-size:12px;font-weight:650;letter-spacing:.02em}
+.stat-value{font-size:clamp(23px,3vw,29px);letter-spacing:-.04em;margin:12px 0 7px}
+.stat-note{font-size:11px;line-height:1.6}
+.section-title{font-size:16px;font-weight:750;color:#1D3F2D;margin-bottom:18px}
+.actions{gap:12px}.action{border-radius:15px;padding:20px 12px;min-height:112px;font-weight:700;line-height:1.4;transition:all .18s}
+.action:hover{transform:translateY(-3px);border-color:#D9AD45;background:#FFFCF4;box-shadow:0 8px 18px rgba(18,75,53,.07)}
+.action-icon{font-size:25px}
+.field{margin-bottom:18px}.field label{font-size:12px;color:#31483A}
+.field input,.field select{padding:14px 15px;border-radius:11px;border-color:#DDE6DE;background:#FBFCFB;min-height:48px}
+.field input:focus,.field select:focus{border-color:#1C7650;box-shadow:0 0 0 3px rgba(28,118,80,.10)}
+.btn{border-radius:11px;padding:14px 20px;min-height:46px;box-shadow:0 5px 12px rgba(18,75,53,.12);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.btn-light{box-shadow:none;border:1px solid #D8E7DC}
+.notice{border:1px solid #F0E0B5;border-radius:13px;padding:15px 17px;line-height:1.7}
+.mobikisi{border-radius:21px;padding:28px;min-height:225px;box-shadow:0 14px 30px rgba(18,75,53,.18);border:1px solid rgba(255,255,255,.13)}
+.mobikisi h2{font-size:21px}.mobikisi .number{font-size:18px;font-weight:700}
+.result{border:1px solid #D8E8DC;border-radius:13px}
+.table-wrap{border:1px solid var(--border);border-radius:13px}
+table{min-width:560px;background:#fff}th{background:#F7FAF7;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+td{font-size:12px}tr:last-child td{border-bottom:0}
+.empty{border:1px dashed #DCE6DE;border-radius:13px;background:#FAFCFA}
+.mobile-nav{height:72px;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 24px rgba(20,50,32,.07);border-top:1px solid #E4EBE5}
+.mobile-nav button{min-width:54px;font-weight:600;gap:4px}.mobile-nav button.active{color:var(--green)}.mobile-nav span{font-size:20px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(217,173,69,.45);outline-offset:2px}
+@media(max-width:850px){.main{padding-bottom:82px}.topbar{height:66px}.content{padding:20px 15px 30px}.welcome{padding:24px 21px;border-radius:19px;margin-bottom:18px}.grid{gap:11px}.card{padding:18px;border-radius:16px;margin-bottom:14px}.actions{gap:9px}.action{min-height:100px;padding:15px 8px;font-size:12px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.grid .card{padding:16px 14px}.grid .stat-value{font-size:21px;overflow-wrap:anywhere}.form-grid{grid-template-columns:1fr}.welcome h1{font-size:23px}.welcome p{font-size:13px}.mobikisi{min-height:205px;padding:23px}.btn{width:100%}.mobile-nav button{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
   </style>
 </head>
 
@@ -520,7 +568,7 @@
       <h2 id="page-title">Tableau de bord</h2>
       <div class="user">
         <div class="avatar">M</div>
-        <span>Mon espace</span>
+        <span>Mon compte</span>
       </div>
     </header>
 
@@ -529,8 +577,8 @@
       <!-- TABLEAU DE BORD -->
       <section class="page active" id="dashboard">
         <div class="welcome">
-          <h1>Bienvenue chez MATA PAY</h1>
-          <p>Votre épargne, vos projets et votre avenir commencent ici.</p>
+          <h1>Bienvenue dans votre espace MATA-PAY</h1>
+          <p>Suivez votre épargne, préparez vos projets et retrouvez vos services en toute simplicité.</p>
         </div>
 
         <div class="grid">
@@ -576,7 +624,7 @@
         </div>
 
         <div class="card">
-          <h3 class="section-title">Activité récente</h3>
+          <h3 class="section-title">Dernières opérations</h3>
           <div id="recent-activity" class="empty">
             Aucune opération pour le moment.
           </div>
@@ -587,7 +635,7 @@
       <section class="page" id="savings">
         <div class="welcome">
           <h1>Mon épargne</h1>
-          <p>Découvrez les trois formules MATA PAY selon les modalités des affiches de référence.</p>
+          <p>Choisissez la formule qui correspond à votre projet et suivez son évolution depuis un seul espace.</p>
         </div>
         <div class="notice">
           Prototype de démonstration : toutes les opérations sont fictives. Aucun argent réel n'est collecté,
@@ -671,7 +719,7 @@
       <section class="page" id="mobikisi">
         <div class="welcome">
           <h1>Carte Mobikisi</h1>
-          <p>Votre support de suivi des versements d'épargne.</p>
+          <p>Retrouvez votre carte de suivi et consultez les contributions enregistrées.</p>
         </div>
 
         <div class="notice">

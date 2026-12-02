@@ -500,7 +500,10 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .main{background:var(--bg)}
 .topbar{height:78px;padding:0 clamp(18px,4vw,46px);box-shadow:0 2px 12px rgba(20,50,32,.025);position:sticky;top:0;z-index:8}
 .topbar h2{font-size:17px;font-weight:750;color:#183C2B}.user{gap:12px;font-weight:650;color:#234333}
-.avatar{width:42px;height:42px;border:2px solid #F0E2B9;box-shadow:0 3px 10px rgba(18,75,53,.1)}
+.avatar{width:68px;height:68px;min-width:68px;border:3px solid #F0E2B9;box-shadow:0 4px 14px rgba(18,75,53,.16);overflow:hidden;font-size:23px}
+    .avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+    .user{gap:14px}
+    @media(max-width:850px){.avatar{width:58px;height:58px;min-width:58px;font-size:20px}}
 .content{max-width:1240px;padding:34px clamp(16px,3vw,38px) 46px}
 .welcome{position:relative;overflow:hidden;padding:30px 32px;border-radius:22px;background:linear-gradient(115deg,#124B35 0%,#1B6849 72%,#267451 100%);color:#fff;margin-bottom:24px;box-shadow:0 15px 34px rgba(18,75,53,.16)}
 .welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-68px;top:-128px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}

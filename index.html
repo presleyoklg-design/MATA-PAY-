@@ -690,27 +690,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="section-title">Accès rapide</h3>
-          <div class="actions">
-            <button class="action" data-go="savings">
-              <span class="action-icon" data-icon="wallet" aria-hidden="true"></span>
-              Épargner
-            </button>
-            <button class="action" data-go="mobikisi">
-              <span class="action-icon" data-icon="credit-card" aria-hidden="true"></span>
-              Mobikisi
-            </button>
-            <button class="action" data-go="credit">
-              <span class="action-icon" data-icon="calculator" aria-hidden="true"></span>
-              Simuler un crédit
-            </button>
-            <button class="action" data-go="history">
-              <span class="action-icon" data-icon="history" aria-hidden="true"></span>
-              Historique
-            </button>
+        <section class="matapay-reference-gallery home-reference-gallery" aria-labelledby="matapay-home-gallery-title">
+          <div class="reference-gallery-heading">
+            <h3 id="matapay-home-gallery-title">Découvrez MATA-PAY</h3>
+            <p>Des solutions d’épargne et des services conçus pour vous accompagner.</p>
           </div>
-        </div>
+          <div class="reference-slideshow matapay-slideshow" id="matapay-home-slideshow" role="group" aria-roledescription="diaporama" aria-label="Diaporama de présentation MATA-PAY" tabindex="0">
+            <div class="reference-slides">
+              <figure class="reference-slide is-active" aria-hidden="false">
+                <img src="assets/images/matapay-reference-representante.jpg" alt="Affiche de présentation MATA-PAY avec une représentante" loading="lazy">
+              </figure>
+              <figure class="reference-slide" aria-hidden="true" inert>
+                <img src="assets/images/matapay-reference-representant.jpg" alt="Affiche de présentation MATA-PAY avec un représentant" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </section>
 
         <div class="card">
           <h3 class="section-title">Dernières opérations</h3>
@@ -737,7 +732,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <h3 id="matapay-reference-title">Découvrez MATA-PAY</h3>
             <p>Les supports visuels de présentation de nos formules et services.</p>
           </div>
-          <div class="reference-slideshow" id="matapay-reference-slideshow" role="group" aria-roledescription="diaporama" aria-label="Affiches de présentation MATA-PAY" tabindex="0">
+          <div class="reference-slideshow matapay-slideshow" id="matapay-reference-slideshow" role="group" aria-roledescription="diaporama" aria-label="Affiches de présentation MATA-PAY" tabindex="0">
             <div class="reference-slides">
               <figure class="reference-slide is-active" aria-hidden="false">
                 <img src="assets/images/matapay-reference-epargne.jpg" alt="Affiche MATA-PAY présentant les formules d'épargne" loading="lazy">
@@ -1317,10 +1312,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   loadState();updateDepositRule();updateInterface();refreshSavingsTracking();
 
-  // Diaporama MATA-PAY : changement automatique toutes les 15 secondes et geste tactile.
-  (() => {
-    const slideshow = document.getElementById("matapay-reference-slideshow");
-    if (!slideshow) return;
+  // Diaporamas MATA-PAY : rotation automatique toutes les 15 secondes et geste tactile.
+  document.querySelectorAll(".matapay-slideshow").forEach(slideshow => {
     const slides = Array.from(slideshow.querySelectorAll(".reference-slide"));
     if (slides.length < 2) return;
     let current = 0, timer = null, startX = 0, startY = 0, pointerActive = false;
@@ -1331,7 +1324,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
         const active = i === current;
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", String(!active));
-        if (active) slide.removeAttribute("inert");
+        if (active) slide.removeAttribute("inert);
         else slide.setAttribute("inert", "");
       });
     }
@@ -1363,7 +1356,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     slideshow.addEventListener("focusout", event => { if (!slideshow.contains(event.relatedTarget)) startAuto(); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopAuto(); else startAuto(); });
     showSlide(0); startAuto();
-  })();
+  });
 
 </script>
 </body>

@@ -537,6 +537,12 @@ td{font-size:12px}tr:last-child td{border-bottom:0}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(217,173,69,.45);outline-offset:2px}
 @media(max-width:850px){.main{padding-bottom:82px}.topbar{height:66px}.content{padding:20px 15px 30px}.welcome{padding:24px 21px;border-radius:19px;margin-bottom:18px}.grid{gap:11px}.card{padding:18px;border-radius:16px;margin-bottom:14px}.actions{gap:9px}.action{min-height:100px;padding:15px 8px;font-size:12px}}
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.grid .card{padding:16px 14px}.grid .stat-value{font-size:21px;overflow-wrap:anywhere}.form-grid{grid-template-columns:1fr}.welcome h1{font-size:23px}.welcome p{font-size:13px}.mobikisi{min-height:205px;padding:23px}.btn{width:100%}.mobile-nav button{font-size:9px}}
+.avatar{cursor:pointer;padding:0;flex:0 0 auto;display:grid;place-items:center;background:var(--gold-light);color:var(--green);border-radius:50%;font-weight:800;line-height:1;transition:transform .18s,border-color .18s}
+.avatar:hover{transform:scale(1.04);border-color:var(--gold)}
+.avatar:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+.user-label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:750}
+.user-label small{font-size:10px;color:var(--muted);font-weight:500}
+@media(max-width:480px){.user{gap:9px}.user-label{font-size:12px}.user-label small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
   </style>
@@ -570,8 +576,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <header class="topbar">
       <h2 id="page-title">Tableau de bord</h2>
       <div class="user">
-        <div class="avatar">M</div>
-        <span>Mon compte</span>
+        <button class="avatar" type="button" id="profile-photo-trigger" aria-label="Ajouter ou modifier la photo de profil" title="Ajouter ou modifier la photo de profil">M</button>
+        <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
+        <span class="user-label">Mon compte<small>Photo de profil</small></span>
       </div>
     </header>
 
@@ -666,7 +673,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           <h3 class="section-title">Modalités des formules</h3>
           <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Simple :</strong> compte ouvert, retrait mensuel et taux de 10 % indiqué sur l'affiche.</p>
           <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Bloquée :</strong> durée d'un an avec pointage journalier.</p>
-          <p style="font-size:13px;line-height:1.8"><strong>Compte Mobikisi :</strong> contribution quotidienne à partir de 300 FCFA, avec les montants de référence de 300, 500 et 1 000 FCFA.</p>
+          <p style="font-size:13px;line-height:1.8"><strong>Compte Mobikisi :</strong> contribution quotidienne à partir de 300 FCFA, avec les options de démonstration de 300, 500, 1 000 et 2 000 FCFA.</p>
         </div>
         <div class="card">
           <h3 class="section-title">Mon solde total simulé</h3>
@@ -689,6 +696,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
               <option value="300">300 FCFA / jour</option>
               <option value="500">500 FCFA / jour</option>
               <option value="1000">1 000 FCFA / jour</option>
+              <option value="2000">2 000 FCFA / jour</option>
             </select>
             <small class="stat-note">Montants de référence repris des affiches.</small>
           </div>
@@ -820,6 +828,57 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </nav>
 
  <script>
+  // PHOTO DE PROFIL — stockage local sur cet appareil (prototype)
+  const profilePhotoTrigger=document.getElementById("profile-photo-trigger");
+  const profilePhotoInput=document.getElementById("profile-photo-input");
+  const PROFILE_PHOTO_KEY="matapay-profile-photo-v1";
+  function applyProfilePhoto(dataUrl){
+    profilePhotoTrigger.replaceChildren();
+    const image=document.createElement("img");
+    image.src=dataUrl;
+    image.alt="Photo de profil";
+    profilePhotoTrigger.appendChild(image);
+  }
+  try{
+    const savedPhoto=localStorage.getItem(PROFILE_PHOTO_KEY);
+    if(savedPhoto)applyProfilePhoto(savedPhoto);
+  }catch(error){console.warn("Photo de profil locale indisponible :",error);}
+  profilePhotoTrigger.addEventListener("click",()=>profilePhotoInput.click());
+  profilePhotoInput.addEventListener("change",()=>{
+    const file=profilePhotoInput.files&&profilePhotoInput.files[0];
+    if(!file)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+      alert("Choisissez une image JPG, PNG ou WEBP.");profilePhotoInput.value="";return;
+    }
+    if(file.size>5*1024*1024){
+      alert("La photo doit peser 5 Mo maximum.");profilePhotoInput.value="";return;
+    }
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const sourceImage=new Image();
+      sourceImage.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(1,400/Math.max(sourceImage.width,sourceImage.height));
+        canvas.width=Math.max(1,Math.round(sourceImage.width*scale));
+        canvas.height=Math.max(1,Math.round(sourceImage.height*scale));
+        const context=canvas.getContext("2d");
+        context.drawImage(sourceImage,0,0,canvas.width,canvas.height);
+        const optimizedPhoto=canvas.toDataURL("image/jpeg",0.78);
+        try{
+          localStorage.setItem(PROFILE_PHOTO_KEY,optimizedPhoto);
+          applyProfilePhoto(optimizedPhoto);
+        }catch(error){
+          alert("Impossible d'enregistrer cette photo sur cet appareil. Essayez une image plus légère.");
+        }
+        profilePhotoInput.value="";
+      };
+      sourceImage.onerror=()=>{alert("Cette image ne peut pas être ouverte.");profilePhotoInput.value="";};
+      sourceImage.src=reader.result;
+    };
+    reader.onerror=()=>{alert("La lecture de la photo a échoué.");profilePhotoInput.value="";};
+    reader.readAsDataURL(file);
+  });
+
   const state = { balance: 0, operations: [], dailyChecks: [], withdrawalRequests: [] };
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique" };
 

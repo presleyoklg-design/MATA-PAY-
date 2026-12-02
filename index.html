@@ -1118,7 +1118,56 @@ body{font-family:Arial,sans-serif;background:#f5f7f4;color:#25352c;padding:20px}
 h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{font-size:30px;color:#124b35;font-weight:bold;margin:25px 0}
 .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e7ece7}.row span{color:#7c8980}.status{color:#124b35;font-weight:bold}
 .note{color:#7c8980;font-size:12px;line-height:1.6;margin-top:24px}button{background:#124b35;color:white;border:0;border-radius:8px;padding:13px 18px;margin-top:20px;font-weight:bold}
-@media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}</style></head><body><main class="receipt">
+@media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}
+/* INTERACTIONS DES ICONES — DESIGN ACTIF MATA-PAY */
+.nav-btn,.mobile-nav button,.action,.btn,.calendar-nav{
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-btn .nav-icon{
+  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
+  display:grid;place-items:center;color:#D8E8DD;
+  background:rgba(255,255,255,.075);
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.nav-btn .nav-icon svg{width:20px;height:20px;stroke-width:1.9}
+.nav-btn:hover .nav-icon,.nav-btn:focus-visible .nav-icon,
+.nav-btn.active .nav-icon{
+  color:#173E2B;background:linear-gradient(145deg,#F7DF9A,#D9AD45);
+  box-shadow:0 4px 13px rgba(217,173,69,.25);
+}
+.nav-btn:active .nav-icon{transform:scale(.92)}
+.mobile-nav button [data-icon]{
+  width:42px;height:32px;display:grid;place-items:center;border-radius:12px;
+  color:#75857A;background:transparent;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.mobile-nav button [data-icon] svg{width:21px;height:21px;stroke-width:1.9}
+.mobile-nav button.active [data-icon],.mobile-nav button:focus-visible [data-icon]{
+  color:#17452F;background:linear-gradient(145deg,#FFF4D5,#F1D27E);
+  box-shadow:0 4px 13px rgba(217,173,69,.24);
+}
+.mobile-nav button:active [data-icon]{transform:scale(.91);background:#E9C15C;color:#173E2B}
+.mobile-nav button.active{color:#17452F}
+.mobile-nav button.active .mobile-label{font-weight:800}
+.action{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.action:active,.action:focus-visible{
+  border-color:#D9AD45;background:#FFFAEB;
+  box-shadow:0 0 0 3px rgba(217,173,69,.18),0 9px 22px rgba(18,75,53,.08);
+}
+.action:active{transform:scale(.98)}
+.action-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;
+  color:#174B35;background:#EDF4EE;transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.action:active .action-icon,.action:focus-visible .action-icon{
+  color:#173E2B;background:linear-gradient(145deg,#FFF1C7,#EBC65F);
+  box-shadow:0 5px 14px rgba(217,173,69,.25);transform:translateY(-1px)
+}
+.btn:active,.calendar-nav:active{transform:translateY(1px) scale(.98);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .nav-btn .nav-icon,.mobile-nav button [data-icon],.action,.action-icon{transition:none}
+}
+
+</style></head><body><main class="receipt">
 <h1>MATA-PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
 <div class="row"><span>Formule</span><strong>${safe(operation.product)}</strong></div><div class="row"><span>Date et heure</span><strong>${safe(operation.date)}</strong></div>${operation.maturityDate?`<div class="row"><span>Échéance indicative (un an)</span><strong>${safe(operation.maturityDate)}</strong></div>`:""}
 <div class="row"><span>Référence unique</span><strong>${safe(operation.reference)}</strong></div><div class="row"><span>Statut</span><strong class="status">Confirmé — simulation</strong></div>

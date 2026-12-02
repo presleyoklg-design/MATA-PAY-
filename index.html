@@ -1324,7 +1324,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
         const active = i === current;
         slide.classList.toggle("is-active", active);
         slide.setAttribute("aria-hidden", String(!active));
-        if (active) slide.removeAttribute("inert);
+        if (active) slide.removeAttribute("inert");
         else slide.setAttribute("inert", "");
       });
     }

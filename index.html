@@ -552,6 +552,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   
     /* Galerie de présentation MATA-PAY — réintégrée sans remplacer l'interface */
     .matapay-reference-gallery{margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--white);box-shadow:var(--shadow)}
+    .welcome-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,38%);align-items:center;gap:22px}
+    .welcome-home-copy{position:relative;z-index:1}
+    .welcome-home-media{position:relative;z-index:1;min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.24);border-radius:15px;background:rgba(255,255,255,.08)}
+    .welcome-home-media img{display:block;width:100%;max-height:250px;object-fit:contain}
+    @media(max-width:620px){.welcome-home{grid-template-columns:1fr;gap:16px}.welcome-home-media{max-width:100%}.welcome-home-media img{max-height:230px}}
     .reference-gallery-heading{margin-bottom:14px}
     .reference-gallery-heading h3{color:var(--green);font-size:19px;margin:3px 0 6px}
     .reference-gallery-heading p{color:var(--muted);font-size:12px;line-height:1.6}
@@ -605,9 +610,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
       <!-- TABLEAU DE BORD -->
       <section class="page active" id="dashboard">
-        <div class="welcome">
-          <h1>Bienvenue dans votre espace MATA-PAY</h1>
-          <p>Suivez votre épargne, préparez vos projets et retrouvez vos services en toute simplicité.</p>
+        <div class="welcome welcome-home">
+          <div class="welcome-home-copy">
+            <h1>Bienvenue dans votre espace MATA-PAY</h1>
+            <p>Suivez votre épargne, préparez vos projets et retrouvez vos services en toute simplicité.</p>
+          </div>
+          <div class="welcome-home-media">
+            <img src="assets/images/matapay-presentation-epargne-pret.jpg" alt="Visuel de présentation des services MATA-PAY" fetchpriority="high">
+          </div>
         </div>
 
         <div class="grid">
@@ -840,7 +850,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <div class="card">
           <h3 class="section-title">Identité</h3>
           <div class="form-grid">
-            <div class="field"><label for="profile-fullname">Nom(s) et prénom(s)</label><input id="profile-fullname" type="text" placeholder="Ex. : De Pathéo"></div>
+            <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Ex. : Okoulonguia-Man"></div>
+            <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Ex. : Presley Dielphy"></div>
             <div class="field"><label for="profile-gender">Profil</label><select id="profile-gender"><option value="">Sélectionner</option><option>Homme</option><option>Femme</option><option>Entreprise</option></select></div>
             <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
             <div class="field"><label for="profile-birthplace">Lieu de naissance</label><input id="profile-birthplace" type="text" placeholder="Ville ou localité"></div>
@@ -966,10 +977,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
   // PROFIL DE DEMONSTRATION — stockage local uniquement
   const PROFILE_DATA_KEY="matapay-profile-data-v1";
-  const profileFields=["fullname","gender","birthdate","birthplace","email","phone","country","city","district","neighborhood"];
+  const profileFields=["surname","firstnames","gender","birthdate","birthplace","email","phone","country","city","district","neighborhood"];
   function loadProfileData(){
     try{
       const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");
+      // Migration transparente de l'ancien champ unique « fullname » vers deux champs.
+      if(!saved.surname&&!saved.firstnames&&typeof saved.fullname==="string"){
+        const parts=saved.fullname.trim().split(/\\s+/);
+        saved.surname=parts.shift()||"";
+        saved.firstnames=parts.join(" ");
+      }
       profileFields.forEach(key=>{const field=document.getElementById("profile-"+key);if(field&&typeof saved[key]==="string")field.value=saved[key];});
     }catch(error){console.warn("Profil local indisponible :",error);}
   }
@@ -977,6 +994,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   document.getElementById("profile-save").addEventListener("click",()=>{
     const data={};
     profileFields.forEach(key=>{data[key]=document.getElementById("profile-"+key).value.trim();});
+    // Conserve aussi le champ historique pour compatibilité avec les anciennes versions.
+    data.fullname=[data.surname,data.firstnames].filter(Boolean).join(" ");
     try{
       localStorage.setItem(PROFILE_DATA_KEY,JSON.stringify(data));
       document.getElementById("profile-save-status").textContent="Informations enregistrées sur cet appareil.";

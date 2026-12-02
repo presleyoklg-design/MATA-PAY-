@@ -135,6 +135,9 @@
     .topbar h2 {
       font-size: 18px;
     }
+    .topbar-brand{display:flex;align-items:center;gap:13px;min-width:0}
+    .brand-logo{width:48px;height:48px;object-fit:contain;flex:0 0 auto;border-radius:10px}
+    @media(max-width:480px){.brand-logo{width:40px;height:40px}.topbar-brand{gap:9px}}
 
     .user {
       display: flex;
@@ -590,7 +593,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
   <main class="main">
     <header class="topbar">
-      <h2 id="page-title">Tableau de bord</h2>
+      <div class="topbar-brand"><img class="brand-logo" src="matapay-logo.png" alt="Logo MATA-PAY"><h2 id="page-title">Tableau de bord</h2></div>
       <div class="user">
         <button class="avatar" type="button" id="profile-photo-trigger" aria-label="Ajouter ou modifier la photo de profil" title="Ajouter ou modifier la photo de profil">M</button>
         <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>

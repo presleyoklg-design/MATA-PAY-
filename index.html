@@ -554,8 +554,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     .matapay-reference-gallery{margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--white);box-shadow:var(--shadow)}
     .welcome-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,38%);align-items:center;gap:22px}
     .welcome-home-copy{position:relative;z-index:1}
-    .welcome-home-media{position:relative;z-index:1;min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.24);border-radius:15px;background:rgba(255,255,255,.08)}
-    .welcome-home-media img{display:block;width:100%;max-height:250px;object-fit:contain}
+    .welcome-home-media{position:relative;z-index:1;min-width:0;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+    .welcome-home-media img{display:block;width:100%;max-height:250px;object-fit:contain;border:0;border-radius:0;box-shadow:none}
     @media(max-width:620px){.welcome-home{grid-template-columns:1fr;gap:16px}.welcome-home-media{max-width:100%}.welcome-home-media img{max-height:230px}}
     .reference-gallery-heading{margin-bottom:14px}
     .reference-gallery-heading h3{color:var(--green);font-size:19px;margin:3px 0 6px}
@@ -612,8 +612,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <section class="page active" id="dashboard">
         <div class="welcome welcome-home">
           <div class="welcome-home-copy">
-            <h1>Bienvenue dans votre espace MATA-PAY</h1>
-            <p>Suivez votre épargne, préparez vos projets et retrouvez vos services en toute simplicité.</p>
+            <h1>Bienvenue chez MATA-PAY</h1>
           </div>
           <div class="welcome-home-media">
             <img src="assets/images/matapay-representante(1).jpg" alt="Photo de bienvenue MATA-PAY avec la représentante" fetchpriority="high">

@@ -721,9 +721,9 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
         <div class="grid">
           <div class="card">
-            <div class="stat-label">Épargne simulée</div>
+            <div class="stat-label">Total des dépôts simulés</div>
             <div class="stat-value" id="dashboard-balance">0 FCFA</div>
-            <div class="stat-note">Total des versements fictifs</div>
+            <div class="stat-note">Toutes les formules confondues</div>
           </div>
 
           <div class="card">
@@ -757,7 +757,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         </section>
 
         <div class="card">
-          <h3 class="section-title">Dernières opérations</h3>
+          <h3 class="section-title">Historique général</h3>
           <div id="recent-activity" class="empty">
             Aucune opération pour le moment.
           </div>
@@ -937,8 +937,8 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
           <div class="field">
             <label for="credit-amount">Montant souhaité (FCFA)</label>
-            <input type="number" id="credit-amount" min="1000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
-            <small class="stat-note" id="credit-help">Montant minimum : 1 000 FCFA. Simulation sans intérêts ni frais.</small>
+            <input type="number" id="credit-amount" min="50000" max="200000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
+            <small class="stat-note" id="credit-help">Montants de référence : de 50 000 à 200 000 FCFA. Les autres conditions sont à confirmer auprès de l'établissement.</small>
           </div>
 
           <div class="field">
@@ -1237,7 +1237,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const daysInMonth=new Date(year,month+1,0).getDate();
     for(let i=0;i<firstDay;i++){const blank=document.createElement("span");blank.setAttribute("aria-hidden","true");calendar.appendChild(blank);}
     for(let day=1;day<=daysInMonth;day++){
-      const date=new Date(year,month,day),key=date.toLocaleDateString("fr-CA"),record=checkinRecordFor(key);
+      const date=new Date(year,month,day),key=localDateKey(date),record=checkinRecordFor(key);
       const button=document.createElement("button");button.type="button";button.className="calendar-day";button.textContent=String(day);
       button.setAttribute("aria-label",new Intl.DateTimeFormat("fr-FR",{dateStyle:"full"}).format(date));
       if(key===selectedCheckinDate)button.classList.add("is-selected");
@@ -1295,8 +1295,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   // SIMULATION DE CRÉDIT EXISTANTE
   document.getElementById("credit-button").addEventListener("click",()=>{
     const amount=Number(document.getElementById("credit-amount").value),duration=Number(document.getElementById("credit-duration").value);
-    if(!Number.isSafeInteger(amount)||amount<1000||!Number.isInteger(duration)||duration<1||duration>60){
-      const output=document.getElementById("credit-result");output.textContent="Saisissez un montant entier d’au moins 1 000 FCFA et une durée comprise entre 1 et 60 mois.";
+    if(!Number.isSafeInteger(amount)||amount<50000||amount>200000||!Number.isInteger(duration)||duration<1||duration>60){
+      const output=document.getElementById("credit-result");output.textContent="Saisissez un montant entier compris entre 50 000 et 200 000 FCFA et une durée comprise entre 1 et 60 mois.";
       output.style.display="block";return;
     }
     const monthly=amount/duration,result=document.getElementById("credit-result");result.replaceChildren();result.style.display="block";

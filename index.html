@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#124B35">
-  <title>MATA PAY | Votre avenir commence ici</title>
+  <meta name="description" content="MATA-PAY — prototype de démonstration pour découvrir les services d’épargne, Mobikisi et de simulation de crédit.">
+  <title>MATA-PAY | Épargne et services financiers</title>
 
   <style>
     :root {
@@ -588,7 +589,30 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     @keyframes referenceFade{from{opacity:.65}to{opacity:1}}
     @media(max-width:420px){.matapay-reference-gallery{padding:13px}.reference-slide img{max-height:560px}}
     @media(prefers-reduced-motion:reduce){.reference-slide.is-active{animation:none}}
-</style>
+/* Finition professionnelle — composants et états interactifs */
+:root{--green:#124B35;--green-dark:#0B3525;--green-light:#EAF3ED;--gold:#D9AD45;--gold-light:#FBF4E3;--bg:#F4F7F4;--text:#20352A;--muted:#738177;--border:#E3EAE4;--shadow:0 10px 28px rgba(18,75,53,.065)}
+body{line-height:1.55}button{-webkit-tap-highlight-color:transparent}button:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.sidebar{width:258px;padding:30px 18px;background:linear-gradient(180deg,#103F2D,#124B35 62%,#0D3828)}.main{width:calc(100% - 258px);margin-left:258px}
+.brand{font-size:25px;letter-spacing:.5px}.menu-label{margin-top:34px;font-weight:750}.nav-btn{min-height:46px;gap:12px;border:1px solid transparent;border-radius:12px;padding:12px 13px;font-size:13px}.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.13);color:#F2D27F}
+.nav-icon{width:19px;height:19px;display:grid;place-items:center;flex:0 0 19px}.nav-icon svg,.action-icon svg,.button-icon svg,.mobile-nav svg,.calendar-nav svg{width:100%;height:100%;display:block}
+.topbar{height:76px;position:sticky;top:0;z-index:12;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}.topbar h2{font-size:16px;letter-spacing:-.02em}
+.content{max-width:1260px;padding:30px clamp(16px,3vw,38px) 48px}.welcome{border-radius:20px}.welcome:not(.welcome-home){padding:25px 28px}.welcome:not(.welcome-home) h1{font-size:clamp(22px,2.6vw,28px)}
+.card{border-radius:17px;box-shadow:0 7px 24px rgba(18,75,53,.045);transition:border-color .18s,box-shadow .18s}.card:hover{border-color:#D8E5DB;box-shadow:0 11px 28px rgba(18,75,53,.075)}
+.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:112px;border-radius:15px;font-weight:700}.action-icon{width:28px;height:28px;color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:11px;font-weight:700;box-shadow:0 5px 13px rgba(18,75,53,.10)}.btn-light{border:1px solid #D8E7DC;box-shadow:none}.button-icon{width:17px;height:17px;display:inline-flex;flex:0 0 17px}
+.field input,.field select{min-height:49px;border-radius:11px}.field small{display:block;margin-top:6px}.result{display:none;overflow-wrap:anywhere}.result p{margin-top:7px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:570px}th,td{vertical-align:middle}td .btn{min-height:38px;padding:9px 12px;font-size:11px;white-space:nowrap}
+.calendar-nav{display:grid;place-items:center}.calendar-nav span{width:18px;height:18px}.calendar-day{font-weight:600;transition:background .15s,border-color .15s}.calendar-day:hover:not(:disabled){background:#EAF3ED;border-color:#BFD5C5}.checkin-detail{border:1px solid #E4ECE5}
+.mobile-nav{padding:6px 5px calc(6px + env(safe-area-inset-bottom));height:calc(68px + env(safe-area-inset-bottom));gap:2px}.mobile-nav button{position:relative;min-width:0;flex:1;min-height:50px;padding:5px 2px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:10px;font-weight:650}.mobile-nav button>span:first-child{width:21px;height:21px;display:grid;place-items:center}.mobile-nav button>span:first-child svg{width:21px;height:21px}.mobile-nav button.active{color:var(--green)}.mobile-nav button.active:before{content:"";position:absolute;top:0;width:30px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}.mobile-label{line-height:1.1}
+.avatar{border:2px solid #EAD9A8;box-shadow:0 3px 10px rgba(18,75,53,.10)}#profile-save-status{display:block;margin-top:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+@media(max-width:950px){.sidebar{width:220px}.main{width:calc(100% - 220px);margin-left:220px}}
+@media(max-width:850px){.sidebar{display:none}.main{width:100%;margin-left:0;padding-bottom:calc(75px + env(safe-area-inset-bottom))}.topbar{height:66px}.content{padding:20px 15px 30px}.welcome:not(.welcome-home){padding:22px 20px}.mobile-nav{display:flex}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{max-width:100%}.topbar-brand{min-width:0}.topbar h2{font-size:14px}.user-label small{display:none}}
+@media(max-width:390px){.grid{gap:9px}.grid .card{padding:14px 12px}.grid .stat-value{font-size:19px}.mobile-nav button{font-size:9px}.content{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page{animation:none}.card,.btn,.action,.nav-btn{transition:none}}
+
+  </style>
 </head>
 
 <body>
@@ -596,18 +620,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
   <aside class="sidebar">
     <div class="brand">
-      MataPay
+      MATA-PAY
       <small>ÉPARGNE & MICROFINANCE</small>
     </div>
 
     <div class="menu-label">MENU PRINCIPAL</div>
 
-    <button class="nav-btn active" data-page="dashboard">⌂ Tableau de bord</button>
-    <button class="nav-btn" data-page="savings">◈ Mon épargne</button>
-    <button class="nav-btn" data-page="mobikisi">▣ Carte Mobikisi</button>
-    <button class="nav-btn" data-page="credit">↗ Simulation crédit</button>
-    <button class="nav-btn" data-page="history">◷ Historique</button>
-    <button class="nav-btn" data-page="account">♙ Mon compte</button>
+    <button class="nav-btn active" type="button" data-page="dashboard" aria-current="page"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span>Tableau de bord</span></button>
+    <button class="nav-btn" type="button" data-page="savings"><span class="nav-icon" data-icon="wallet" aria-hidden="true"></span><span>Mon épargne</span></button>
+    <button class="nav-btn" type="button" data-page="mobikisi"><span class="nav-icon" data-icon="credit-card" aria-hidden="true"></span><span>Carte Mobikisi</span></button>
+    <button class="nav-btn" type="button" data-page="credit"><span class="nav-icon" data-icon="calculator" aria-hidden="true"></span><span>Simulation crédit</span></button>
+    <button class="nav-btn" type="button" data-page="history"><span class="nav-icon" data-icon="history" aria-hidden="true"></span><span>Historique</span></button>
+    <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Mon compte</span></button>
 
     <div class="sidebar-bottom">
       MATA PAY<br>
@@ -663,19 +687,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           <h3 class="section-title">Accès rapide</h3>
           <div class="actions">
             <button class="action" data-go="savings">
-              <div class="action-icon">💰</div>
+              <span class="action-icon" data-icon="wallet" aria-hidden="true"></span>
               Épargner
             </button>
             <button class="action" data-go="mobikisi">
-              <div class="action-icon">▣</div>
+              <span class="action-icon" data-icon="credit-card" aria-hidden="true"></span>
               Mobikisi
             </button>
             <button class="action" data-go="credit">
-              <div class="action-icon">📊</div>
+              <span class="action-icon" data-icon="calculator" aria-hidden="true"></span>
               Simuler un crédit
             </button>
             <button class="action" data-go="history">
-              <div class="action-icon">◷</div>
+              <span class="action-icon" data-icon="history" aria-hidden="true"></span>
               Historique
             </button>
           </div>
@@ -772,13 +796,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <label for="deposit-note">Description (facultatif)</label>
             <input type="text" id="deposit-note" maxlength="120" placeholder="Exemple : Contribution du jour">
           </div>
-          <button class="btn" id="deposit-button">Enregistrer l'opération fictive</button>
+          <button class="btn" type="button" id="deposit-button"><span class="button-icon" data-icon="plus-circle" aria-hidden="true"></span><span>Enregistrer l’opération fictive</span></button>
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
         <div class="card">
           <h3 class="section-title">Épargne Simple — retrait mensuel</h3>
           
-          <button class="btn btn-light" id="simple-withdrawal-button">Simuler une demande de retrait mensuel</button>
+          <button class="btn btn-light" type="button" id="simple-withdrawal-button"><span class="button-icon" data-icon="calendar-clock" aria-hidden="true"></span><span>Simuler une demande de retrait mensuel</span></button>
           <div class="result" id="simple-withdrawal-result" aria-live="polite"></div>
         </div>
         <div class="card">
@@ -786,9 +810,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           
           <div class="checkin-calendar">
             <div class="calendar-heading">
-              <button class="calendar-nav" type="button" id="checkin-prev" aria-label="Mois précédent">‹</button>
+              <button class="calendar-nav" type="button" id="checkin-prev" aria-label="Mois précédent"><span data-icon="chevron-left" aria-hidden="true"></span></button>
               <strong id="checkin-month-label">Mois en cours</strong>
-              <button class="calendar-nav" type="button" id="checkin-next" aria-label="Mois suivant">›</button>
+              <button class="calendar-nav" type="button" id="checkin-next" aria-label="Mois suivant"><span data-icon="chevron-right" aria-hidden="true"></span></button>
             </div>
             <div class="calendar-grid calendar-weekdays" aria-hidden="true">
               <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
@@ -796,7 +820,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <div class="calendar-grid" id="blocked-checkin-calendar" aria-label="Calendrier des pointages"></div>
             <div class="calendar-legend"><span><i class="legend-dot pending"></i> En attente de validation</span><span><i class="legend-dot validated"></i> Validé par l'administration</span></div>
           </div>
-          <button class="btn btn-light" id="blocked-checkin-button">Enregistrer le pointage du jour</button>
+          <button class="btn btn-light" type="button" id="blocked-checkin-button"><span class="button-icon" data-icon="calendar-check" aria-hidden="true"></span><span>Enregistrer le pointage du jour</span></button>
           <div class="stat-note" id="blocked-checkin-status" style="margin-top:10px">Aucun pointage enregistré aujourd'hui.</div>
           <div class="result" id="blocked-checkin-result" aria-live="polite"></div>
           <div class="checkin-detail" id="blocked-checkin-detail" aria-live="polite">Sélectionnez une date pour consulter son détail.</div>
@@ -855,15 +879,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
           <div class="field">
             <label for="credit-amount">Montant souhaité (FCFA)</label>
-            <input type="number" id="credit-amount" min="1000" placeholder="Exemple : 100000">
+            <input type="number" id="credit-amount" min="1000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
+            <small class="stat-note" id="credit-help">Montant minimum : 1 000 FCFA. Simulation sans intérêts ni frais.</small>
           </div>
 
           <div class="field">
             <label for="credit-duration">Durée (mois)</label>
-            <input type="number" id="credit-duration" min="1" max="60" value="12">
+            <input type="number" id="credit-duration" min="1" max="60" step="1" value="12" inputmode="numeric" aria-describedby="credit-duration-help">
+            <small class="stat-note" id="credit-duration-help">Choisissez une durée de 1 à 60 mois.</small>
           </div>
 
-          <button class="btn" id="credit-button">Calculer ma simulation</button>
+          <button class="btn" type="button" id="credit-button"><span class="button-icon" data-icon="calculator" aria-hidden="true"></span><span>Calculer ma simulation</span></button>
           <div class="result" id="credit-result"></div>
         </div>
       </section>
@@ -894,7 +920,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Ex. : Talangaï"></div>
             <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Ex. : Ngamakosso"></div>
           </div>
-          <button class="btn" type="button" id="profile-save">Enregistrer mes informations</button>
+          <button class="btn" type="button" id="profile-save"><span class="button-icon" data-icon="save" aria-hidden="true"></span><span>Enregistrer mes informations</span></button>
           <p id="profile-save-status" class="stat-note" role="status" aria-live="polite">Vos modifications ne sont pas encore enregistrées.</p>
         </div>
       </section>
@@ -918,22 +944,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </div>
 
 <!-- NAVIGATION MOBILE -->
-<nav class="mobile-nav">
-  <button class="active" data-page="dashboard">
-    <span>⌂</span>Accueil
-  </button>
-  <button data-page="savings">
-    <span>◈</span>Épargne
-  </button>
-  <button data-page="mobikisi">
-    <span>▣</span>Mobikisi
-  </button>
-  <button data-page="credit">
-    <span>↗</span>Crédit
-  </button>
-  <button data-page="history">
-    <span>◷</span>Historique
-  </button>
+<nav class="mobile-nav" aria-label="Navigation principale">
+  <button class="active" type="button" data-page="dashboard" aria-current="page"><span data-icon="home" aria-hidden="true"></span><span class="mobile-label">Accueil</span></button>
+  <button type="button" data-page="savings"><span data-icon="wallet" aria-hidden="true"></span><span class="mobile-label">Épargne</span></button>
+  <button type="button" data-page="mobikisi"><span data-icon="credit-card" aria-hidden="true"></span><span class="mobile-label">Mobikisi</span></button>
+  <button type="button" data-page="credit"><span data-icon="calculator" aria-hidden="true"></span><span class="mobile-label">Crédit</span></button>
+  <button type="button" data-page="history"><span data-icon="history" aria-hidden="true"></span><span class="mobile-label">Historique</span></button>
 </nav>
 
  <script>
@@ -989,14 +1005,41 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   });
 
   const state = { balance: 0, operations: [], dailyChecks: [], withdrawalRequests: [] };
+
+  // Icônes SVG locales, cohérentes et indépendantes de tout service externe.
+  const iconPaths = {
+    home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h15a3 3 0 0 1 3 3v2h-5a2 2 0 0 1 0-4h5M17 12h.01"/>',
+    "credit-card":'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h3"/>',
+    calculator:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+    history:'<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+    "user-round":'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    "plus-circle":'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    "calendar-clock":'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M12 13v3l2 1"/>',
+    "calendar-check":'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 14l2 2 5-5"/>',
+    "chevron-left":'<path d="m15 18-6-6 6-6"/>',
+    "chevron-right":'<path d="m9 18 6-6-6-6"/>',
+    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'
+  };
+  document.querySelectorAll("[data-icon]").forEach(node=>{
+    const path=iconPaths[node.dataset.icon];if(!path)return;
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
+    svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+    svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
+  });
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Mon compte" };
 
   function navigate(page) {
-    document.querySelectorAll(".page").forEach(section => section.classList.remove("active"));
-    document.getElementById(page).classList.add("active");
-    document.getElementById("page-title").textContent = titles[page];
-    document.querySelectorAll("[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-    window.scrollTo({top:0,behavior:"smooth"});
+    const target=document.getElementById(page);
+    if(!target||!Object.prototype.hasOwnProperty.call(titles,page))return;
+    document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
+    document.getElementById("page-title").textContent=titles[page];
+    document.querySelectorAll("[data-page]").forEach(button=>{
+      const active=button.dataset.page===page;button.classList.toggle("active",active);
+      if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+    });
+    window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     updateInterface();
   }
   document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
@@ -1032,6 +1075,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   });
 
   function money(amount) { return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)+" FCFA"; }
+  function localDateKey(date=new Date()) { return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-"); }
+  function localMonthKey(date=new Date()) { return localDateKey(date).slice(0,7); }
   function makeReference() {
     const stamp = new Date().toISOString().replace(/[-:TZ.]/g,"").slice(0,14);
     return "MP-"+stamp+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
@@ -1090,14 +1135,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(product==="Compte Mobikisi"){
       const selected=Number(mobikisiChoice.value);
       if(amount!==selected){alert("Choisissez l'un des montants Mobikisi affichés.");return;}
-      const today=new Date().toLocaleDateString("fr-CA");
+      const today=localDateKey();
       if(state.operations.some(op=>op.product==="Compte Mobikisi"&&op.dayKey===today)){alert("Une contribution Mobikisi a déjà été enregistrée aujourd'hui dans cette démonstration.");return;}
     }
     const confirmedAt=new Date();
     const maturityDate=product==="Épargne Bloquée"?new Date(confirmedAt.getFullYear()+1,confirmedAt.getMonth(),confirmedAt.getDate()).toLocaleDateString("fr-FR"):null;
-    const operation={amount,product,note:note||"Opération simulée",date:confirmedAt.toLocaleString("fr-FR"),timestamp:confirmedAt.toISOString(),dayKey:confirmedAt.toLocaleDateString("fr-CA"),reference:makeReference(),status:"confirmed",balanceAfter:state.balance+amount,maturityDate};
+    const operation={amount,product,note:note||"Opération simulée",date:confirmedAt.toLocaleString("fr-FR"),timestamp:confirmedAt.toISOString(),dayKey:localDateKey(confirmedAt),reference:makeReference(),status:"confirmed",balanceAfter:state.balance+amount,maturityDate};
     state.balance+=amount;state.operations.unshift(operation);saveState();
-    depositAmount.value="";noteInput.value="";
+    depositAmount.value=product==="Compte Mobikisi"?mobikisiChoice.value:"";noteInput.value="";
     const result=document.getElementById("deposit-result");result.style.display="block";result.replaceChildren();
     const message=document.createElement("p");message.textContent="Dépôt fictif confirmé : "+money(amount)+" — "+operation.reference;
     const receiptButton=document.createElement("button");receiptButton.className="btn btn-light";receiptButton.style.marginTop="12px";
@@ -1105,7 +1150,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     result.append(message,receiptButton);updateInterface();
   });
 
-  function todayKey(){return new Date().toLocaleDateString("fr-CA");}
+  function todayKey(){return localDateKey();}
   let checkinMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
   let selectedCheckinDate=todayKey();
   function checkinRecordFor(dayKey){return state.dailyChecks.find(item=>item&&typeof item==="object"&&item.dayKey===dayKey);}
@@ -1159,7 +1204,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     refreshSavingsTracking();
   });
   document.getElementById("simple-withdrawal-button").addEventListener("click",()=>{
-    const monthKey=new Date().toISOString().slice(0,7);
+    const monthKey=localMonthKey();
+    if(productBalance("Épargne Simple")<=0){
+      const output=document.getElementById("simple-withdrawal-result");output.textContent="Enregistrez d’abord un versement dans la formule Épargne Simple pour simuler une demande de retrait.";
+      output.style.display="block";return;
+    }
     if(state.withdrawalRequests.some(item=>item.monthKey===monthKey)){
       document.getElementById("simple-withdrawal-result").textContent="Une demande de retrait mensuel a déjà été enregistrée pour ce mois dans la démonstration.";
     } else {
@@ -1173,9 +1222,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   // SIMULATION DE CRÉDIT EXISTANTE
   document.getElementById("credit-button").addEventListener("click",()=>{
     const amount=Number(document.getElementById("credit-amount").value),duration=Number(document.getElementById("credit-duration").value);
-    if(!Number.isFinite(amount)||amount<=0||!Number.isInteger(duration)||duration<1||duration>60){alert("Veuillez vérifier le montant et la durée.");return;}
-    const monthly=amount/duration,result=document.getElementById("credit-result");result.style.display="block";
-    result.innerHTML="<strong>Résultat indicatif</strong><br>Montant demandé : "+money(amount)+"<br>Durée : "+duration+" mois<br>Mensualité estimée hors intérêts et frais : <strong>"+money(monthly)+"</strong><br><small>Ce calcul ne représente pas une offre de financement.</small>";
+    if(!Number.isSafeInteger(amount)||amount<1000||!Number.isInteger(duration)||duration<1||duration>60){
+      const output=document.getElementById("credit-result");output.textContent="Saisissez un montant entier d’au moins 1 000 FCFA et une durée comprise entre 1 et 60 mois.";
+      output.style.display="block";return;
+    }
+    const monthly=amount/duration,result=document.getElementById("credit-result");result.replaceChildren();result.style.display="block";
+    const heading=document.createElement("strong");heading.textContent="Résultat indicatif";result.appendChild(heading);
+    [["Montant demandé",money(amount)],["Durée",duration+" mois"],["Mensualité estimée hors intérêts et frais",money(monthly)]].forEach(([label,value])=>{const row=document.createElement("p");row.textContent=label+" : "+value;result.appendChild(row);});
+    const note=document.createElement("small");note.textContent="Cette estimation divise simplement le montant par la durée. Elle ne constitue pas une offre de financement et n’inclut ni intérêts ni frais.";result.appendChild(note);
   });
 
   function renderOperations(containerId,limit,productFilter) {

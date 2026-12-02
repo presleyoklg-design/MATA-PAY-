@@ -543,6 +543,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .user-label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:750}
 .user-label small{font-size:10px;color:var(--muted);font-weight:500}
 @media(max-width:480px){.user{gap:9px}.user-label{font-size:12px}.user-label small{font-size:9px}}
+.account-shortcut{border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}.account-shortcut small{display:block;font-size:10px;font-weight:500;color:#718277;margin-top:3px}.field input,.field select{font:inherit}.field input::placeholder{color:#89968D}@media(max-width:620px){.form-grid{grid-template-columns:1fr}.account-shortcut{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
   </style>
@@ -564,6 +565,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button class="nav-btn" data-page="mobikisi">▣ Carte Mobikisi</button>
     <button class="nav-btn" data-page="credit">↗ Simulation crédit</button>
     <button class="nav-btn" data-page="history">◷ Historique</button>
+    <button class="nav-btn" data-page="account">♙ Mon compte</button>
 
     <div class="sidebar-bottom">
       MATA PAY<br>
@@ -578,7 +580,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div class="user">
         <button class="avatar" type="button" id="profile-photo-trigger" aria-label="Ajouter ou modifier la photo de profil" title="Ajouter ou modifier la photo de profil">M</button>
         <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
-        <span class="user-label">Mon compte<small>Photo de profil</small></span>
+        <button class="user-label account-shortcut" type="button" data-go="account">Mon compte<small>Informations personnelles</small></button>
       </div>
     </header>
 
@@ -790,6 +792,37 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         </div>
       </section>
 
+      <!-- MON COMPTE -->
+      <section class="page" id="account">
+        <div class="welcome">
+          <h1>Mes informations personnelles</h1>
+          <p>Consultez et mettez à jour les informations de votre profil MATA-PAY.</p>
+        </div>
+        <div class="notice">Prototype de démonstration : les informations saisies sont enregistrées uniquement dans le navigateur de cet appareil. Aucun document d'identité ne doit être ajouté ici.</div>
+        <div class="card">
+          <h3 class="section-title">Identité</h3>
+          <div class="form-grid">
+            <div class="field"><label for="profile-fullname">Nom(s) et prénom(s)</label><input id="profile-fullname" type="text" placeholder="Ex. : De Pathéo"></div>
+            <div class="field"><label for="profile-gender">Profil</label><select id="profile-gender"><option value="">Sélectionner</option><option>Homme</option><option>Femme</option><option>Entreprise</option></select></div>
+            <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
+            <div class="field"><label for="profile-birthplace">Lieu de naissance</label><input id="profile-birthplace" type="text" placeholder="Ville ou localité"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Coordonnées et localisation</h3>
+          <div class="form-grid">
+            <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" placeholder="exemple@email.com"></div>
+            <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" placeholder="+242 06 ..."></div>
+            <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Ex. : République du Congo"></div>
+            <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ex. : Brazzaville"></div>
+            <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Ex. : Talangaï"></div>
+            <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Ex. : Ngamakosso"></div>
+          </div>
+          <button class="btn" type="button" id="profile-save">Enregistrer mes informations</button>
+          <p id="profile-save-status" class="stat-note" role="status" aria-live="polite">Vos modifications ne sont pas encore enregistrées.</p>
+        </div>
+      </section>
+
       <!-- HISTORIQUE -->
       <section class="page" id="history">
         <div class="welcome">
@@ -880,7 +913,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   });
 
   const state = { balance: 0, operations: [], dailyChecks: [], withdrawalRequests: [] };
-  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique" };
+  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Mon compte" };
 
   function navigate(page) {
     document.querySelectorAll(".page").forEach(section => section.classList.remove("active"));
@@ -892,6 +925,27 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   }
   document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.go)));
+
+  // PROFIL DE DEMONSTRATION — stockage local uniquement
+  const PROFILE_DATA_KEY="matapay-profile-data-v1";
+  const profileFields=["fullname","gender","birthdate","birthplace","email","phone","country","city","district","neighborhood"];
+  function loadProfileData(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");
+      profileFields.forEach(key=>{const field=document.getElementById("profile-"+key);if(field&&typeof saved[key]==="string")field.value=saved[key];});
+    }catch(error){console.warn("Profil local indisponible :",error);}
+  }
+  loadProfileData();
+  document.getElementById("profile-save").addEventListener("click",()=>{
+    const data={};
+    profileFields.forEach(key=>{data[key]=document.getElementById("profile-"+key).value.trim();});
+    try{
+      localStorage.setItem(PROFILE_DATA_KEY,JSON.stringify(data));
+      document.getElementById("profile-save-status").textContent="Informations enregistrées sur cet appareil.";
+    }catch(error){
+      document.getElementById("profile-save-status").textContent="Enregistrement impossible sur cet appareil.";
+    }
+  });
 
   function money(amount) { return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)+" FCFA"; }
   function makeReference() {

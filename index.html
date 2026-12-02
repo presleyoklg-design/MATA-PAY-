@@ -983,7 +983,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");
       // Migration transparente de l'ancien champ unique « fullname » vers deux champs.
       if(!saved.surname&&!saved.firstnames&&typeof saved.fullname==="string"){
-        const parts=saved.fullname.trim().split(/\\s+/);
+        const parts=saved.fullname.trim().split(/\s+/);
         saved.surname=parts.shift()||"";
         saved.firstnames=parts.join(" ");
       }

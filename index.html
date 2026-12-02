@@ -854,7 +854,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Ex. : Presley Dielphy De Pathéo"></div>
             <div class="field"><label for="profile-gender">Profil</label><select id="profile-gender"><option value="">Sélectionner</option><option>Homme</option><option>Femme</option><option>Entreprise</option></select></div>
             <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
-            <div class="field"><label for="profile-birthplace">Lieu de naissance</label><input id="profile-birthplace" type="text" placeholder="Ville ou localité"></div>
           </div>
         </div>
         <div class="card">
@@ -977,7 +976,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
   // PROFIL DE DEMONSTRATION — stockage local uniquement
   const PROFILE_DATA_KEY="matapay-profile-data-v1";
-  const profileFields=["surname","firstnames","gender","birthdate","birthplace","email","phone","country","city","district","neighborhood"];
+  const profileFields=["surname","firstnames","gender","birthdate","email","phone","country","city","district","neighborhood"];
   function loadProfileData(){
     try{
       const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");

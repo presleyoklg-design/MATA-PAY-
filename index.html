@@ -619,6 +619,55 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mobikisi-card-head{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.mobikisi-logo{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;padding:4px}.mobikisi-brand{display:flex;flex-direction:column;gap:3px}.mobikisi-brand strong{font-size:19px;letter-spacing:1.2px;color:#F5D887}.mobikisi-brand span{font-size:10px;letter-spacing:1.7px;color:#E3EEE6;font-weight:700}.mobikisi-chip{display:none}.mobikisi-card-chip{position:relative;z-index:1;width:47px;height:36px;margin:13px 0 0 2px;border:1px solid #D7C58E;border-radius:8px;background:linear-gradient(135deg,#E8D9A8,#B89D5D);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);overflow:hidden}.mobikisi-card-chip:before,.mobikisi-card-chip:after{content:"";position:absolute;background:transparent;border:1px solid rgba(91,76,43,.62)}.mobikisi-card-chip:before{left:15px;top:0;width:16px;height:100%;border-top:0;border-bottom:0}.mobikisi-card-chip:after{left:0;top:11px;width:100%;height:12px;border-left:0;border-right:0}.mobikisi-card-number{position:relative;z-index:1;margin:20px 0 12px;font-size:clamp(17px,3vw,21px);font-weight:750;letter-spacing:2.2px;color:#fff}.mobikisi-card-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.mobikisi-owner,.mobikisi-contact{display:flex;flex-direction:column;gap:5px;min-width:0}.mobikisi-owner span,.mobikisi-contact span{font-size:9px;letter-spacing:1.1px;color:#C8DCCF;font-weight:700}.mobikisi-owner strong,.mobikisi-contact strong{font-size:12px;letter-spacing:.5px;color:#fff;overflow-wrap:anywhere}.mobikisi-card-status{position:relative;z-index:1;margin-top:14px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);font-size:9px;letter-spacing:1.25px;color:#F5D887;font-weight:750}
 @media(max-width:480px){.mobikisi-card{min-height:245px;padding:20px;border-radius:18px}.mobikisi-logo{width:46px;height:46px}.mobikisi-brand strong{font-size:17px}.mobikisi-card-number{letter-spacing:1.5px}.mobikisi-owner strong,.mobikisi-contact strong{font-size:11px}}
 
+
+    /* INTERACTIONS DES ICONES — DESIGN ACTIF MATA-PAY */
+.nav-btn,.mobile-nav button,.action,.btn,.calendar-nav{
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-btn .nav-icon{
+  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
+  display:grid;place-items:center;color:#D8E8DD;
+  background:rgba(255,255,255,.075);
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.nav-btn .nav-icon svg{width:20px;height:20px;stroke-width:1.9}
+.nav-btn:hover .nav-icon,.nav-btn:focus-visible .nav-icon,
+.nav-btn.active .nav-icon{
+  color:#173E2B;background:linear-gradient(145deg,#F7DF9A,#D9AD45);
+  box-shadow:0 4px 13px rgba(217,173,69,.25);
+}
+.nav-btn:active .nav-icon{transform:scale(.92)}
+.mobile-nav button [data-icon]{
+  width:42px;height:32px;display:grid;place-items:center;border-radius:12px;
+  color:#75857A;background:transparent;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.mobile-nav button [data-icon] svg{width:21px;height:21px;stroke-width:1.9}
+.mobile-nav button.active [data-icon],.mobile-nav button:focus-visible [data-icon]{
+  color:#17452F;background:linear-gradient(145deg,#FFF4D5,#F1D27E);
+  box-shadow:0 4px 13px rgba(217,173,69,.24);
+}
+.mobile-nav button:active [data-icon]{transform:scale(.91);background:#E9C15C;color:#173E2B}
+.mobile-nav button.active{color:#17452F}
+.mobile-nav button.active .mobile-label{font-weight:800}
+.action{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.action:active,.action:focus-visible{
+  border-color:#D9AD45;background:#FFFAEB;
+  box-shadow:0 0 0 3px rgba(217,173,69,.18),0 9px 22px rgba(18,75,53,.08);
+}
+.action:active{transform:scale(.98)}
+.action-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;
+  color:#174B35;background:#EDF4EE;transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.action:active .action-icon,.action:focus-visible .action-icon{
+  color:#173E2B;background:linear-gradient(145deg,#FFF1C7,#EBC65F);
+  box-shadow:0 5px 14px rgba(217,173,69,.25);transform:translateY(-1px)
+}
+.btn:active,.calendar-nav:active{transform:translateY(1px) scale(.98);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .nav-btn .nav-icon,.mobile-nav button [data-icon],.action,.action-icon{transition:none}
+}
+
   </style>
 </head>
 
@@ -1119,54 +1168,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e7ece7}.row span{color:#7c8980}.status{color:#124b35;font-weight:bold}
 .note{color:#7c8980;font-size:12px;line-height:1.6;margin-top:24px}button{background:#124b35;color:white;border:0;border-radius:8px;padding:13px 18px;margin-top:20px;font-weight:bold}
 @media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}
-/* INTERACTIONS DES ICONES — DESIGN ACTIF MATA-PAY */
-.nav-btn,.mobile-nav button,.action,.btn,.calendar-nav{
-  -webkit-tap-highlight-color:transparent;
-}
-.nav-btn .nav-icon{
-  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
-  display:grid;place-items:center;color:#D8E8DD;
-  background:rgba(255,255,255,.075);
-  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
-}
-.nav-btn .nav-icon svg{width:20px;height:20px;stroke-width:1.9}
-.nav-btn:hover .nav-icon,.nav-btn:focus-visible .nav-icon,
-.nav-btn.active .nav-icon{
-  color:#173E2B;background:linear-gradient(145deg,#F7DF9A,#D9AD45);
-  box-shadow:0 4px 13px rgba(217,173,69,.25);
-}
-.nav-btn:active .nav-icon{transform:scale(.92)}
-.mobile-nav button [data-icon]{
-  width:42px;height:32px;display:grid;place-items:center;border-radius:12px;
-  color:#75857A;background:transparent;
-  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
-}
-.mobile-nav button [data-icon] svg{width:21px;height:21px;stroke-width:1.9}
-.mobile-nav button.active [data-icon],.mobile-nav button:focus-visible [data-icon]{
-  color:#17452F;background:linear-gradient(145deg,#FFF4D5,#F1D27E);
-  box-shadow:0 4px 13px rgba(217,173,69,.24);
-}
-.mobile-nav button:active [data-icon]{transform:scale(.91);background:#E9C15C;color:#173E2B}
-.mobile-nav button.active{color:#17452F}
-.mobile-nav button.active .mobile-label{font-weight:800}
-.action{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-.action:active,.action:focus-visible{
-  border-color:#D9AD45;background:#FFFAEB;
-  box-shadow:0 0 0 3px rgba(217,173,69,.18),0 9px 22px rgba(18,75,53,.08);
-}
-.action:active{transform:scale(.98)}
-.action-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;
-  color:#174B35;background:#EDF4EE;transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
-.action:active .action-icon,.action:focus-visible .action-icon{
-  color:#173E2B;background:linear-gradient(145deg,#FFF1C7,#EBC65F);
-  box-shadow:0 5px 14px rgba(217,173,69,.25);transform:translateY(-1px)
-}
-.btn:active,.calendar-nav:active{transform:translateY(1px) scale(.98);filter:brightness(1.08)}
-button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){
-  .nav-btn .nav-icon,.mobile-nav button [data-icon],.action,.action-icon{transition:none}
-}
-
 </style></head><body><main class="receipt">
 <h1>MATA-PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
 <div class="row"><span>Formule</span><strong>${safe(operation.product)}</strong></div><div class="row"><span>Date et heure</span><strong>${safe(operation.date)}</strong></div>${operation.maturityDate?`<div class="row"><span>Échéance indicative (un an)</span><strong>${safe(operation.maturityDate)}</strong></div>`:""}

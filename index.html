@@ -559,6 +559,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     .welcome-home h1{color:var(--green);font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.25;margin:0;text-shadow:none}
     .welcome-home-media img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center top;border:0;border-radius:0;box-shadow:none}
     @media(max-width:620px){.welcome-home{grid-template-columns:1fr;gap:12px;padding:20px 16px}.welcome-home-media{max-width:100%;height:300px}.welcome-home-media img{height:100%;max-height:none;object-fit:contain;object-position:center top}}
+    .savings-rule-copy{font-size:13px;line-height:1.75;color:#53665A;margin-bottom:14px}
+    .checkin-calendar{border:1px solid var(--border);border-radius:14px;padding:14px;margin:14px 0;background:#FBFDFB}
+    .calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--green)}
+    .calendar-nav{width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--green);font-size:24px;line-height:1}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+    .calendar-weekdays{margin-bottom:7px;color:var(--muted);font-size:10px;text-align:center;font-weight:700}
+    .calendar-day{min-width:0;min-height:39px;border:1px solid transparent;border-radius:9px;background:#fff;color:var(--text);font-size:12px;position:relative}
+    .calendar-day:disabled{opacity:.35;cursor:default;background:#F1F4F1}
+    .calendar-day.is-selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:800}
+    .calendar-day.is-pending:after,.calendar-day.is-validated:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;bottom:4px;left:calc(50% - 3px)}
+    .calendar-day.is-pending:after{background:#D9AD45}
+    .calendar-day.is-validated:after{background:#198754}
+    .calendar-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;color:var(--muted);font-size:10px}
+    .calendar-legend span{display:flex;align-items:center;gap:5px}
+    .legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+    .legend-dot.pending{background:#D9AD45}.legend-dot.validated{background:#198754}
+    .checkin-detail{margin-top:12px;padding:12px;border-radius:10px;background:#F5F8F5;color:#52665A;font-size:12px;line-height:1.7}
+    @media(max-width:380px){.calendar-grid{gap:3px}.calendar-day{min-height:35px;font-size:11px}.calendar-legend{gap:8px}}
     .reference-gallery-heading{margin-bottom:14px}
     .reference-gallery-heading h3{color:var(--green);font-size:19px;margin:3px 0 6px}
     .reference-gallery-heading p{color:var(--muted);font-size:12px;line-height:1.6}
@@ -717,7 +735,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           <div class="card">
             <div class="stat-label">Compte Mobikisi</div>
             <div class="stat-value">Dès 300 FCFA</div>
-            <div class="stat-note">Contributions quotidiennes : 300, 500 ou 1 000 FCFA</div>
+            <div class="stat-note">Contributions quotidiennes : 300, 500, 1 000 ou 2 000 FCFA</div>
           </div>
         </div>
         <div class="card">
@@ -764,15 +782,30 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
         <div class="card">
-          <h3 class="section-title">Suivi des modalités</h3>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Simple :</strong> une demande de retrait mensuel peut être simulée. Le prototype ne calcule pas de rendement et ne verse pas d'argent.</p>
+          <h3 class="section-title">Épargne Simple — retrait mensuel</h3>
+          <p class="savings-rule-copy">Le compte reste ouvert. Vous pouvez enregistrer une demande de retrait mensuel dans cette démonstration. Le taux de 10 % est repris de l'affiche de présentation ; aucun rendement n'est calculé ni garanti par le prototype.</p>
           <button class="btn btn-light" id="simple-withdrawal-button">Simuler une demande de retrait mensuel</button>
           <div class="result" id="simple-withdrawal-result" aria-live="polite"></div>
-          <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Bloquée :</strong> durée de référence d'un an et pointage journalier.</p>
-          <button class="btn btn-light" id="blocked-checkin-button">Effectuer le pointage du jour (simulation)</button>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Épargne Bloquée — fiche de pointage</h3>
+          <p class="savings-rule-copy">Durée de référence : un an. Enregistrez le pointage du jour et consultez les journées du mois. Une validation administrative réelle nécessite la connexion au système d'administration ; les pointages de ce prototype restent en attente.</p>
+          <div class="checkin-calendar">
+            <div class="calendar-heading">
+              <button class="calendar-nav" type="button" id="checkin-prev" aria-label="Mois précédent">‹</button>
+              <strong id="checkin-month-label">Mois en cours</strong>
+              <button class="calendar-nav" type="button" id="checkin-next" aria-label="Mois suivant">›</button>
+            </div>
+            <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+              <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+            </div>
+            <div class="calendar-grid" id="blocked-checkin-calendar" aria-label="Calendrier des pointages"></div>
+            <div class="calendar-legend"><span><i class="legend-dot pending"></i> En attente de validation</span><span><i class="legend-dot validated"></i> Validé par l'administration</span></div>
+          </div>
+          <button class="btn btn-light" id="blocked-checkin-button">Enregistrer le pointage du jour</button>
           <div class="stat-note" id="blocked-checkin-status" style="margin-top:10px">Aucun pointage enregistré aujourd'hui.</div>
           <div class="result" id="blocked-checkin-result" aria-live="polite"></div>
+          <div class="checkin-detail" id="blocked-checkin-detail" aria-live="polite">Sélectionnez une date pour consulter son détail.</div>
         </div>
         <div class="card"><h3 class="section-title">Historique et reçus</h3><div id="savings-history" class="empty">Aucun dépôt enregistré.</div></div>
       </section>
@@ -1079,17 +1112,54 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   });
 
   function todayKey(){return new Date().toLocaleDateString("fr-CA");}
-  function refreshSavingsTracking(){
-    const status=document.getElementById("blocked-checkin-status");
-    const checked=state.dailyChecks.includes(todayKey());
-    status.textContent=checked?"Pointage du jour déjà effectué — simulation.":"Aucun pointage enregistré aujourd'hui.";
+  let checkinMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  let selectedCheckinDate=todayKey();
+  function checkinRecordFor(dayKey){return state.dailyChecks.find(item=>item&&typeof item==="object"&&item.dayKey===dayKey);}
+  function renderBlockedCalendar(){
+    const calendar=document.getElementById("blocked-checkin-calendar");
+    if(!calendar)return;
+    const year=checkinMonth.getFullYear(),month=checkinMonth.getMonth();
+    document.getElementById("checkin-month-label").textContent=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(checkinMonth);
+    calendar.replaceChildren();
+    const firstDay=(new Date(year,month,1).getDay()+6)%7;
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    for(let i=0;i<firstDay;i++){const blank=document.createElement("span");blank.setAttribute("aria-hidden","true");calendar.appendChild(blank);}
+    for(let day=1;day<=daysInMonth;day++){
+      const date=new Date(year,month,day),key=date.toLocaleDateString("fr-CA"),record=checkinRecordFor(key);
+      const button=document.createElement("button");button.type="button";button.className="calendar-day";button.textContent=String(day);
+      button.setAttribute("aria-label",new Intl.DateTimeFormat("fr-FR",{dateStyle:"full"}).format(date));
+      if(key===selectedCheckinDate)button.classList.add("is-selected");
+      if(record?.validated)button.classList.add("is-validated");
+      else if(record)button.classList.add("is-pending");
+      if(key>todayKey())button.disabled=true;
+      button.addEventListener("click",()=>{selectedCheckinDate=key;renderBlockedCalendar();showCheckinDetail(key);});
+      calendar.appendChild(button);
+    }
+    const previous=document.getElementById("checkin-prev"),next=document.getElementById("checkin-next");
+    previous.disabled=year===new Date().getFullYear()&&month===new Date().getMonth()||checkinMonth<new Date(new Date().getFullYear(),new Date().getMonth()-11,1);
+    next.disabled=year===new Date().getFullYear()&&month===new Date().getMonth();
   }
+  function showCheckinDetail(dayKey){
+    const detail=document.getElementById("blocked-checkin-detail"),record=checkinRecordFor(dayKey);
+    const date=new Date(dayKey+"T12:00:00").toLocaleDateString("fr-FR",{dateStyle:"full"});
+    if(!record){detail.textContent=date+" : aucun pointage enregistré.";return;}
+    detail.textContent=date+" — heure : "+record.time+". Statut : "+(record.validated?"Validé par l'administration (simulation).":"En attente de validation administrative.");
+  }
+  function refreshSavingsTracking(){
+    const status=document.getElementById("blocked-checkin-status"),record=checkinRecordFor(todayKey());
+    status.textContent=record?"Pointage du jour enregistré à "+record.time+" — "+(record.validated?"validé (simulation).":"en attente de validation."):"Aucun pointage enregistré aujourd'hui.";
+    renderBlockedCalendar();showCheckinDetail(selectedCheckinDate);
+  }
+  document.getElementById("checkin-prev").addEventListener("click",()=>{checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()-1,1);renderBlockedCalendar();});
+  document.getElementById("checkin-next").addEventListener("click",()=>{checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()+1,1);renderBlockedCalendar();});
   document.getElementById("blocked-checkin-button").addEventListener("click",()=>{
-    if(state.dailyChecks.includes(todayKey())){
-      document.getElementById("blocked-checkin-result").textContent="Le pointage du jour a déjà été effectué.";
-    } else {
-      state.dailyChecks.push(todayKey());saveState();
-      document.getElementById("blocked-checkin-result").textContent="Pointage journalier enregistré — simulation uniquement.";
+    const existing=checkinRecordFor(todayKey());
+    if(existing){
+      document.getElementById("blocked-checkin-result").textContent="Le pointage du jour a déjà été enregistré à "+existing.time+".";
+    }else{
+      const now=new Date(),record={dayKey:todayKey(),time:now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),timestamp:now.toISOString(),validated:false};
+      state.dailyChecks.push(record);selectedCheckinDate=record.dayKey;checkinMonth=new Date(now.getFullYear(),now.getMonth(),1);saveState();
+      document.getElementById("blocked-checkin-result").textContent="Pointage enregistré à "+record.time+". Il est en attente de validation administrative ; cette validation n'est pas connectée dans le prototype.";
     }
     document.getElementById("blocked-checkin-result").style.display="block";
     refreshSavingsTracking();
@@ -1164,7 +1234,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(!saved||!Array.isArray(saved.operations))return;
       state.operations=saved.operations.filter(op=>op&&Number.isSafeInteger(op.amount)&&op.amount>0&&typeof op.note==="string"&&typeof op.date==="string")
         .map(op=>({...op,product:op.product||"Épargne Simple",reference:op.reference||"MP-ANCIEN-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"confirmed"}));
-      state.dailyChecks=Array.isArray(saved.dailyChecks)?saved.dailyChecks:[];
+      state.dailyChecks=Array.isArray(saved.dailyChecks)?saved.dailyChecks.map(item=>typeof item==="string"?({dayKey:item,time:"Heure non disponible",validated:false}):item).filter(item=>item&&typeof item.dayKey==="string"):[];
       state.withdrawalRequests=Array.isArray(saved.withdrawalRequests)?saved.withdrawalRequests:[];
       state.balance=state.operations.reduce((total,op)=>total+op.amount,0);saveState();
     }catch(error){console.warn("Données locales non récupérables :",error);}

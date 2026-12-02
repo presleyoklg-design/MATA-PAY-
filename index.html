@@ -693,7 +693,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <section class="page" id="savings">
         <div class="welcome">
           <h1>Mon épargne</h1>
-          <p>Découvrez les trois formules MATA PAY selon les modalités des affiches de référence.</p>
+          <p>Choisissez la formule qui correspond à votre projet et suivez son évolution depuis un seul espace.</p>
         </div>
         <div class="notice">
           Prototype de démonstration : toutes les opérations sont fictives. Aucun argent réel n'est collecté,
@@ -739,12 +739,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           </div>
         </div>
         <div class="card">
-          <h3 class="section-title">Modalités des formules</h3>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Simple :</strong> compte ouvert, retrait mensuel et taux de 10 % indiqué sur l'affiche.</p>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Bloquée :</strong> durée d'un an avec pointage journalier.</p>
-          <p style="font-size:13px;line-height:1.8"><strong>Compte Mobikisi :</strong> contribution quotidienne à partir de 300 FCFA, avec les options de démonstration de 300, 500, 1 000 et 2 000 FCFA.</p>
-        </div>
-        <div class="card">
           <h3 class="section-title">Mon solde total simulé</h3>
           <div class="stat-value" id="savings-balance">0 FCFA</div>
           <div class="stat-note"><span id="savings-count">0</span> dépôt(s) fictif(s) enregistré(s)</div>
@@ -782,12 +776,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
         <div class="card">
-          <h3 class="section-title">Suivi des modalités</h3>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Simple :</strong> une demande de retrait mensuel peut être simulée. Le prototype ne calcule pas de rendement et ne verse pas d'argent.</p>
+          <h3 class="section-title">Épargne Simple — retrait mensuel</h3>
+          
           <button class="btn btn-light" id="simple-withdrawal-button">Simuler une demande de retrait mensuel</button>
           <div class="result" id="simple-withdrawal-result" aria-live="polite"></div>
-          <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Bloquée :</strong> durée de référence d'un an et pointage journalier.</p>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Épargne Bloquée — fiche de pointage</h3>
+          
           <div class="checkin-calendar">
             <div class="calendar-heading">
               <button class="calendar-nav" type="button" id="checkin-prev" aria-label="Mois précédent">‹</button>
@@ -800,14 +796,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <div class="calendar-grid" id="blocked-checkin-calendar" aria-label="Calendrier des pointages"></div>
             <div class="calendar-legend"><span><i class="legend-dot pending"></i> En attente de validation</span><span><i class="legend-dot validated"></i> Validé par l'administration</span></div>
           </div>
-          <button class="btn btn-light" id="blocked-checkin-button">Effectuer le pointage du jour (simulation)</button>
+          <button class="btn btn-light" id="blocked-checkin-button">Enregistrer le pointage du jour</button>
           <div class="stat-note" id="blocked-checkin-status" style="margin-top:10px">Aucun pointage enregistré aujourd'hui.</div>
           <div class="result" id="blocked-checkin-result" aria-live="polite"></div>
           <div class="checkin-detail" id="blocked-checkin-detail" aria-live="polite">Sélectionnez une date pour consulter son détail.</div>
         </div>
         <div class="card"><h3 class="section-title">Historique et reçus</h3><div id="savings-history" class="empty">Aucun dépôt enregistré.</div></div>
       </section>
-
 
       <!-- MOBIKISI -->
       <section class="page" id="mobikisi">

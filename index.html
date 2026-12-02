@@ -634,7 +634,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Mon compte</span></button>
 
     <div class="sidebar-bottom">
-      MATA PAY<br>
+      MATA-PAY<br>
       Prototype de démonstration<br>
       Version 1.0
     </div>
@@ -840,7 +840,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         </div>
 
         <div class="mobikisi">
-          <h2>MATA PAY</h2>
+          <h2>MATA-PAY</h2>
           <small>CARTE MOBIKISI</small>
           <div class="number">MP •••• •••• 0001</div>
           <small>CARTE DE SUIVI — DÉMONSTRATION</small>
@@ -871,7 +871,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         </div>
 
         <div class="notice">
-          Cette simulation ne constitue ni une offre de crédit, ni une décision d'octroi. MATA PAY ne prête pas d'argent dans ce prototype.
+          Cette simulation ne constitue ni une offre de crédit, ni une décision d'octroi. MATA-PAY ne prête pas d'argent dans ce prototype.
         </div>
 
         <div class="card">
@@ -1090,17 +1090,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     if(!receiptWindow){alert("Autorisez les fenêtres pop-up pour consulter le reçu, puis réessayez.");return;}
     const safe=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     receiptWindow.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reçu MATA PAY - ${safe(operation.reference)}</title><style>
+<title>Reçu MATA-PAY - ${safe(operation.reference)}</title><style>
 body{font-family:Arial,sans-serif;background:#f5f7f4;color:#25352c;padding:20px}.receipt{max-width:580px;margin:20px auto;background:#fff;border:1px solid #e7ece7;border-radius:16px;padding:28px}
 h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{font-size:30px;color:#124b35;font-weight:bold;margin:25px 0}
 .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e7ece7}.row span{color:#7c8980}.status{color:#124b35;font-weight:bold}
 .note{color:#7c8980;font-size:12px;line-height:1.6;margin-top:24px}button{background:#124b35;color:white;border:0;border-radius:8px;padding:13px 18px;margin-top:20px;font-weight:bold}
 @media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}</style></head><body><main class="receipt">
-<h1>MATA PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
+<h1>MATA-PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
 <div class="row"><span>Formule</span><strong>${safe(operation.product)}</strong></div><div class="row"><span>Date et heure</span><strong>${safe(operation.date)}</strong></div>${operation.maturityDate?`<div class="row"><span>Échéance indicative (un an)</span><strong>${safe(operation.maturityDate)}</strong></div>`:""}
 <div class="row"><span>Référence unique</span><strong>${safe(operation.reference)}</strong></div><div class="row"><span>Statut</span><strong class="status">Confirmé — simulation</strong></div>
 <div class="row"><span>Solde total simulé après dépôt</span><strong>${safe(money(operation.balanceAfter))}</strong></div><div class="row"><span>Description</span><strong>${safe(operation.note)}</strong></div>
-<p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
+<p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA-PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
 <button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main></body></html>`);
     receiptWindow.document.close();
   }

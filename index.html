@@ -568,6 +568,33 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     @keyframes referenceFade{from{opacity:.65}to{opacity:1}}
     @media(max-width:420px){.matapay-reference-gallery{padding:13px}.reference-slide img{max-height:560px}}
     @media(prefers-reduced-motion:reduce){.reference-slide.is-active{animation:none}}
+
+    /* Calendrier de suivi — intégré à l'interface existante */
+    .calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+    .calendar-heading .section-title{margin:4px 0 0}
+    .calendar-controls{display:flex;align-items:center;gap:10px;color:var(--green);font-size:13px}
+    .calendar-nav{width:34px;height:34px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--green);font-size:22px;line-height:1}
+    .calendar-nav:hover{background:var(--gold-light);border-color:var(--gold)}
+    .calendar-description{line-height:1.6;margin-bottom:15px}
+    .pointage-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+    .calendar-weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:7px 0;text-transform:uppercase}
+    .calendar-day{position:relative;min-height:48px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+    .calendar-day:disabled{opacity:.35;cursor:default;background:#F8FAF8}
+    .calendar-day.is-today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+    .calendar-day.is-selected{background:var(--green);border-color:var(--green);color:#fff}
+    .calendar-day.has-deposit:after,.calendar-day.has-checkin:before{content:"";position:absolute;width:5px;height:5px;border-radius:50%;bottom:5px;background:var(--gold)}
+    .calendar-day.has-checkin:before{left:calc(50% - 7px);background:#27865A}
+    .calendar-day.has-deposit:after{left:calc(50% + 2px)}
+    .calendar-day.is-selected:before,.calendar-day.is-selected:after{background:#fff}
+    .calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:10px}
+    .calendar-legend span{display:flex;align-items:center;gap:6px}
+    .calendar-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--gold)}
+    .checkin-dot{background:#27865A}.pending-dot{background:#D9AD45}
+    .calendar-day-details{margin-top:15px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#F9FBF9;color:var(--text);font-size:12px;line-height:1.7}
+    .calendar-day-details strong{color:var(--green)}
+    .calendar-detail-item{padding:7px 0;border-bottom:1px solid var(--border)}
+    .calendar-detail-item:last-child{border-bottom:0}
+    @media(max-width:480px){.pointage-calendar{gap:4px}.calendar-day{min-height:42px;border-radius:8px}.calendar-weekday{font-size:9px}.calendar-legend{gap:9px}}
 </style>
 </head>
 
@@ -773,7 +800,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
           <div class="stat-note" id="blocked-checkin-status" style="margin-top:10px">Aucun pointage enregistré aujourd'hui.</div>
           <div class="result" id="blocked-checkin-result" aria-live="polite"></div>
         </div>
-        <div class="card"><h3 class="section-title">Historique et reçus</h3><div id="savings-history" class="empty">Aucun dépôt enregistré.</div></div>
+        <div class="card pointage-calendar-card">
+          <div class="calendar-heading">
+            <div><span class="eyebrow">SUIVI DE VOTRE ÉPARGNE</span><h3 class="section-title">Calendrier de pointage</h3></div>
+            <div class="calendar-controls">
+              <button type="button" class="calendar-nav" id="calendar-prev" aria-label="Mois précédent">‹</button>
+              <strong id="calendar-month-label" aria-live="polite"></strong>
+              <button type="button" class="calendar-nav" id="calendar-next" aria-label="Mois suivant">›</button>
+            </div>
+          </div>
+          <p class="stat-note calendar-description">Consultez les journées avec une opération ou un pointage. Les données affichées restent enregistrées localement sur cet appareil.</p>
+          <div class="pointage-calendar" id="savings-calendar" aria-label="Calendrier mensuel de suivi"></div>
+          <div class="calendar-legend">
+            <span><i class="calendar-dot deposit-dot"></i> Dépôt enregistré</span>
+            <span><i class="calendar-dot checkin-dot"></i> Pointage effectué</span>
+            <span><i class="calendar-dot pending-dot"></i> En attente de validation</span>
+          </div>
+          <div class="calendar-day-details" id="calendar-day-details" aria-live="polite">Sélectionnez une journée pour consulter son suivi.</div>
+        </div>
+                <div class="card"><h3 class="section-title">Historique et reçus</h3><div id="savings-history" class="empty">Aucun dépôt enregistré.</div></div>
       </section>
 
       <!-- MOBIKISI -->
@@ -1079,21 +1124,80 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   });
 
   function todayKey(){return new Date().toLocaleDateString("fr-CA");}
+  function checkinDayKey(entry){return typeof entry==="string"?entry:entry?.dayKey||"";}
+  function checkinForDay(dayKey){return state.dailyChecks.find(entry=>checkinDayKey(entry)===dayKey)||null;}
   function refreshSavingsTracking(){
     const status=document.getElementById("blocked-checkin-status");
-    const checked=state.dailyChecks.includes(todayKey());
+    const checked=Boolean(checkinForDay(todayKey()));
     status.textContent=checked?"Pointage du jour déjà effectué — simulation.":"Aucun pointage enregistré aujourd'hui.";
+    renderSavingsCalendar();
   }
   document.getElementById("blocked-checkin-button").addEventListener("click",()=>{
-    if(state.dailyChecks.includes(todayKey())){
+    if(checkinForDay(todayKey())){
       document.getElementById("blocked-checkin-result").textContent="Le pointage du jour a déjà été effectué.";
     } else {
-      state.dailyChecks.push(todayKey());saveState();
+      const now=new Date();
+      state.dailyChecks.push({dayKey:todayKey(),timestamp:now.toISOString()});saveState();
       document.getElementById("blocked-checkin-result").textContent="Pointage journalier enregistré — simulation uniquement.";
     }
     document.getElementById("blocked-checkin-result").style.display="block";
     refreshSavingsTracking();
   });
+
+  // Calendrier mensuel : les anciennes dates enregistrées au format texte restent compatibles.
+  let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  let selectedCalendarDay=todayKey();
+  function renderSavingsCalendar(){
+    const calendar=document.getElementById("savings-calendar");
+    if(!calendar)return;
+    const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+    const monthLabel=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(calendarMonth);
+    document.getElementById("calendar-month-label").textContent=monthLabel.charAt(0).toUpperCase()+monthLabel.slice(1);
+    calendar.replaceChildren();
+    ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(label=>{
+      const weekday=document.createElement("div");weekday.className="calendar-weekday";weekday.textContent=label;calendar.appendChild(weekday);
+    });
+    const firstDay=(new Date(year,month,1).getDay()+6)%7;
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    for(let i=0;i<firstDay;i++){const blank=document.createElement("div");blank.setAttribute("aria-hidden","true");calendar.appendChild(blank);}
+    for(let day=1;day<=daysInMonth;day++){
+      const date=new Date(year,month,day),key=date.toLocaleDateString("fr-CA");
+      const hasDeposit=state.operations.some(op=>op.dayKey===key);
+      const hasCheckin=Boolean(checkinForDay(key));
+      const button=document.createElement("button");button.type="button";button.className="calendar-day";
+      button.textContent=String(day);button.setAttribute("aria-label",date.toLocaleDateString("fr-FR",{dateStyle:"full"}));
+      if(key===todayKey())button.classList.add("is-today");
+      if(key===selectedCalendarDay)button.classList.add("is-selected");
+      if(hasDeposit)button.classList.add("has-deposit");
+      if(hasCheckin)button.classList.add("has-checkin");
+      button.addEventListener("click",()=>{selectedCalendarDay=key;renderSavingsCalendar();renderCalendarDayDetails(key);});
+      calendar.appendChild(button);
+    }
+    renderCalendarDayDetails(selectedCalendarDay);
+  }
+  function renderCalendarDayDetails(key){
+    const panel=document.getElementById("calendar-day-details");if(!panel)return;
+    const date=new Date(key+"T12:00:00");
+    const heading=document.createElement("strong");
+    heading.textContent=date.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    panel.replaceChildren(heading);
+    const operations=state.operations.filter(op=>op.dayKey===key);
+    const checkin=checkinForDay(key);
+    if(!operations.length&&!checkin){const empty=document.createElement("p");empty.textContent="Aucune opération ni pointage enregistré pour cette journée.";panel.appendChild(empty);return;}
+    operations.forEach(op=>{
+      const item=document.createElement("div");item.className="calendar-detail-item";
+      item.textContent="Dépôt "+money(op.amount)+" · "+(op.product||"Épargne Simple")+" · "+op.date+" · En attente de validation administrative.";
+      panel.appendChild(item);
+    });
+    if(checkin){
+      const item=document.createElement("div");item.className="calendar-detail-item";
+      const time=typeof checkin==="string"?"heure non conservée":new Date(checkin.timestamp).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+      item.textContent="Pointage journalier effectué · "+time+" · Démonstration.";
+      panel.appendChild(item);
+    }
+  }
+  document.getElementById("calendar-prev").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderSavingsCalendar();});
+  document.getElementById("calendar-next").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderSavingsCalendar();});
   document.getElementById("simple-withdrawal-button").addEventListener("click",()=>{
     const monthKey=new Date().toISOString().slice(0,7);
     if(state.withdrawalRequests.some(item=>item.monthKey===monthKey)){

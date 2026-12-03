@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const htmlPath = path.join(__dirname, '..', 'index.html');
+if (!fs.existsSync(htmlPath)) {
+  throw new Error('index.html est introuvable.');
+}
+
+const html = fs.readFileSync(htmlPath, 'utf8');
+const checks = [
+  ['diaporama de bienvenue', /reference-slide/.test(html)],
+  ['sélecteur de photo de profil', /profile-photo-trigger/.test(html)],
+  ['champ de téléversement de photo', /profile-photo-input/.test(html)],
+  ['espace Épargne', /Épargne/.test(html)],
+  ['espace Crédit', /Crédit/.test(html)],
+  ['carte Mobikisi', /Mobikisi/.test(html)],
+  ['indication de simulation', /simulation|simulé|fictif/i.test(html)],
+];
+
+const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)];
+if (inlineScripts.length === 0) {
+  throw new Error('Aucun script JavaScript intégré trouvé.');
+}
+
+for (let index = 0; index < inlineScripts.length; index += 1) {
+  const source = inlineScripts[index][1];
+  try {
+    new vm.Script(source, { filename: `index.html:inline-script-${index + 1}` });
+  } catch (error) {
+    console.error(`Erreur de syntaxe JavaScript dans le script ${index + 1}:`);
+    throw error;
+  }
+}
+
+let failed = false;
+for (const [label, passed] of checks) {
+  console.log(`${passed ? 'PASS' : 'FAIL'} — ${label}`);
+  if (!passed) failed = true;
+}
+console.log(`PASS — syntaxe de ${inlineScripts.length} script(s) JavaScript vérifiée`);
+
+if (failed) {
+  process.exitCode = 1;
+} else {
+  console.log('Validation structurelle terminée. Ces contrôles ne remplacent pas les tests dans un navigateur.');
+}

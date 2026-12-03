@@ -978,12 +978,12 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <p class="stat-note" style="margin-bottom:14px">Créez votre compte client normal. Les accès administratifs nécessiteront une invitation distincte et une validation.</p>
           <div class="form-grid">
             <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
-            <div class="field"><label for="customer-api-code">Code de vérification</label><input id="customer-api-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu"></div>
+            <div class="field"><label for="customer-api-code-email">Code e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par e-mail"></div>
+            <div class="field"><label for="customer-api-code-phone">Code téléphone</label><input id="customer-api-code-phone" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
             <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mon adresse</button>
-            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
@@ -1451,8 +1451,9 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       code:document.getElementById("customer-api-code").value.trim()
     };
   }
+  let customerVerificationChallenges=[];
   async function withCustomerApiAction(action){
-    const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
+    const buttons=["customer-api-register","customer-api-verify","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
     buttons.forEach(button=>button.disabled=true);
     try{await action();}catch(error){customerApiMessage(error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.");}
     finally{buttons.forEach(button=>button.disabled=false);}
@@ -1462,47 +1463,34 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(!data.surname||!data.firstNames||!data.profileType||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez les informations personnelles obligatoires avant l'inscription.");
     if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
     saveSignupProfile();
-    await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify({email:data.email,fullName:data.fullName,password:data.password,phone:data.phone,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||null,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood})});
+    const result=await customerApiRequest("/customer/register",{method:"POST",body:JSON.stringify({email:data.email,phoneNumber:data.phone,password:data.password,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||undefined,country:data.country,city:data.city,district:data.district||undefined,neighborhood:data.neighborhood||undefined})});
+    customerVerificationChallenges=Array.isArray(result.verification)?result.verification:[];
     document.getElementById("customer-api-password").value="";
-    customerApiMessage("Compte créé. Consultez votre boîte e-mail et confirmez le code reçu.");
+    const devCodes=customerVerificationChallenges.filter(item=>item.code).map(item=>item.channel+": "+item.code).join(" · ");
+    customerApiMessage("Compte créé. Vérifiez votre téléphone et votre e-mail."+ (devCodes?" Codes de développement : "+devCodes:""));
   }));
   document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    await customerApiRequest("/customers/verify-email",{method:"POST",body:JSON.stringify({email:data.email,code:data.code})});
-    customerApiMessage("Adresse e-mail vérifiée. Vous pouvez maintenant vous connecter.");
-  }));
-  document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
-    const data=customerApiFields();
-    await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
-    customerApiMessage("Si un compte en attente existe pour cette adresse, un nouveau code sera envoyé si les délais le permettent.");
+    if(customerVerificationChallenges.length!==2)throw new Error("Recommencez l'inscription ou rechargez les informations de vérification avant de confirmer les codes.");
+    for(const challenge of customerVerificationChallenges){
+      const code=challenge.channel==="EMAIL"?data.emailCode:data.phoneCode;
+      if(!/^\\d{6}$/.test(code))throw new Error("Saisissez les deux codes de vérification à 6 chiffres.");
+      await customerApiRequest("/customer/verify",{method:"POST",body:JSON.stringify({verificationId:challenge.verificationId,channel:challenge.channel,code})});
+    }
+    customerApiMessage("Téléphone et adresse e-mail vérifiés. Vous pouvez maintenant vous connecter.");
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email:data.email,password:data.password})});
+    const session=await customerApiRequest("/customer/login",{method:"POST",body:JSON.stringify({identifier:data.email,password:data.password})});
     customerSessionToken=session.accessToken;
-    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    const profile=await customerApiRequest("/customer/me",{method:"GET"});
     customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+profile.email+" · "+profile.status;
     customerApiLogout.hidden=false;
-    customerApiSyncProfile.hidden=false;
-    document.getElementById("customer-api-password").value="";
+        document.getElementById("customer-api-password").value="";
     customerApiMessage("Session client ouverte. Le jeton n’est conservé qu’en mémoire jusqu’au rechargement de cette page.");
   }));
-  customerApiSyncProfile.addEventListener("click",()=>withCustomerApiAction(async()=>{
-    if(!customerSessionToken)throw new Error("Connectez-vous avant de synchroniser votre profil.");
-    const surname=document.getElementById("profile-surname").value.trim();
-    const firstnames=document.getElementById("profile-firstnames").value.trim();
-    const phone=document.getElementById("profile-phone").value.trim();
-    const fullName=[surname,firstnames].filter(Boolean).join(" ").trim();
-    if(!fullName&&!phone)throw new Error("Renseignez au moins le nom complet ou le téléphone dans vos informations personnelles.");
-    const payload={};
-    if(fullName)payload.fullName=fullName;
-    if(phone)payload.phone=phone;
-    const profile=await customerApiRequest("/customers/me",{method:"PATCH",body:JSON.stringify(payload)});
-    customerApiProfile.textContent="Profil synchronisé : "+profile.fullName+" · "+profile.email;
-    customerApiMessage("Vos informations autorisées ont été synchronisées avec le compte client central.");
-  }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
-    await customerApiRequest("/customers/logout",{method:"POST"});
+    await customerApiRequest("/customer/logout",{method:"POST"});
     customerSessionToken=null;
     customerApiProfile.textContent="Aucun compte client connecté.";
     customerApiLogout.hidden=true;

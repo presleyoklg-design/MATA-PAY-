@@ -687,7 +687,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     <button class="nav-btn" type="button" data-page="mobikisi"><span class="nav-icon" data-icon="credit-card" aria-hidden="true"></span><span>Carte Mobikisi</span></button>
     <button class="nav-btn" type="button" data-page="credit"><span class="nav-icon" data-icon="calculator" aria-hidden="true"></span><span>Simulation crédit</span></button>
     <button class="nav-btn" type="button" data-page="history"><span class="nav-icon" data-icon="history" aria-hidden="true"></span><span>Historique</span></button>
-    <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Mon compte</span></button>
+    <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Inscription / Connexion</span></button>
 
     <div class="sidebar-bottom">
       MATA-PAY<br>
@@ -951,38 +951,48 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         </div>
       </section>
 
-      <!-- MON COMPTE -->
+      <!-- INSCRIPTION ET CONNEXION -->
       <section class="page" id="account">
         <div class="welcome">
-          <h1>Mes informations personnelles</h1>
-          <p>Consultez et mettez à jour les informations de votre profil MATA-PAY.</p>
+          <h1>Inscription et connexion</h1>
+          <p>Renseignez vos informations personnelles une seule fois, lors de la création de votre compte MATA-PAY.</p>
         </div>
-        <div class="notice">Prototype de démonstration : les informations saisies sont enregistrées uniquement dans le navigateur de cet appareil. Aucun document d'identité ne doit être ajouté ici.</div>
+        <div class="notice">Les informations personnelles sont demandées à l'inscription. Elles ne sont pas modifiables depuis une page de profil dans cette version de démonstration.</div>
         <div class="card">
-          <h3 class="section-title">Identité</h3>
+          <h3 class="section-title">Informations personnelles</h3>
           <div class="form-grid">
-            <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Ex. : OKOULONGUIA-MAN"></div>
-            <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Ex. : Presley Dielphy De Pathéo"></div>
-            <div class="field"><label for="profile-gender">Profil</label><select id="profile-gender"><option value="">Sélectionner</option><option>Homme</option><option>Femme</option><option>Entreprise</option></select></div>
-            <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="section-title">Coordonnées et localisation</h3>
-          <div class="form-grid">
-            <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" placeholder="exemple@email.com"></div>
-            <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" placeholder="+242 06 ..."></div>
-            <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Ex. : République du Congo"></div>
-            <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ex. : Brazzaville"></div>
+            <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Ex. : OKOULONGUIA-MAN" required></div>
+            <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénoms" required></div>
+            <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+            <div class="field"><label for="profile-birthdate">Date de naissance (si personne physique)</label><input id="profile-birthdate" type="date"></div>
+            <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
+            <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required></div>
+            <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="République du Congo" required></div>
+            <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Brazzaville" required></div>
             <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Ex. : Talangaï"></div>
             <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Ex. : Ngamakosso"></div>
           </div>
-          <button class="btn" type="button" id="profile-save"><span class="button-icon" data-icon="save" aria-hidden="true"></span><span>Enregistrer mes informations</span></button>
-          <p id="profile-save-status" class="stat-note" role="status" aria-live="polite">Vos modifications ne sont pas encore enregistrées.</p>
+        </div>
+        <div class="card" id="customer-account-api-card">
+          <h3 class="section-title">Sécurisation du compte</h3>
+          <p class="stat-note" style="margin-bottom:14px">Créez votre compte client normal. Les accès administratifs nécessiteront une invitation distincte et une validation.</p>
+          <div class="form-grid">
+            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
+            <div class="field"><label for="customer-api-code">Code de vérification</label><input id="customer-api-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu"></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
+            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mon adresse</button>
+            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
+            <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
+            <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
+          </div>
+          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Les comptes en attente doivent confirmer leurs coordonnées avant la connexion.</p>
         </div>
         <div class="card" id="api-connection-card">
           <h3 class="section-title">Connexion sécurisée à MATA-PAY</h3>
-          <p class="stat-note" style="margin-bottom:14px">Cette liaison vérifie uniquement la disponibilité du backend central. Elle ne transmet aucune donnée personnelle et n’active aucune opération financière réelle.</p>
+          <p class="stat-note" style="margin-bottom:14px">Cette liaison vérifie uniquement la disponibilité du backend central. Les opérations financières restent en mode démonstration.</p>
           <div class="field">
             <label for="client-api-origin">Adresse HTTPS du backend</label>
             <input id="client-api-origin" type="url" inputmode="url" autocomplete="url" placeholder="https://votre-api.example.com">
@@ -992,27 +1002,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <span id="client-api-status" class="stat-note" role="status" aria-live="polite">Backend non vérifié</span>
           </div>
           <p class="stat-note" id="client-api-details" style="margin-top:10px">Les données de démonstration restent stockées localement sur cet appareil.</p>
-        </div>
-        <div class="card" id="customer-account-api-card">
-          <h3 class="section-title">Mon espace client sécurisé</h3>
-          <p class="stat-note" style="margin-bottom:14px">Créez ou ouvrez votre compte client central. Les comptes clients sont distincts des comptes ADMIN. Le jeton de session reste uniquement en mémoire pendant cette visite.</p>
-          <div class="form-grid">
-            <div class="field"><label for="customer-api-name">Nom complet</label><input id="customer-api-name" type="text" maxlength="120" autocomplete="name" placeholder="Votre nom complet"></div>
-            <div class="field"><label for="customer-api-email">Adresse e-mail</label><input id="customer-api-email" type="email" maxlength="254" autocomplete="email" placeholder="vous@exemple.com"></div>
-            <div class="field"><label for="customer-api-phone">Téléphone (facultatif)</label><input id="customer-api-phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+242 ..."></div>
-            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
-            <div class="field"><label for="customer-api-code">Code reçu par e-mail</label><input id="customer-api-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 chiffres"></div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-            <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
-            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mon e-mail</button>
-            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
-            <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
-            <button class="btn btn-light" type="button" id="customer-api-sync-profile" hidden>Synchroniser mon profil</button>
-            <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
-          </div>
-          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Les comptes en attente doivent confirmer leur adresse e-mail avant la connexion.</p>
         </div>
       </section>
 
@@ -1159,25 +1148,13 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     if(owner)owner.textContent=[profile.surname,profile.firstnames].filter(Boolean).join(" ").trim().toLocaleUpperCase("fr-FR")||"NOM DU PROPRIÉTAIRE";
   }
   updateMobikisiCard();
-  document.getElementById("profile-save").addEventListener("click",()=>{
-    const emailField=document.getElementById("profile-email");
-    if(!emailField.checkValidity()){
-      emailField.reportValidity();
-      document.getElementById("profile-save-status").textContent="Vérifiez le format de l’adresse e-mail.";
-      return;
-    }
+  function saveSignupProfile(){
     const data={};
-    profileFields.forEach(key=>{data[key]=document.getElementById("profile-"+key).value.trim();});
-    // Conserve aussi le champ historique pour compatibilité avec les anciennes versions.
+    profileFields.forEach(key=>{const field=document.getElementById("profile-"+key);data[key]=field?field.value.trim():"";});
     data.fullname=[data.surname,data.firstnames].filter(Boolean).join(" ");
-    try{
-      localStorage.setItem(PROFILE_DATA_KEY,JSON.stringify(data));
-      updateMobikisiCard();
-      document.getElementById("profile-save-status").textContent="Informations enregistrées sur cet appareil.";
-    }catch(error){
-      document.getElementById("profile-save-status").textContent="Enregistrement impossible sur cet appareil.";
-    }
-  });
+    localStorage.setItem(PROFILE_DATA_KEY,JSON.stringify(data));
+    updateMobikisiCard();
+  }
 
   function money(amount) { return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)+" FCFA"; }
   function localDateKey(date=new Date()) { return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-"); }
@@ -1459,22 +1436,33 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   function customerApiMessage(message){customerApiStatus.textContent=message;}
   function customerApiFields(){
     return {
-      email:document.getElementById("customer-api-email").value.trim(),
+      email:document.getElementById("profile-email").value.trim(),
       password:document.getElementById("customer-api-password").value,
-      fullName:document.getElementById("customer-api-name").value.trim(),
-      phone:document.getElementById("customer-api-phone").value.trim(),
+      fullName:[document.getElementById("profile-surname").value.trim(),document.getElementById("profile-firstnames").value.trim()].filter(Boolean).join(" "),
+      phone:document.getElementById("profile-phone").value.trim(),
+      surname:document.getElementById("profile-surname").value.trim(),
+      firstNames:document.getElementById("profile-firstnames").value.trim(),
+      profileType:document.getElementById("profile-gender").value,
+      birthDate:document.getElementById("profile-birthdate").value,
+      country:document.getElementById("profile-country").value.trim(),
+      city:document.getElementById("profile-city").value.trim(),
+      district:document.getElementById("profile-district").value.trim(),
+      neighborhood:document.getElementById("profile-neighborhood").value.trim(),
       code:document.getElementById("customer-api-code").value.trim()
     };
   }
   async function withCustomerApiAction(action){
-    const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-sync-profile","customer-api-logout"].map(id=>document.getElementById(id));
+    const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
     buttons.forEach(button=>button.disabled=true);
     try{await action();}catch(error){customerApiMessage(error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.");}
     finally{buttons.forEach(button=>button.disabled=false);}
   }
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify({email:data.email,fullName:data.fullName,password:data.password,...(data.phone?{phone:data.phone}:{})})});
+    if(!data.surname||!data.firstNames||!data.profileType||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez les informations personnelles obligatoires avant l'inscription.");
+    if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
+    saveSignupProfile();
+    await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify({email:data.email,fullName:data.fullName,password:data.password,phone:data.phone,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||null,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood})});
     document.getElementById("customer-api-password").value="";
     customerApiMessage("Compte créé. Consultez votre boîte e-mail et confirmez le code reçu.");
   }));

@@ -731,11 +731,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <div class="stat-note">Opérations enregistrées</div>
           </div>
 
-          <div class="card">
-            <div class="stat-label">Objectif d'épargne</div>
-            <div class="stat-value" id="dashboard-goal">100 000 FCFA</div>
-            <div class="stat-note">Objectif de démonstration</div>
-          </div>
         </div>
 
         <section class="matapay-reference-gallery home-reference-gallery" aria-labelledby="matapay-home-gallery-title">
@@ -755,12 +750,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
         </section>
 
-        <div class="card">
-          <h3 class="section-title">Historique général</h3>
-          <div id="recent-activity" class="empty">
-            Aucune opération pour le moment.
-          </div>
-        </div>
       </section>
 
       <!-- EPARGNE -->
@@ -1352,7 +1341,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       const element=document.getElementById(id);
       if(element)element.textContent=value;
     });
-    renderOperations("recent-activity",5);
     renderOperations("mobikisi-history",5,"Compte Mobikisi");
     renderOperations("savings-history",5);
     renderOperations("history-table");

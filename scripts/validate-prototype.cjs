@@ -21,6 +21,17 @@ const checks = [
   ['indication de simulation', /simulation|simulé|fictif/i.test(html)],
 ];
 
+
+const projectRoot = path.join(__dirname, '..');
+const localAssets = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
+  .map((match) => match[1])
+  .filter((value) => value && !value.startsWith('#') && !/^(https?:|data:|mailto:|tel:|javascript:)/i.test(value));
+const missingAssets = localAssets.filter((asset) => !fs.existsSync(path.join(projectRoot, asset)));
+if (missingAssets.length > 0) {
+  throw new Error('Ressources locales introuvables : ' + missingAssets.join(', '));
+}
+console.log('PASS — ' + localAssets.length + ' référence(s) de ressource locale(s) vérifiée(s)');
+
 const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)];
 if (inlineScripts.length === 0) {
   throw new Error('Aucun script JavaScript intégré trouvé.');

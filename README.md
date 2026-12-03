@@ -30,3 +30,17 @@ Le serveur doit autoriser l’origine exacte du site client dans `CORS_ALLOWED_O
 ## Vérification technique
 
 La commande `node scripts/validate-prototype.cjs` vérifie les éléments structurels, les ressources locales, la syntaxe JavaScript et les garde-fous de la liaison API. Ces contrôles ne remplacent pas des essais dans un navigateur mobile.
+
+## Espace client relié à l’API
+
+Dans **Mon compte → Mon espace client sécurisé**, le prototype propose les parcours suivants :
+
+1. Créer un compte client avec nom, e-mail, mot de passe et téléphone facultatif.
+2. Confirmer l’adresse e-mail avec le code reçu.
+3. Renvoyer le code si nécessaire (sous réserve des limites anti-abus).
+4. Se connecter, consulter le profil serveur et fermer la session.
+
+Le jeton client reste uniquement en mémoire JavaScript : il n’est pas écrit dans `localStorage` ni dans `sessionStorage`. Après rechargement, il faut se reconnecter. Les requêtes utilisent l’origine API configurée plus haut et n’envoient pas de cookies.
+
+Cette liaison ne synchronise pas encore les anciens champs de profil enregistrés localement, les historiques fictifs, l’épargne, la carte Mobikisi ou les demandes de crédit. Ne pas saisir de vraies informations financières ou pièces d’identité dans cette version de démonstration.
+

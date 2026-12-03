@@ -981,6 +981,19 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <button class="btn" type="button" id="profile-save"><span class="button-icon" data-icon="save" aria-hidden="true"></span><span>Enregistrer mes informations</span></button>
           <p id="profile-save-status" class="stat-note" role="status" aria-live="polite">Vos modifications ne sont pas encore enregistrées.</p>
         </div>
+        <div class="card" id="api-connection-card">
+          <h3 class="section-title">Connexion sécurisée à MATA-PAY</h3>
+          <p class="stat-note" style="margin-bottom:14px">Cette liaison vérifie uniquement la disponibilité du backend central. Elle ne transmet aucune donnée personnelle et n’active aucune opération financière réelle.</p>
+          <div class="field">
+            <label for="client-api-origin">Adresse HTTPS du backend</label>
+            <input id="client-api-origin" type="url" inputmode="url" autocomplete="url" placeholder="https://votre-api.example.com">
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
+            <button class="btn" type="button" id="client-api-check">Vérifier la connexion</button>
+            <span id="client-api-status" class="stat-note" role="status" aria-live="polite">Backend non vérifié</span>
+          </div>
+          <p class="stat-note" id="client-api-details" style="margin-top:10px">Les données de démonstration restent stockées localement sur cet appareil.</p>
+        </div>
       </section>
 
       <!-- HISTORIQUE -->
@@ -1347,6 +1360,59 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     renderOperations("savings-history",5);
     renderOperations("history-table");
   }
+
+  // Liaison de disponibilité avec le backend central MATA-PAY.
+  // Aucun jeton client ni aucune donnée financière ne sont transmis à ce stade.
+  const CLIENT_API_ORIGIN_KEY="matapay-api-origin-v1";
+  const apiOriginInput=document.getElementById("client-api-origin");
+  const apiCheckButton=document.getElementById("client-api-check");
+  const apiStatus=document.getElementById("client-api-status");
+  const apiDetails=document.getElementById("client-api-details");
+  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"";}catch(error){console.warn("Adresse API locale indisponible.",error);}
+  function setClientApiStatus(label,detail){
+    apiStatus.textContent=label;
+    apiDetails.textContent=detail;
+  }
+  apiCheckButton.addEventListener("click",async()=>{
+    let origin;
+    try{
+      const raw=apiOriginInput.value.trim();
+      const parsed=new URL(raw);
+      if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/"){
+        throw new Error("Saisissez uniquement l’adresse HTTPS du backend, sans chemin ni identifiants.");
+      }
+      if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1"){
+        throw new Error("Une adresse HTTPS est obligatoire hors environnement local.");
+      }
+      origin=parsed.origin;
+    }catch(error){
+      setClientApiStatus("Adresse invalide",error instanceof Error?error.message:"Vérifiez l’adresse du backend.");
+      return;
+    }
+    apiCheckButton.disabled=true;
+    setClientApiStatus("Vérification…","Connexion au point de contrôle du backend.");
+    try{
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      let response;
+      try{response=await fetch(origin+"/api/v1/health",{method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store",signal:controller.signal});}
+      finally{clearTimeout(timeout);}
+      if(!response.ok)throw new Error("Le backend a répondu avec le code HTTP "+response.status+".");
+      const health=await response.json();
+      if(health.service!=="MATA-PAY ADMIN API"||health.financialMode!=="simulation-only"){
+        throw new Error("Le service détecté ne correspond pas au backend MATA-PAY attendu.");
+      }
+      try{localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);}catch(error){console.warn("Adresse API non mémorisée.",error);}
+      if(health.readiness!=="ready"||health.database!=="connected"){
+        setClientApiStatus("Backend joignable · base indisponible","Le serveur répond, mais PostgreSQL n’est pas prêt. Aucune donnée client n’a été envoyée.");
+      }else{
+        setClientApiStatus("Backend connecté · base disponible","Connexion vérifiée. Les espaces clients et les opérations financières restent en mode démonstration.");
+      }
+    }catch(error){
+      const message=error instanceof Error?(error.name==="AbortError"?"Délai dépassé : le backend n’a pas répondu en 10 secondes.":error.message):"Connexion impossible.";
+      setClientApiStatus("Connexion non établie",message+" Vérifiez l’adresse, le serveur et la configuration CORS.");
+    }finally{apiCheckButton.disabled=false;}
+  });
 
   const STORAGE_KEY="matapay-demo-v1";
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn("Sauvegarde locale indisponible :",error);alert("La sauvegarde locale n'est pas disponible sur cet appareil.");}}

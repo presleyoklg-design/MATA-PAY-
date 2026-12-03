@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#124B35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./matapay-logo.png">
   <meta name="description" content="MATA-PAY — prototype de démonstration pour découvrir les services d’épargne, Mobikisi et de simulation de crédit.">
   <title>MATA-PAY | Épargne et services financiers</title>
 
@@ -1147,7 +1151,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 <div class="row"><span>Référence unique</span><strong>${safe(operation.reference)}</strong></div><div class="row"><span>Statut</span><strong class="status">Confirmé — simulation</strong></div>
 <div class="row"><span>Solde total simulé après dépôt</span><strong>${safe(money(operation.balanceAfter))}</strong></div><div class="row"><span>Description</span><strong>${safe(operation.note)}</strong></div>
 <p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA-PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
-<button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main></body></html>`);
+<button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main>  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .catch(error => console.warn("Installation hors ligne indisponible :", error));
+      });
+    }
+  </script>
+</body></html>`);
     receiptWindow.document.close();
   }
 

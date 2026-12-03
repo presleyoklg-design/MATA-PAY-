@@ -754,16 +754,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- EPARGNE -->
       <section class="page" id="savings">
-        <div class="welcome">
-          <h1>Mon épargne</h1>
-          <p>Choisissez la formule qui correspond à votre projet et suivez son évolution depuis un seul espace.</p>
-        </div>
-        <div class="notice">
-          Prototype de démonstration : toutes les opérations sont fictives. Aucun argent réel n'est collecté,
-          conservé ou transféré. Les taux et conditions sont affichés à titre de présentation et ne déclenchent
-          aucun calcul de rendement automatique.
-        </div>
-
         <section class="matapay-reference-gallery" aria-labelledby="matapay-reference-title">
           <div class="reference-gallery-heading">
             <h3 id="matapay-reference-title">Découvrez MATA-PAY</h3>
@@ -1247,7 +1237,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       calendar.appendChild(button);
     }
     const previous=document.getElementById("checkin-prev"),next=document.getElementById("checkin-next");
-    previous.disabled=year===new Date().getFullYear()&&month===new Date().getMonth()||checkinMonth<new Date(new Date().getFullYear(),new Date().getMonth()-11,1);
+    previous.disabled=false;
     next.disabled=year===new Date().getFullYear()&&month===new Date().getMonth();
   }
   function showCheckinDetail(dayKey){
@@ -1261,8 +1251,16 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     status.textContent=record?"Pointage du jour enregistré à "+record.time+" — "+(record.validated?"validé (simulation).":"en attente de validation."):"Aucun pointage enregistré aujourd'hui.";
     renderBlockedCalendar();showCheckinDetail(selectedCheckinDate);
   }
-  document.getElementById("checkin-prev").addEventListener("click",()=>{checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()-1,1);renderBlockedCalendar();});
-  document.getElementById("checkin-next").addEventListener("click",()=>{checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()+1,1);renderBlockedCalendar();});
+  document.getElementById("checkin-prev").addEventListener("click",()=>{
+    checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()-1,1);
+    selectedCheckinDate=localDateKey(checkinMonth);
+    renderBlockedCalendar();showCheckinDetail(selectedCheckinDate);
+  });
+  document.getElementById("checkin-next").addEventListener("click",()=>{
+    checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()+1,1);
+    selectedCheckinDate=localDateKey(checkinMonth);
+    renderBlockedCalendar();showCheckinDetail(selectedCheckinDate);
+  });
   document.getElementById("blocked-checkin-button").addEventListener("click",()=>{
     const existing=checkinRecordFor(todayKey());
     if(existing){

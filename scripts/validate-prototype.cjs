@@ -24,6 +24,12 @@ const checks = [
   ['mode financier simulé vérifié', /simulation-only/.test(html)],
   ['requête sans cookies ni identifiants', /credentials:\s*['"]omit['"]/.test(html)],
   ['adresse API validée en HTTPS', /Une adresse HTTPS est obligatoire/.test(html)],
+  ['formulaire de création de compte client', /customer-api-register/.test(html)],
+  ['vérification e-mail client', /customers\\/verify-email/.test(html)],
+  ['renvoi du code client', /customers\\/resend-verification/.test(html)],
+  ['connexion et profil client', /customers\\/login/.test(html) && /customers\\/me/.test(html)],
+  ['déconnexion client', /customers\\/logout/.test(html)],
+  ['jeton client non persisté', /let customerSessionToken=null/.test(html) && !/localStorage\\.setItem\\([^,]*customer[^,]*token/i.test(html)],
 ];
 
 

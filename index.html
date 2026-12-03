@@ -824,8 +824,19 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         </div>
         <div class="card savings-modality-card" id="mobikisi-modality-card" hidden>
           <h3 class="section-title">Compte Mobikisi — contributions quotidiennes</h3>
-          <p class="savings-rule-copy">Choisissez votre montant quotidien dans le formulaire ci-dessus. Le calendrier de suivi des contributions Mobikisi sera associé à ce compte ; les autres formules conservent leurs propres modalités.</p>
+          <p class="savings-rule-copy">Choisissez votre montant quotidien dans le formulaire ci-dessus. Consultez ici les jours où une contribution Mobikisi a été enregistrée. Les autres formules conservent leurs propres modalités.</p>
           <p class="stat-note">Montants de référence disponibles : 300, 500, 1 000 ou 2 000 FCFA par jour. Les opérations restent fictives dans ce prototype.</p>
+          <div class="checkin-calendar">
+            <div class="calendar-heading">
+              <button class="calendar-nav" type="button" id="mobikisi-calendar-prev" aria-label="Mois précédent"><span data-icon="chevron-left" aria-hidden="true"></span></button>
+              <strong id="mobikisi-calendar-month">Mois en cours</strong>
+              <button class="calendar-nav" type="button" id="mobikisi-calendar-next" aria-label="Mois suivant"><span data-icon="chevron-right" aria-hidden="true"></span></button>
+            </div>
+            <div class="calendar-grid calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+            <div class="calendar-grid" id="mobikisi-contribution-calendar" aria-label="Calendrier des contributions Mobikisi"></div>
+            <div class="calendar-legend"><span><i class="legend-dot validated"></i> Contribution enregistrée</span></div>
+          </div>
+          <div class="checkin-detail" id="mobikisi-calendar-detail" aria-live="polite">Sélectionnez une date pour consulter les contributions Mobikisi.</div>
         </div>
         <div class="card savings-modality-card" id="simple-modality-card">
           <h3 class="section-title">Épargne Simple — retrait mensuel</h3>
@@ -1271,6 +1282,45 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     status.textContent=record?"Pointage du jour enregistré à "+record.time+" — "+(record.validated?"validé (simulation).":"en attente de validation."):"Aucun pointage enregistré aujourd'hui.";
     renderBlockedCalendar();showCheckinDetail(selectedCheckinDate);
   }
+  let mobikisiCalendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  let selectedMobikisiDate=todayKey();
+  function mobikisiOperationsFor(dayKey){
+    return state.operations.filter(op=>op.product==="Compte Mobikisi"&&op.dayKey===dayKey);
+  }
+  function renderMobikisiCalendar(){
+    const calendar=document.getElementById("mobikisi-contribution-calendar");
+    const year=mobikisiCalendarMonth.getFullYear(),month=mobikisiCalendarMonth.getMonth();
+    document.getElementById("mobikisi-calendar-month").textContent=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(mobikisiCalendarMonth);
+    calendar.replaceChildren();
+    const firstDay=(new Date(year,month,1).getDay()+6)%7,daysInMonth=new Date(year,month+1,0).getDate();
+    for(let i=0;i<firstDay;i++){const blank=document.createElement("span");blank.setAttribute("aria-hidden","true");calendar.appendChild(blank);}
+    for(let day=1;day<=daysInMonth;day++){
+      const date=new Date(year,month,day),key=localDateKey(date),records=mobikisiOperationsFor(key);
+      const button=document.createElement("button");button.type="button";button.className="calendar-day";button.textContent=String(day);
+      button.setAttribute("aria-label",new Intl.DateTimeFormat("fr-FR",{dateStyle:"full"}).format(date)+(records.length?" — contribution enregistrée":" — aucune contribution"));
+      if(key===selectedMobikisiDate)button.classList.add("is-selected");
+      if(records.length)button.classList.add("is-validated");
+      if(key>todayKey())button.disabled=true;
+      button.addEventListener("click",()=>{selectedMobikisiDate=key;renderMobikisiCalendar();showMobikisiCalendarDetail(key);});
+      calendar.appendChild(button);
+    }
+    document.getElementById("mobikisi-calendar-prev").disabled=false;
+    document.getElementById("mobikisi-calendar-next").disabled=year===new Date().getFullYear()&&month===new Date().getMonth();
+  }
+  function showMobikisiCalendarDetail(dayKey){
+    const records=mobikisiOperationsFor(dayKey),detail=document.getElementById("mobikisi-calendar-detail");
+    const date=new Date(dayKey+"T12:00:00").toLocaleDateString("fr-FR",{dateStyle:"full"});
+    const total=records.reduce((sum,item)=>sum+item.amount,0);
+    detail.textContent=records.length?date+" : "+records.length+" contribution(s), total "+money(total)+".":date+" : aucune contribution Mobikisi enregistrée.";
+  }
+  document.getElementById("mobikisi-calendar-prev").addEventListener("click",()=>{
+    mobikisiCalendarMonth=new Date(mobikisiCalendarMonth.getFullYear(),mobikisiCalendarMonth.getMonth()-1,1);
+    selectedMobikisiDate=localDateKey(mobikisiCalendarMonth);renderMobikisiCalendar();showMobikisiCalendarDetail(selectedMobikisiDate);
+  });
+  document.getElementById("mobikisi-calendar-next").addEventListener("click",()=>{
+    mobikisiCalendarMonth=new Date(mobikisiCalendarMonth.getFullYear(),mobikisiCalendarMonth.getMonth()+1,1);
+    selectedMobikisiDate=localDateKey(mobikisiCalendarMonth);renderMobikisiCalendar();showMobikisiCalendarDetail(selectedMobikisiDate);
+  });
   document.getElementById("checkin-prev").addEventListener("click",()=>{
     checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()-1,1);
     selectedCheckinDate=localDateKey(checkinMonth);
@@ -1518,7 +1568,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       state.balance=state.operations.reduce((total,op)=>total+op.amount,0);saveState();
     }catch(error){console.warn("Données locales non récupérables :",error);}
   }
-  loadState();updateDepositRule();updateInterface();refreshSavingsTracking();
+  loadState();updateDepositRule();updateInterface();refreshSavingsTracking();renderMobikisiCalendar();showMobikisiCalendarDetail(selectedMobikisiDate);
 
   // Diaporamas MATA-PAY : rotation automatique toutes les 15 secondes et geste tactile.
   document.querySelectorAll(".matapay-slideshow").forEach(slideshow => {

@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#124B35">
-  <title>MATA PAY | Votre avenir commence ici</title>
+  <meta name="description" content="MATA-PAY — prototype de démonstration pour découvrir les services d’épargne, Mobikisi et de simulation de crédit.">
+  <title>MATA-PAY | Épargne et services financiers</title>
 
   <style>
     :root {
@@ -135,6 +136,9 @@
     .topbar h2 {
       font-size: 18px;
     }
+    .topbar-brand{display:flex;align-items:center;gap:13px;min-width:0}
+    .brand-logo{width:48px;height:48px;object-fit:contain;flex:0 0 auto;border-radius:10px}
+    @media(max-width:480px){.brand-logo{width:40px;height:40px}.topbar-brand{gap:9px}}
 
     .user {
       display: flex;
@@ -488,6 +492,182 @@
         font-size: 23px;
       }
     }
+
+/* MATA-PAY CLIENT — REFONTE VISUELLE */
+:root{--green:#124B35;--green-light:#EAF3ED;--gold:#D9AD45;--gold-light:#FBF4E3;--bg:#F4F7F3;--text:#20352A;--muted:#738177;--border:#E3EAE4;--shadow:0 12px 32px rgba(18,75,53,.075)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);letter-spacing:-.01em}
+.sidebar{background:linear-gradient(180deg,#103F2D 0%,#124B35 62%,#0D3828 100%);padding:30px 17px}
+.brand{font-size:27px;letter-spacing:.4px}.brand small{font-size:9px;letter-spacing:1.8px}
+.menu-label{margin-top:42px;font-weight:700}
+.nav-btn{border-radius:12px;padding:14px 13px;font-weight:550;transition:background .18s,transform .18s}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.14);color:#F2D27F;transform:translateX(2px)}
+.main{background:var(--bg)}
+.topbar{height:78px;padding:0 clamp(18px,4vw,46px);box-shadow:0 2px 12px rgba(20,50,32,.025);position:sticky;top:0;z-index:8}
+.topbar h2{font-size:17px;font-weight:750;color:#183C2B}.user{gap:12px;font-weight:650;color:#234333}
+.avatar{width:68px;height:68px;min-width:68px;border:3px solid #F0E2B9;box-shadow:0 4px 14px rgba(18,75,53,.16);overflow:hidden;font-size:23px}
+    .avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+    .user{gap:14px}
+    @media(max-width:850px){.avatar{width:58px;height:58px;min-width:58px;font-size:20px}}
+.content{max-width:1240px;padding:34px clamp(16px,3vw,38px) 46px}
+.welcome{position:relative;overflow:hidden;padding:30px 32px;border-radius:22px;background:linear-gradient(115deg,#124B35 0%,#1B6849 72%,#267451 100%);color:#fff;margin-bottom:24px;box-shadow:0 15px 34px rgba(18,75,53,.16)}
+.welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-68px;top:-128px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.welcome h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin-bottom:10px;color:#fff;position:relative;z-index:1}
+.welcome p{font-size:14px;color:#E1EEE5;max-width:620px;position:relative;z-index:1}
+.grid{gap:16px;margin-bottom:20px}
+.card{border:1px solid #E5ECE6;border-radius:18px;padding:23px;background:#fff;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{box-shadow:0 15px 34px rgba(18,75,53,.10)}
+.stat-label{font-size:12px;font-weight:650;letter-spacing:.02em}
+.stat-value{font-size:clamp(23px,3vw,29px);letter-spacing:-.04em;margin:12px 0 7px}
+.stat-note{font-size:11px;line-height:1.6}
+.section-title{font-size:16px;font-weight:750;color:#1D3F2D;margin-bottom:18px}
+.actions{gap:12px}.action{border-radius:15px;padding:20px 12px;min-height:112px;font-weight:700;line-height:1.4;transition:all .18s}
+.action:hover{transform:translateY(-3px);border-color:#D9AD45;background:#FFFCF4;box-shadow:0 8px 18px rgba(18,75,53,.07)}
+.action-icon{font-size:25px}
+.field{margin-bottom:18px}.field label{font-size:12px;color:#31483A}
+.field input,.field select{padding:14px 15px;border-radius:11px;border-color:#DDE6DE;background:#FBFCFB;min-height:48px}
+.field input:focus,.field select:focus{border-color:#1C7650;box-shadow:0 0 0 3px rgba(28,118,80,.10)}
+.btn{border-radius:11px;padding:14px 20px;min-height:46px;box-shadow:0 5px 12px rgba(18,75,53,.12);transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.btn-light{box-shadow:none;border:1px solid #D8E7DC}
+.notice{border:1px solid #F0E0B5;border-radius:13px;padding:15px 17px;line-height:1.7}
+.mobikisi{border-radius:21px;padding:28px;min-height:225px;box-shadow:0 14px 30px rgba(18,75,53,.18);border:1px solid rgba(255,255,255,.13)}
+.mobikisi h2{font-size:21px}.mobikisi .number{font-size:18px;font-weight:700}
+.result{border:1px solid #D8E8DC;border-radius:13px}
+.table-wrap{border:1px solid var(--border);border-radius:13px}
+table{min-width:560px;background:#fff}th{background:#F7FAF7;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+td{font-size:12px}tr:last-child td{border-bottom:0}
+.empty{border:1px dashed #DCE6DE;border-radius:13px;background:#FAFCFA}
+.mobile-nav{height:72px;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 24px rgba(20,50,32,.07);border-top:1px solid #E4EBE5}
+.mobile-nav button{min-width:54px;font-weight:600;gap:4px}.mobile-nav button.active{color:var(--green)}.mobile-nav span{font-size:20px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(217,173,69,.45);outline-offset:2px}
+@media(max-width:850px){.main{padding-bottom:82px}.topbar{height:66px}.content{padding:20px 15px 30px}.welcome{padding:24px 21px;border-radius:19px;margin-bottom:18px}.grid{gap:11px}.card{padding:18px;border-radius:16px;margin-bottom:14px}.actions{gap:9px}.action{min-height:100px;padding:15px 8px;font-size:12px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.grid .card{padding:16px 14px}.grid .stat-value{font-size:21px;overflow-wrap:anywhere}.form-grid{grid-template-columns:1fr}.welcome h1{font-size:23px}.welcome p{font-size:13px}.mobikisi{min-height:205px;padding:23px}.btn{width:100%}.mobile-nav button{font-size:9px}}
+.avatar{cursor:pointer;padding:0;flex:0 0 auto;display:grid;place-items:center;background:var(--gold-light);color:var(--green);border-radius:50%;font-weight:800;line-height:1;transition:transform .18s,border-color .18s}
+.avatar:hover{transform:scale(1.04);border-color:var(--gold)}
+.avatar:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+.user-label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:750}
+.user-label small{font-size:10px;color:var(--muted);font-weight:500}
+@media(max-width:480px){.user{gap:9px}.user-label{font-size:12px}.user-label small{font-size:9px}}
+.account-shortcut{border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}.account-shortcut small{display:block;font-size:10px;font-weight:500;color:#718277;margin-top:3px}.field input,.field select{font:inherit}.field input::placeholder{color:#89968D}@media(max-width:620px){.form-grid{grid-template-columns:1fr}.account-shortcut{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+  
+    /* Galerie de présentation MATA-PAY — réintégrée sans remplacer l'interface */
+    .matapay-reference-gallery{margin:24px 0;padding:18px;border:1px solid var(--border);border-radius:16px;background:var(--white);box-shadow:var(--shadow)}
+    .welcome-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,46%);align-items:center;gap:22px;padding:0;background:transparent;box-shadow:none;border-radius:0;color:var(--text)}
+    .welcome-home:after{display:none}
+    .welcome-home-copy{position:relative;z-index:1}
+    .welcome-home-media{position:relative;z-index:1;min-width:0;width:100%;height:280px;align-self:stretch;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none}
+    .welcome-home h1{color:var(--green);font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.25;margin:0;text-shadow:none}
+    .welcome-home-media img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center top;border:0;border-radius:0;box-shadow:none}
+    @media(max-width:620px){.welcome-home{grid-template-columns:1fr;gap:12px;padding:20px 16px}.welcome-home-media{max-width:100%;height:300px}.welcome-home-media img{height:100%;max-height:none;object-fit:contain;object-position:center top}}
+    .savings-rule-copy{font-size:13px;line-height:1.75;color:#53665A;margin-bottom:14px}
+    .checkin-calendar{border:1px solid var(--border);border-radius:14px;padding:14px;margin:14px 0;background:#FBFDFB}
+    .calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:var(--green)}
+    .calendar-nav{width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--green);font-size:24px;line-height:1}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+    .calendar-weekdays{margin-bottom:7px;color:var(--muted);font-size:10px;text-align:center;font-weight:700}
+    .calendar-day{min-width:0;min-height:39px;border:1px solid transparent;border-radius:9px;background:#fff;color:var(--text);font-size:12px;position:relative}
+    .calendar-day:disabled{opacity:.35;cursor:default;background:#F1F4F1}
+    .calendar-day.is-selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:800}
+    .calendar-day.is-pending:after,.calendar-day.is-validated:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;bottom:4px;left:calc(50% - 3px)}
+    .calendar-day.is-pending:after{background:#D9AD45}
+    .calendar-day.is-validated:after{background:#198754}
+    .calendar-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px;color:var(--muted);font-size:10px}
+    .calendar-legend span{display:flex;align-items:center;gap:5px}
+    .legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+    .legend-dot.pending{background:#D9AD45}.legend-dot.validated{background:#198754}
+    .checkin-detail{margin-top:12px;padding:12px;border-radius:10px;background:#F5F8F5;color:#52665A;font-size:12px;line-height:1.7}
+    @media(max-width:380px){.calendar-grid{gap:3px}.calendar-day{min-height:35px;font-size:11px}.calendar-legend{gap:8px}}
+    .reference-gallery-heading{margin-bottom:14px}
+    .reference-gallery-heading h3{color:var(--green);font-size:19px;margin:3px 0 6px}
+    .reference-gallery-heading p{color:var(--muted);font-size:12px;line-height:1.6}
+    .reference-slideshow{max-width:560px;margin:0 auto}
+    .reference-slides{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:#F2F3F0;touch-action:pan-y;user-select:none}
+    .reference-slide{display:none;margin:0;text-align:center}
+    .reference-slide.is-active{display:block;animation:referenceFade .4s ease}
+    .reference-slide img{display:block;width:100%;max-height:650px;aspect-ratio:2/3;object-fit:contain;background:#F2F3F0;-webkit-user-drag:none}
+    @keyframes referenceFade{from{opacity:.65}to{opacity:1}}
+    @media(max-width:420px){.matapay-reference-gallery{padding:13px}.reference-slide img{max-height:560px}}
+    @media(prefers-reduced-motion:reduce){.reference-slide.is-active{animation:none}}
+/* Finition professionnelle — composants et états interactifs */
+:root{--green:#124B35;--green-dark:#0B3525;--green-light:#EAF3ED;--gold:#D9AD45;--gold-light:#FBF4E3;--bg:#F4F7F4;--text:#20352A;--muted:#738177;--border:#E3EAE4;--shadow:0 10px 28px rgba(18,75,53,.065)}
+body{line-height:1.55}button{-webkit-tap-highlight-color:transparent}button:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.sidebar{width:258px;padding:30px 18px;background:linear-gradient(180deg,#103F2D,#124B35 62%,#0D3828)}.main{width:calc(100% - 258px);margin-left:258px}
+.brand{font-size:25px;letter-spacing:.5px}.menu-label{margin-top:34px;font-weight:750}.nav-btn{min-height:46px;gap:12px;border:1px solid transparent;border-radius:12px;padding:12px 13px;font-size:13px}.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.13);color:#F2D27F}
+.nav-icon{width:19px;height:19px;display:grid;place-items:center;flex:0 0 19px}.nav-icon svg,.action-icon svg,.button-icon svg,.mobile-nav svg,.calendar-nav svg{width:100%;height:100%;display:block}
+.topbar{height:76px;position:sticky;top:0;z-index:12;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}.topbar h2{font-size:16px;letter-spacing:-.02em}
+.content{max-width:1260px;padding:30px clamp(16px,3vw,38px) 48px}.welcome{border-radius:20px}.welcome:not(.welcome-home){padding:25px 28px}.welcome:not(.welcome-home) h1{font-size:clamp(22px,2.6vw,28px)}
+.card{border-radius:17px;box-shadow:0 7px 24px rgba(18,75,53,.045);transition:border-color .18s,box-shadow .18s}.card:hover{border-color:#D8E5DB;box-shadow:0 11px 28px rgba(18,75,53,.075)}
+.actions{grid-template-columns:repeat(4,minmax(0,1fr))}.action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:112px;border-radius:15px;font-weight:700}.action-icon{width:28px;height:28px;color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:11px;font-weight:700;box-shadow:0 5px 13px rgba(18,75,53,.10)}.btn-light{border:1px solid #D8E7DC;box-shadow:none}.button-icon{width:17px;height:17px;display:inline-flex;flex:0 0 17px}
+.field input,.field select{min-height:49px;border-radius:11px}.field small{display:block;margin-top:6px}.result{display:none;overflow-wrap:anywhere}.result p{margin-top:7px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:570px}th,td{vertical-align:middle}td .btn{min-height:38px;padding:9px 12px;font-size:11px;white-space:nowrap}
+.calendar-nav{display:grid;place-items:center}.calendar-nav span{width:18px;height:18px}.calendar-day{font-weight:600;transition:background .15s,border-color .15s}.calendar-day:hover:not(:disabled){background:#EAF3ED;border-color:#BFD5C5}.checkin-detail{border:1px solid #E4ECE5}
+.mobile-nav{padding:6px 5px calc(6px + env(safe-area-inset-bottom));height:calc(68px + env(safe-area-inset-bottom));gap:2px}.mobile-nav button{position:relative;min-width:0;flex:1;min-height:50px;padding:5px 2px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:10px;font-weight:650}.mobile-nav button>span:first-child{width:21px;height:21px;display:grid;place-items:center}.mobile-nav button>span:first-child svg{width:21px;height:21px}.mobile-nav button.active{color:var(--green)}.mobile-nav button.active:before{content:"";position:absolute;top:0;width:30px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}.mobile-label{font-size:9px!important;line-height:1.15!important;font-weight:600;letter-spacing:0}
+.avatar{border:2px solid #EAD9A8;box-shadow:0 3px 10px rgba(18,75,53,.10)}#profile-save-status{display:block;margin-top:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+@media(max-width:950px){.sidebar{width:220px}.main{width:calc(100% - 220px);margin-left:220px}}
+@media(max-width:850px){.sidebar{display:none}.main{width:100%;margin-left:0;padding-bottom:calc(75px + env(safe-area-inset-bottom))}.topbar{height:66px}.content{padding:20px 15px 30px}.welcome:not(.welcome-home){padding:22px 20px}.mobile-nav{display:flex}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{max-width:100%}.topbar-brand{min-width:0}.topbar h2{font-size:14px}.user-label small{display:none}}
+@media(max-width:390px){.grid{gap:9px}.grid .card{padding:14px 12px}.grid .stat-value{font-size:19px}.mobile-nav button{font-size:9px}.mobile-label{font-size:8px!important}.content{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page{animation:none}.card,.btn,.action,.nav-btn{transition:none}}
+
+  
+/* Carte Mobikisi — identité visuelle et informations du titulaire */
+.mobikisi-card{max-width:520px;min-height:270px;padding:24px 26px;background:radial-gradient(circle at 90% 8%,rgba(217,173,69,.20),transparent 32%),linear-gradient(128deg,#0B3525 0%,#124B35 58%,#1D6848 100%);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 38px rgba(8,48,31,.24);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.mobikisi-card:after{z-index:-1;width:240px;height:240px;right:-95px;bottom:-130px;border:1px solid rgba(255,255,255,.17);box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025)}
+.mobikisi-card-head{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.mobikisi-logo{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#fff;padding:4px}.mobikisi-brand{display:flex;flex-direction:column;gap:3px}.mobikisi-brand strong{font-size:19px;letter-spacing:1.2px;color:#F5D887}.mobikisi-brand span{font-size:10px;letter-spacing:1.7px;color:#E3EEE6;font-weight:700}.mobikisi-chip{display:none}.mobikisi-card-chip{position:relative;z-index:1;width:47px;height:36px;margin:13px 0 0 2px;border:1px solid #D7C58E;border-radius:8px;background:linear-gradient(135deg,#E8D9A8,#B89D5D);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);overflow:hidden}.mobikisi-card-chip:before,.mobikisi-card-chip:after{content:"";position:absolute;background:transparent;border:1px solid rgba(91,76,43,.62)}.mobikisi-card-chip:before{left:15px;top:0;width:16px;height:100%;border-top:0;border-bottom:0}.mobikisi-card-chip:after{left:0;top:11px;width:100%;height:12px;border-left:0;border-right:0}.mobikisi-card-number{position:relative;z-index:1;margin:20px 0 12px;font-size:clamp(17px,3vw,21px);font-weight:750;letter-spacing:2.2px;color:#fff}.mobikisi-card-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.mobikisi-owner,.mobikisi-contact{display:flex;flex-direction:column;gap:5px;min-width:0}.mobikisi-owner span,.mobikisi-contact span{font-size:9px;letter-spacing:1.1px;color:#C8DCCF;font-weight:700}.mobikisi-owner strong,.mobikisi-contact strong{font-size:12px;letter-spacing:.5px;color:#fff;overflow-wrap:anywhere}.mobikisi-card-status{position:relative;z-index:1;margin-top:14px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);font-size:9px;letter-spacing:1.25px;color:#F5D887;font-weight:750}
+@media(max-width:480px){.mobikisi-card{min-height:245px;padding:20px;border-radius:18px}.mobikisi-logo{width:46px;height:46px}.mobikisi-brand strong{font-size:17px}.mobikisi-card-number{letter-spacing:1.5px}.mobikisi-owner strong,.mobikisi-contact strong{font-size:11px}}
+
+
+    /* INTERACTIONS DES ICONES — DESIGN ACTIF MATA-PAY */
+.nav-btn,.mobile-nav button,.action,.btn,.calendar-nav{
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-btn .nav-icon{
+  width:36px;height:36px;flex:0 0 36px;border-radius:11px;
+  display:grid;place-items:center;color:#D8E8DD;
+  background:rgba(255,255,255,.075);
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.nav-btn .nav-icon svg{width:20px;height:20px;stroke-width:1.9}
+.nav-btn:hover .nav-icon,.nav-btn:focus-visible .nav-icon,
+.nav-btn.active .nav-icon{
+  color:#173E2B;background:linear-gradient(145deg,#F7DF9A,#D9AD45);
+  box-shadow:0 4px 13px rgba(217,173,69,.25);
+}
+.nav-btn:active .nav-icon{transform:scale(.92)}
+.mobile-nav button [data-icon]{
+  width:42px;height:32px;display:grid;place-items:center;border-radius:12px;
+  color:#75857A;background:transparent;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.mobile-nav button [data-icon] svg{width:21px;height:21px;stroke-width:1.9}
+.mobile-nav button.active [data-icon],.mobile-nav button:focus-visible [data-icon]{
+  color:#17452F;background:linear-gradient(145deg,#FFF4D5,#F1D27E);
+  box-shadow:0 4px 13px rgba(217,173,69,.24);
+}
+.mobile-nav button:active [data-icon]{transform:scale(.91);background:#E9C15C;color:#173E2B}
+.mobile-nav button.active{color:#17452F}
+.mobile-nav button.active .mobile-label{font-weight:800}
+.action{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.action:active,.action:focus-visible{
+  border-color:#D9AD45;background:#FFFAEB;
+  box-shadow:0 0 0 3px rgba(217,173,69,.18),0 9px 22px rgba(18,75,53,.08);
+}
+.action:active{transform:scale(.98)}
+.action-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;
+  color:#174B35;background:#EDF4EE;transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.action:active .action-icon,.action:focus-visible .action-icon{
+  color:#173E2B;background:linear-gradient(145deg,#FFF1C7,#EBC65F);
+  box-shadow:0 5px 14px rgba(217,173,69,.25);transform:translateY(-1px)
+}
+.btn:active,.calendar-nav:active{transform:translateY(1px) scale(.98);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .nav-btn .nav-icon,.mobile-nav button [data-icon],.action,.action-icon{transition:none}
+}
+
   </style>
 </head>
 
@@ -496,20 +676,21 @@
 
   <aside class="sidebar">
     <div class="brand">
-      MataPay
+      MATA-PAY
       <small>ÉPARGNE & MICROFINANCE</small>
     </div>
 
     <div class="menu-label">MENU PRINCIPAL</div>
 
-    <button class="nav-btn active" data-page="dashboard">⌂ Tableau de bord</button>
-    <button class="nav-btn" data-page="savings">◈ Mon épargne</button>
-    <button class="nav-btn" data-page="mobikisi">▣ Carte Mobikisi</button>
-    <button class="nav-btn" data-page="credit">↗ Simulation crédit</button>
-    <button class="nav-btn" data-page="history">◷ Historique</button>
+    <button class="nav-btn active" type="button" data-page="dashboard" aria-current="page"><span class="nav-icon" data-icon="home" aria-hidden="true"></span><span>Tableau de bord</span></button>
+    <button class="nav-btn" type="button" data-page="savings"><span class="nav-icon" data-icon="wallet" aria-hidden="true"></span><span>Mon épargne</span></button>
+    <button class="nav-btn" type="button" data-page="mobikisi"><span class="nav-icon" data-icon="credit-card" aria-hidden="true"></span><span>Carte Mobikisi</span></button>
+    <button class="nav-btn" type="button" data-page="credit"><span class="nav-icon" data-icon="calculator" aria-hidden="true"></span><span>Simulation crédit</span></button>
+    <button class="nav-btn" type="button" data-page="history"><span class="nav-icon" data-icon="history" aria-hidden="true"></span><span>Historique</span></button>
+    <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Mon compte</span></button>
 
     <div class="sidebar-bottom">
-      MATA PAY<br>
+      MATA-PAY<br>
       Prototype de démonstration<br>
       Version 1.0
     </div>
@@ -517,10 +698,11 @@
 
   <main class="main">
     <header class="topbar">
-      <h2 id="page-title">Tableau de bord</h2>
+      <div class="topbar-brand"><img class="brand-logo" src="matapay-logo.png" alt="Logo MATA-PAY"><h2 id="page-title">Tableau de bord</h2></div>
       <div class="user">
-        <div class="avatar">M</div>
-        <span>Mon espace</span>
+        <button class="avatar" type="button" id="profile-photo-trigger" aria-label="Ajouter ou modifier la photo de profil" title="Ajouter ou modifier la photo de profil">M</button>
+        <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="user-label account-shortcut" type="button" data-go="account">Mon compte<small>Informations personnelles</small></button>
       </div>
     </header>
 
@@ -528,16 +710,20 @@
 
       <!-- TABLEAU DE BORD -->
       <section class="page active" id="dashboard">
-        <div class="welcome">
-          <h1>Bienvenue chez MATA PAY</h1>
-          <p>Votre épargne, vos projets et votre avenir commencent ici.</p>
+        <div class="welcome welcome-home">
+          <div class="welcome-home-copy">
+            <h1>Bienvenue chez MATA-PAY</h1>
+          </div>
+          <div class="welcome-home-media">
+            <img src="assets/images/matapay-representante(1).jpg" alt="Photo de bienvenue MATA-PAY avec la représentante" fetchpriority="high">
+          </div>
         </div>
 
         <div class="grid">
           <div class="card">
-            <div class="stat-label">Épargne simulée</div>
+            <div class="stat-label">Total des dépôts simulés</div>
             <div class="stat-value" id="dashboard-balance">0 FCFA</div>
-            <div class="stat-note">Total des versements fictifs</div>
+            <div class="stat-note">Toutes les formules confondues</div>
           </div>
 
           <div class="card">
@@ -553,30 +739,25 @@
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="section-title">Accès rapide</h3>
-          <div class="actions">
-            <button class="action" data-go="savings">
-              <div class="action-icon">💰</div>
-              Épargner
-            </button>
-            <button class="action" data-go="mobikisi">
-              <div class="action-icon">▣</div>
-              Mobikisi
-            </button>
-            <button class="action" data-go="credit">
-              <div class="action-icon">📊</div>
-              Simuler un crédit
-            </button>
-            <button class="action" data-go="history">
-              <div class="action-icon">◷</div>
-              Historique
-            </button>
+        <section class="matapay-reference-gallery home-reference-gallery" aria-labelledby="matapay-home-gallery-title">
+          <div class="reference-gallery-heading">
+            <h3 id="matapay-home-gallery-title">Découvrez MATA-PAY</h3>
+            <p>Des solutions d’épargne et des services conçus pour vous accompagner.</p>
           </div>
-        </div>
+          <div class="reference-slideshow matapay-slideshow" id="matapay-home-slideshow" role="group" aria-roledescription="diaporama" aria-label="Diaporama de présentation MATA-PAY" tabindex="0">
+            <div class="reference-slides">
+              <figure class="reference-slide is-active" aria-hidden="false">
+                <img src="assets/images/matapay-point-depart-pret.jpg" alt="Un homme et une femme portant des gilets jaunes" loading="lazy">
+              </figure>
+              <figure class="reference-slide" aria-hidden="true" inert>
+                <img src="assets/images/matapay-point-depart-pret(1).jpg" alt="Un homme sur une ligne de course" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </section>
 
         <div class="card">
-          <h3 class="section-title">Activité récente</h3>
+          <h3 class="section-title">Historique général</h3>
           <div id="recent-activity" class="empty">
             Aucune opération pour le moment.
           </div>
@@ -587,13 +768,34 @@
       <section class="page" id="savings">
         <div class="welcome">
           <h1>Mon épargne</h1>
-          <p>Découvrez les trois formules MATA PAY selon les modalités des affiches de référence.</p>
+          <p>Choisissez la formule qui correspond à votre projet et suivez son évolution depuis un seul espace.</p>
         </div>
         <div class="notice">
           Prototype de démonstration : toutes les opérations sont fictives. Aucun argent réel n'est collecté,
           conservé ou transféré. Les taux et conditions sont affichés à titre de présentation et ne déclenchent
           aucun calcul de rendement automatique.
         </div>
+
+        <section class="matapay-reference-gallery" aria-labelledby="matapay-reference-title">
+          <div class="reference-gallery-heading">
+            <h3 id="matapay-reference-title">Découvrez MATA-PAY</h3>
+            <p>Les supports visuels de présentation de nos formules et services.</p>
+          </div>
+          <div class="reference-slideshow matapay-slideshow" id="matapay-reference-slideshow" role="group" aria-roledescription="diaporama" aria-label="Affiches de présentation MATA-PAY" tabindex="0">
+            <div class="reference-slides">
+              <figure class="reference-slide is-active" aria-hidden="false">
+                <img src="assets/images/matapay-reference-epargne.jpg" alt="Affiche MATA-PAY présentant les formules d'épargne" loading="lazy">
+              </figure>
+              <figure class="reference-slide" aria-hidden="true" inert>
+                <img src="assets/images/matapay-reference-representante.jpg" alt="Affiche MATA-PAY présentant les services avec une représentante" loading="lazy">
+              </figure>
+              <figure class="reference-slide" aria-hidden="true" inert>
+                <img src="assets/images/matapay-reference-representant.jpg" alt="Affiche MATA-PAY présentant les services avec un représentant" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </section>
+
         <div class="grid">
           <div class="card">
             <div class="stat-label">Épargne Simple</div>
@@ -608,14 +810,8 @@
           <div class="card">
             <div class="stat-label">Compte Mobikisi</div>
             <div class="stat-value">Dès 300 FCFA</div>
-            <div class="stat-note">Contributions quotidiennes : 300, 500 ou 1 000 FCFA</div>
+            <div class="stat-note">Contributions quotidiennes : 300, 500, 1 000 ou 2 000 FCFA</div>
           </div>
-        </div>
-        <div class="card">
-          <h3 class="section-title">Modalités des formules</h3>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Simple :</strong> compte ouvert, retrait mensuel et taux de 10 % indiqué sur l'affiche.</p>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Bloquée :</strong> durée d'un an avec pointage journalier.</p>
-          <p style="font-size:13px;line-height:1.8"><strong>Compte Mobikisi :</strong> contribution quotidienne à partir de 300 FCFA, avec les montants de référence de 300, 500 et 1 000 FCFA.</p>
         </div>
         <div class="card">
           <h3 class="section-title">Mon solde total simulé</h3>
@@ -638,6 +834,7 @@
               <option value="300">300 FCFA / jour</option>
               <option value="500">500 FCFA / jour</option>
               <option value="1000">1 000 FCFA / jour</option>
+              <option value="2000">2 000 FCFA / jour</option>
             </select>
             <small class="stat-note">Montants de référence repris des affiches.</small>
           </div>
@@ -650,19 +847,34 @@
             <label for="deposit-note">Description (facultatif)</label>
             <input type="text" id="deposit-note" maxlength="120" placeholder="Exemple : Contribution du jour">
           </div>
-          <button class="btn" id="deposit-button">Enregistrer l'opération fictive</button>
+          <button class="btn" type="button" id="deposit-button"><span class="button-icon" data-icon="plus-circle" aria-hidden="true"></span><span>Enregistrer l’opération fictive</span></button>
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
         <div class="card">
-          <h3 class="section-title">Suivi des modalités</h3>
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Simple :</strong> une demande de retrait mensuel peut être simulée. Le prototype ne calcule pas de rendement et ne verse pas d'argent.</p>
-          <button class="btn btn-light" id="simple-withdrawal-button">Simuler une demande de retrait mensuel</button>
+          <h3 class="section-title">Épargne Simple — retrait mensuel</h3>
+          
+          <button class="btn btn-light" type="button" id="simple-withdrawal-button"><span class="button-icon" data-icon="calendar-clock" aria-hidden="true"></span><span>Simuler une demande de retrait mensuel</span></button>
           <div class="result" id="simple-withdrawal-result" aria-live="polite"></div>
-          <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
-          <p style="font-size:13px;line-height:1.8;margin-bottom:12px"><strong>Épargne Bloquée :</strong> durée de référence d'un an et pointage journalier.</p>
-          <button class="btn btn-light" id="blocked-checkin-button">Effectuer le pointage du jour (simulation)</button>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Épargne Bloquée — fiche de pointage</h3>
+          
+          <div class="checkin-calendar">
+            <div class="calendar-heading">
+              <button class="calendar-nav" type="button" id="checkin-prev" aria-label="Mois précédent"><span data-icon="chevron-left" aria-hidden="true"></span></button>
+              <strong id="checkin-month-label">Mois en cours</strong>
+              <button class="calendar-nav" type="button" id="checkin-next" aria-label="Mois suivant"><span data-icon="chevron-right" aria-hidden="true"></span></button>
+            </div>
+            <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+              <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+            </div>
+            <div class="calendar-grid" id="blocked-checkin-calendar" aria-label="Calendrier des pointages"></div>
+            <div class="calendar-legend"><span><i class="legend-dot pending"></i> En attente de validation</span><span><i class="legend-dot validated"></i> Validé par l'administration</span></div>
+          </div>
+          <button class="btn btn-light" type="button" id="blocked-checkin-button"><span class="button-icon" data-icon="calendar-check" aria-hidden="true"></span><span>Enregistrer le pointage du jour</span></button>
           <div class="stat-note" id="blocked-checkin-status" style="margin-top:10px">Aucun pointage enregistré aujourd'hui.</div>
           <div class="result" id="blocked-checkin-result" aria-live="polite"></div>
+          <div class="checkin-detail" id="blocked-checkin-detail" aria-live="polite">Sélectionnez une date pour consulter son détail.</div>
         </div>
         <div class="card"><h3 class="section-title">Historique et reçus</h3><div id="savings-history" class="empty">Aucun dépôt enregistré.</div></div>
       </section>
@@ -671,18 +883,25 @@
       <section class="page" id="mobikisi">
         <div class="welcome">
           <h1>Carte Mobikisi</h1>
-          <p>Votre support de suivi des versements d'épargne.</p>
+          <p>Retrouvez votre carte de suivi et consultez les contributions enregistrées.</p>
         </div>
 
         <div class="notice">
           Carte numérique fictive destinée à tester l'expérience utilisateur.
         </div>
 
-        <div class="mobikisi">
-          <h2>MATA PAY</h2>
-          <small>CARTE MOBIKISI</small>
-          <div class="number">MP •••• •••• 0001</div>
-          <small>CARTE DE SUIVI — DÉMONSTRATION</small>
+        <div class="mobikisi mobikisi-card" aria-label="Carte Mobikisi de démonstration">
+          <div class="mobikisi-card-head">
+            <img src="matapay-logo.png" alt="Logo MATA-PAY" class="mobikisi-logo">
+            <div class="mobikisi-brand"><strong>MATA-PAY</strong><span>CARTE MOBIKISI</span></div>
+            <span class="mobikisi-chip" aria-hidden="true">MP</span>
+          </div>
+          <div class="mobikisi-card-chip" aria-label="Puce de carte"><span></span></div>
+          <div class="mobikisi-card-number">MP •••• •••• 0001</div>
+          <div class="mobikisi-card-footer">
+            <div class="mobikisi-owner"><span>TITULAIRE DE LA CARTE</span><strong id="mobikisi-owner-name">NOM DU PROPRIÉTAIRE</strong></div>
+          </div>
+          <div class="mobikisi-card-status">CARTE DE SUIVI · DÉMONSTRATION</div>
         </div>
 
         <div class="grid">
@@ -710,7 +929,7 @@
         </div>
 
         <div class="notice">
-          Cette simulation ne constitue ni une offre de crédit, ni une décision d'octroi. MATA PAY ne prête pas d'argent dans ce prototype.
+          Cette simulation ne constitue ni une offre de crédit, ni une décision d'octroi. MATA-PAY ne prête pas d'argent dans ce prototype.
         </div>
 
         <div class="card">
@@ -718,16 +937,83 @@
 
           <div class="field">
             <label for="credit-amount">Montant souhaité (FCFA)</label>
-            <input type="number" id="credit-amount" min="1000" placeholder="Exemple : 100000">
+            <input type="number" id="credit-amount" min="50000" max="200000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
+            <small class="stat-note" id="credit-help">Montants de référence : de 50 000 à 200 000 FCFA. Les autres conditions sont à confirmer auprès de l'établissement.</small>
           </div>
 
           <div class="field">
             <label for="credit-duration">Durée (mois)</label>
-            <input type="number" id="credit-duration" min="1" max="60" value="12">
+            <input type="number" id="credit-duration" min="1" max="60" step="1" value="12" inputmode="numeric" aria-describedby="credit-duration-help">
+            <small class="stat-note" id="credit-duration-help">Choisissez une durée de 1 à 60 mois.</small>
           </div>
 
-          <button class="btn" id="credit-button">Calculer ma simulation</button>
-          <div class="result" id="credit-result"></div>
+          <button class="btn" type="button" id="credit-button"><span class="button-icon" data-icon="calculator" aria-hidden="true"></span><span>Calculer ma simulation</span></button>
+          <div class="result" id="credit-result" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- MON COMPTE -->
+      <section class="page" id="account">
+        <div class="welcome">
+          <h1>Mes informations personnelles</h1>
+          <p>Consultez et mettez à jour les informations de votre profil MATA-PAY.</p>
+        </div>
+        <div class="notice">Prototype de démonstration : les informations saisies sont enregistrées uniquement dans le navigateur de cet appareil. Aucun document d'identité ne doit être ajouté ici.</div>
+        <div class="card">
+          <h3 class="section-title">Identité</h3>
+          <div class="form-grid">
+            <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Ex. : OKOULONGUIA-MAN"></div>
+            <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Ex. : Presley Dielphy De Pathéo"></div>
+            <div class="field"><label for="profile-gender">Profil</label><select id="profile-gender"><option value="">Sélectionner</option><option>Homme</option><option>Femme</option><option>Entreprise</option></select></div>
+            <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">Coordonnées et localisation</h3>
+          <div class="form-grid">
+            <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" placeholder="exemple@email.com"></div>
+            <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" placeholder="+242 06 ..."></div>
+            <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Ex. : République du Congo"></div>
+            <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ex. : Brazzaville"></div>
+            <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Ex. : Talangaï"></div>
+            <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Ex. : Ngamakosso"></div>
+          </div>
+          <button class="btn" type="button" id="profile-save"><span class="button-icon" data-icon="save" aria-hidden="true"></span><span>Enregistrer mes informations</span></button>
+          <p id="profile-save-status" class="stat-note" role="status" aria-live="polite">Vos modifications ne sont pas encore enregistrées.</p>
+        </div>
+        <div class="card" id="api-connection-card">
+          <h3 class="section-title">Connexion sécurisée à MATA-PAY</h3>
+          <p class="stat-note" style="margin-bottom:14px">Cette liaison vérifie uniquement la disponibilité du backend central. Elle ne transmet aucune donnée personnelle et n’active aucune opération financière réelle.</p>
+          <div class="field">
+            <label for="client-api-origin">Adresse HTTPS du backend</label>
+            <input id="client-api-origin" type="url" inputmode="url" autocomplete="url" placeholder="https://votre-api.example.com">
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
+            <button class="btn" type="button" id="client-api-check">Vérifier la connexion</button>
+            <span id="client-api-status" class="stat-note" role="status" aria-live="polite">Backend non vérifié</span>
+          </div>
+          <p class="stat-note" id="client-api-details" style="margin-top:10px">Les données de démonstration restent stockées localement sur cet appareil.</p>
+        </div>
+        <div class="card" id="customer-account-api-card">
+          <h3 class="section-title">Mon espace client sécurisé</h3>
+          <p class="stat-note" style="margin-bottom:14px">Créez ou ouvrez votre compte client central. Les comptes clients sont distincts des comptes ADMIN. Le jeton de session reste uniquement en mémoire pendant cette visite.</p>
+          <div class="form-grid">
+            <div class="field"><label for="customer-api-name">Nom complet</label><input id="customer-api-name" type="text" maxlength="120" autocomplete="name" placeholder="Votre nom complet"></div>
+            <div class="field"><label for="customer-api-email">Adresse e-mail</label><input id="customer-api-email" type="email" maxlength="254" autocomplete="email" placeholder="vous@exemple.com"></div>
+            <div class="field"><label for="customer-api-phone">Téléphone (facultatif)</label><input id="customer-api-phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+242 ..."></div>
+            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
+            <div class="field"><label for="customer-api-code">Code reçu par e-mail</label><input id="customer-api-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 chiffres"></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
+            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mon e-mail</button>
+            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
+            <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
+            <button class="btn btn-light" type="button" id="customer-api-sync-profile" hidden>Synchroniser mon profil</button>
+            <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
+          </div>
+          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Les comptes en attente doivent confirmer leur adresse e-mail avant la connexion.</p>
         </div>
       </section>
 
@@ -750,40 +1036,153 @@
 </div>
 
 <!-- NAVIGATION MOBILE -->
-<nav class="mobile-nav">
-  <button class="active" data-page="dashboard">
-    <span>⌂</span>Accueil
-  </button>
-  <button data-page="savings">
-    <span>◈</span>Épargne
-  </button>
-  <button data-page="mobikisi">
-    <span>▣</span>Mobikisi
-  </button>
-  <button data-page="credit">
-    <span>↗</span>Crédit
-  </button>
-  <button data-page="history">
-    <span>◷</span>Historique
-  </button>
+<nav class="mobile-nav" aria-label="Navigation principale">
+  <button class="active" type="button" data-page="dashboard" aria-current="page"><span data-icon="home" aria-hidden="true"></span><span class="mobile-label">Accueil</span></button>
+  <button type="button" data-page="savings"><span data-icon="wallet" aria-hidden="true"></span><span class="mobile-label">Épargne</span></button>
+  <button type="button" data-page="mobikisi"><span data-icon="credit-card" aria-hidden="true"></span><span class="mobile-label">Mobikisi</span></button>
+  <button type="button" data-page="credit"><span data-icon="calculator" aria-hidden="true"></span><span class="mobile-label">Crédit</span></button>
+  <button type="button" data-page="history"><span data-icon="history" aria-hidden="true"></span><span class="mobile-label">Historique</span></button>
 </nav>
 
  <script>
+  // PHOTO DE PROFIL — stockage local sur cet appareil (prototype)
+  const profilePhotoTrigger=document.getElementById("profile-photo-trigger");
+  const profilePhotoInput=document.getElementById("profile-photo-input");
+  const PROFILE_PHOTO_KEY="matapay-profile-photo-v1";
+  function applyProfilePhoto(dataUrl){
+    profilePhotoTrigger.replaceChildren();
+    const image=document.createElement("img");
+    image.src=dataUrl;
+    image.alt="Photo de profil";
+    profilePhotoTrigger.appendChild(image);
+  }
+  try{
+    const savedPhoto=localStorage.getItem(PROFILE_PHOTO_KEY);
+    if(savedPhoto)applyProfilePhoto(savedPhoto);
+  }catch(error){console.warn("Photo de profil locale indisponible :",error);}
+  profilePhotoTrigger.addEventListener("click",()=>profilePhotoInput.click());
+  profilePhotoInput.addEventListener("change",()=>{
+    const file=profilePhotoInput.files&&profilePhotoInput.files[0];
+    if(!file)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+      alert("Choisissez une image JPG, PNG ou WEBP.");profilePhotoInput.value="";return;
+    }
+    if(file.size>5*1024*1024){
+      alert("La photo doit peser 5 Mo maximum.");profilePhotoInput.value="";return;
+    }
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const sourceImage=new Image();
+      sourceImage.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(1,400/Math.max(sourceImage.width,sourceImage.height));
+        canvas.width=Math.max(1,Math.round(sourceImage.width*scale));
+        canvas.height=Math.max(1,Math.round(sourceImage.height*scale));
+        const context=canvas.getContext("2d");
+        context.drawImage(sourceImage,0,0,canvas.width,canvas.height);
+        const optimizedPhoto=canvas.toDataURL("image/jpeg",0.78);
+        try{
+          localStorage.setItem(PROFILE_PHOTO_KEY,optimizedPhoto);
+          applyProfilePhoto(optimizedPhoto);
+        }catch(error){
+          alert("Impossible d'enregistrer cette photo sur cet appareil. Essayez une image plus légère.");
+        }
+        profilePhotoInput.value="";
+      };
+      sourceImage.onerror=()=>{alert("Cette image ne peut pas être ouverte.");profilePhotoInput.value="";};
+      sourceImage.src=reader.result;
+    };
+    reader.onerror=()=>{alert("La lecture de la photo a échoué.");profilePhotoInput.value="";};
+    reader.readAsDataURL(file);
+  });
+
   const state = { balance: 0, operations: [], dailyChecks: [], withdrawalRequests: [] };
-  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique" };
+
+  // Icônes SVG locales, cohérentes et indépendantes de tout service externe.
+  const iconPaths = {
+    home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 8h15a3 3 0 0 1 3 3v2h-5a2 2 0 0 1 0-4h5M17 12h.01"/>',
+    "credit-card":'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M7 15h3"/>',
+    calculator:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+    history:'<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+    "user-round":'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    "plus-circle":'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    "calendar-clock":'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M12 13v3l2 1"/>',
+    "calendar-check":'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 14l2 2 5-5"/>',
+    "chevron-left":'<path d="m15 18-6-6 6-6"/>',
+    "chevron-right":'<path d="m9 18 6-6-6-6"/>',
+    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'
+  };
+  document.querySelectorAll("[data-icon]").forEach(node=>{
+    const path=iconPaths[node.dataset.icon];if(!path)return;
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
+    svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+    svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
+  });
+  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Mon compte" };
 
   function navigate(page) {
-    document.querySelectorAll(".page").forEach(section => section.classList.remove("active"));
-    document.getElementById(page).classList.add("active");
-    document.getElementById("page-title").textContent = titles[page];
-    document.querySelectorAll("[data-page]").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-    window.scrollTo({top:0,behavior:"smooth"});
+    const target=document.getElementById(page);
+    if(!target||!Object.prototype.hasOwnProperty.call(titles,page))return;
+    document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
+    document.getElementById("page-title").textContent=titles[page];
+    document.querySelectorAll("[data-page]").forEach(button=>{
+      const active=button.dataset.page===page;button.classList.toggle("active",active);
+      if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+    });
+    window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     updateInterface();
   }
   document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.go)));
 
+  // PROFIL DE DEMONSTRATION — stockage local uniquement
+  const PROFILE_DATA_KEY="matapay-profile-data-v1";
+  const profileFields=["surname","firstnames","gender","birthdate","email","phone","country","city","district","neighborhood"];
+  function loadProfileData(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");
+      // Migration transparente de l'ancien champ unique « fullname » vers deux champs.
+      if(!saved.surname&&!saved.firstnames&&typeof saved.fullname==="string"){
+        const parts=saved.fullname.trim().split(/\s+/);
+        saved.surname=parts.shift()||"";
+        saved.firstnames=parts.join(" ");
+      }
+      profileFields.forEach(key=>{const field=document.getElementById("profile-"+key);if(field&&typeof saved[key]==="string")field.value=saved[key];});
+    }catch(error){console.warn("Profil local indisponible :",error);}
+  }
+  loadProfileData();
+  function updateMobikisiCard(){
+    let profile={};
+    try{profile=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}")||{};}catch(error){console.warn("Profil Mobikisi indisponible :",error);}
+    const owner=document.getElementById("mobikisi-owner-name");
+    if(owner)owner.textContent=[profile.surname,profile.firstnames].filter(Boolean).join(" ").trim().toLocaleUpperCase("fr-FR")||"NOM DU PROPRIÉTAIRE";
+  }
+  updateMobikisiCard();
+  document.getElementById("profile-save").addEventListener("click",()=>{
+    const emailField=document.getElementById("profile-email");
+    if(!emailField.checkValidity()){
+      emailField.reportValidity();
+      document.getElementById("profile-save-status").textContent="Vérifiez le format de l’adresse e-mail.";
+      return;
+    }
+    const data={};
+    profileFields.forEach(key=>{data[key]=document.getElementById("profile-"+key).value.trim();});
+    // Conserve aussi le champ historique pour compatibilité avec les anciennes versions.
+    data.fullname=[data.surname,data.firstnames].filter(Boolean).join(" ");
+    try{
+      localStorage.setItem(PROFILE_DATA_KEY,JSON.stringify(data));
+      updateMobikisiCard();
+      document.getElementById("profile-save-status").textContent="Informations enregistrées sur cet appareil.";
+    }catch(error){
+      document.getElementById("profile-save-status").textContent="Enregistrement impossible sur cet appareil.";
+    }
+  });
+
   function money(amount) { return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)+" FCFA"; }
+  function localDateKey(date=new Date()) { return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-"); }
+  function localMonthKey(date=new Date()) { return localDateKey(date).slice(0,7); }
   function makeReference() {
     const stamp = new Date().toISOString().replace(/[-:TZ.]/g,"").slice(0,14);
     return "MP-"+stamp+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
@@ -797,17 +1196,18 @@
     if(!receiptWindow){alert("Autorisez les fenêtres pop-up pour consulter le reçu, puis réessayez.");return;}
     const safe=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     receiptWindow.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reçu MATA PAY - ${safe(operation.reference)}</title><style>
+<title>Reçu MATA-PAY - ${safe(operation.reference)}</title><style>
 body{font-family:Arial,sans-serif;background:#f5f7f4;color:#25352c;padding:20px}.receipt{max-width:580px;margin:20px auto;background:#fff;border:1px solid #e7ece7;border-radius:16px;padding:28px}
 h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{font-size:30px;color:#124b35;font-weight:bold;margin:25px 0}
 .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e7ece7}.row span{color:#7c8980}.status{color:#124b35;font-weight:bold}
 .note{color:#7c8980;font-size:12px;line-height:1.6;margin-top:24px}button{background:#124b35;color:white;border:0;border-radius:8px;padding:13px 18px;margin-top:20px;font-weight:bold}
-@media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}</style></head><body><main class="receipt">
-<h1>MATA PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
+@media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}
+</style></head><body><main class="receipt">
+<h1>MATA-PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
 <div class="row"><span>Formule</span><strong>${safe(operation.product)}</strong></div><div class="row"><span>Date et heure</span><strong>${safe(operation.date)}</strong></div>${operation.maturityDate?`<div class="row"><span>Échéance indicative (un an)</span><strong>${safe(operation.maturityDate)}</strong></div>`:""}
 <div class="row"><span>Référence unique</span><strong>${safe(operation.reference)}</strong></div><div class="row"><span>Statut</span><strong class="status">Confirmé — simulation</strong></div>
 <div class="row"><span>Solde total simulé après dépôt</span><strong>${safe(money(operation.balanceAfter))}</strong></div><div class="row"><span>Description</span><strong>${safe(operation.note)}</strong></div>
-<p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
+<p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA-PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
 <button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main></body></html>`);
     receiptWindow.document.close();
   }
@@ -842,14 +1242,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(product==="Compte Mobikisi"){
       const selected=Number(mobikisiChoice.value);
       if(amount!==selected){alert("Choisissez l'un des montants Mobikisi affichés.");return;}
-      const today=new Date().toLocaleDateString("fr-CA");
+      const today=localDateKey();
       if(state.operations.some(op=>op.product==="Compte Mobikisi"&&op.dayKey===today)){alert("Une contribution Mobikisi a déjà été enregistrée aujourd'hui dans cette démonstration.");return;}
     }
     const confirmedAt=new Date();
     const maturityDate=product==="Épargne Bloquée"?new Date(confirmedAt.getFullYear()+1,confirmedAt.getMonth(),confirmedAt.getDate()).toLocaleDateString("fr-FR"):null;
-    const operation={amount,product,note:note||"Opération simulée",date:confirmedAt.toLocaleString("fr-FR"),timestamp:confirmedAt.toISOString(),dayKey:confirmedAt.toLocaleDateString("fr-CA"),reference:makeReference(),status:"confirmed",balanceAfter:state.balance+amount,maturityDate};
+    const operation={amount,product,note:note||"Opération simulée",date:confirmedAt.toLocaleString("fr-FR"),timestamp:confirmedAt.toISOString(),dayKey:localDateKey(confirmedAt),reference:makeReference(),status:"confirmed",balanceAfter:state.balance+amount,maturityDate};
     state.balance+=amount;state.operations.unshift(operation);saveState();
-    depositAmount.value="";noteInput.value="";
+    depositAmount.value=product==="Compte Mobikisi"?mobikisiChoice.value:"";noteInput.value="";
     const result=document.getElementById("deposit-result");result.style.display="block";result.replaceChildren();
     const message=document.createElement("p");message.textContent="Dépôt fictif confirmé : "+money(amount)+" — "+operation.reference;
     const receiptButton=document.createElement("button");receiptButton.className="btn btn-light";receiptButton.style.marginTop="12px";
@@ -857,24 +1257,65 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     result.append(message,receiptButton);updateInterface();
   });
 
-  function todayKey(){return new Date().toLocaleDateString("fr-CA");}
-  function refreshSavingsTracking(){
-    const status=document.getElementById("blocked-checkin-status");
-    const checked=state.dailyChecks.includes(todayKey());
-    status.textContent=checked?"Pointage du jour déjà effectué — simulation.":"Aucun pointage enregistré aujourd'hui.";
+  function todayKey(){return localDateKey();}
+  let checkinMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+  let selectedCheckinDate=todayKey();
+  function checkinRecordFor(dayKey){return state.dailyChecks.find(item=>item&&typeof item==="object"&&item.dayKey===dayKey);}
+  function renderBlockedCalendar(){
+    const calendar=document.getElementById("blocked-checkin-calendar");
+    if(!calendar)return;
+    const year=checkinMonth.getFullYear(),month=checkinMonth.getMonth();
+    document.getElementById("checkin-month-label").textContent=new Intl.DateTimeFormat("fr-FR",{month:"long",year:"numeric"}).format(checkinMonth);
+    calendar.replaceChildren();
+    const firstDay=(new Date(year,month,1).getDay()+6)%7;
+    const daysInMonth=new Date(year,month+1,0).getDate();
+    for(let i=0;i<firstDay;i++){const blank=document.createElement("span");blank.setAttribute("aria-hidden","true");calendar.appendChild(blank);}
+    for(let day=1;day<=daysInMonth;day++){
+      const date=new Date(year,month,day),key=localDateKey(date),record=checkinRecordFor(key);
+      const button=document.createElement("button");button.type="button";button.className="calendar-day";button.textContent=String(day);
+      button.setAttribute("aria-label",new Intl.DateTimeFormat("fr-FR",{dateStyle:"full"}).format(date));
+      if(key===selectedCheckinDate)button.classList.add("is-selected");
+      if(record?.validated)button.classList.add("is-validated");
+      else if(record)button.classList.add("is-pending");
+      if(key>todayKey())button.disabled=true;
+      button.addEventListener("click",()=>{selectedCheckinDate=key;renderBlockedCalendar();showCheckinDetail(key);});
+      calendar.appendChild(button);
+    }
+    const previous=document.getElementById("checkin-prev"),next=document.getElementById("checkin-next");
+    previous.disabled=year===new Date().getFullYear()&&month===new Date().getMonth()||checkinMonth<new Date(new Date().getFullYear(),new Date().getMonth()-11,1);
+    next.disabled=year===new Date().getFullYear()&&month===new Date().getMonth();
   }
+  function showCheckinDetail(dayKey){
+    const detail=document.getElementById("blocked-checkin-detail"),record=checkinRecordFor(dayKey);
+    const date=new Date(dayKey+"T12:00:00").toLocaleDateString("fr-FR",{dateStyle:"full"});
+    if(!record){detail.textContent=date+" : aucun pointage enregistré.";return;}
+    detail.textContent=date+" — heure : "+record.time+". Statut : "+(record.validated?"Validé par l'administration (simulation).":"En attente de validation administrative.");
+  }
+  function refreshSavingsTracking(){
+    const status=document.getElementById("blocked-checkin-status"),record=checkinRecordFor(todayKey());
+    status.textContent=record?"Pointage du jour enregistré à "+record.time+" — "+(record.validated?"validé (simulation).":"en attente de validation."):"Aucun pointage enregistré aujourd'hui.";
+    renderBlockedCalendar();showCheckinDetail(selectedCheckinDate);
+  }
+  document.getElementById("checkin-prev").addEventListener("click",()=>{checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()-1,1);renderBlockedCalendar();});
+  document.getElementById("checkin-next").addEventListener("click",()=>{checkinMonth=new Date(checkinMonth.getFullYear(),checkinMonth.getMonth()+1,1);renderBlockedCalendar();});
   document.getElementById("blocked-checkin-button").addEventListener("click",()=>{
-    if(state.dailyChecks.includes(todayKey())){
-      document.getElementById("blocked-checkin-result").textContent="Le pointage du jour a déjà été effectué.";
-    } else {
-      state.dailyChecks.push(todayKey());saveState();
-      document.getElementById("blocked-checkin-result").textContent="Pointage journalier enregistré — simulation uniquement.";
+    const existing=checkinRecordFor(todayKey());
+    if(existing){
+      document.getElementById("blocked-checkin-result").textContent="Le pointage du jour a déjà été enregistré à "+existing.time+".";
+    }else{
+      const now=new Date(),record={dayKey:todayKey(),time:now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),timestamp:now.toISOString(),validated:false};
+      state.dailyChecks.push(record);selectedCheckinDate=record.dayKey;checkinMonth=new Date(now.getFullYear(),now.getMonth(),1);saveState();
+      document.getElementById("blocked-checkin-result").textContent="Pointage enregistré à "+record.time+". Il est en attente de validation administrative ; cette validation n'est pas connectée dans le prototype.";
     }
     document.getElementById("blocked-checkin-result").style.display="block";
     refreshSavingsTracking();
   });
   document.getElementById("simple-withdrawal-button").addEventListener("click",()=>{
-    const monthKey=new Date().toISOString().slice(0,7);
+    const monthKey=localMonthKey();
+    if(productBalance("Épargne Simple")<=0){
+      const output=document.getElementById("simple-withdrawal-result");output.textContent="Enregistrez d’abord un versement dans la formule Épargne Simple pour simuler une demande de retrait.";
+      output.style.display="block";return;
+    }
     if(state.withdrawalRequests.some(item=>item.monthKey===monthKey)){
       document.getElementById("simple-withdrawal-result").textContent="Une demande de retrait mensuel a déjà été enregistrée pour ce mois dans la démonstration.";
     } else {
@@ -888,9 +1329,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   // SIMULATION DE CRÉDIT EXISTANTE
   document.getElementById("credit-button").addEventListener("click",()=>{
     const amount=Number(document.getElementById("credit-amount").value),duration=Number(document.getElementById("credit-duration").value);
-    if(!Number.isFinite(amount)||amount<=0||!Number.isInteger(duration)||duration<1||duration>60){alert("Veuillez vérifier le montant et la durée.");return;}
-    const monthly=amount/duration,result=document.getElementById("credit-result");result.style.display="block";
-    result.innerHTML="<strong>Résultat indicatif</strong><br>Montant demandé : "+money(amount)+"<br>Durée : "+duration+" mois<br>Mensualité estimée hors intérêts et frais : <strong>"+money(monthly)+"</strong><br><small>Ce calcul ne représente pas une offre de financement.</small>";
+    if(!Number.isSafeInteger(amount)||amount<50000||amount>200000||!Number.isInteger(duration)||duration<1||duration>60){
+      const output=document.getElementById("credit-result");output.textContent="Saisissez un montant entier compris entre 50 000 et 200 000 FCFA et une durée comprise entre 1 et 60 mois.";
+      output.style.display="block";return;
+    }
+    const monthly=amount/duration,result=document.getElementById("credit-result");result.replaceChildren();result.style.display="block";
+    const heading=document.createElement("strong");heading.textContent="Résultat indicatif";result.appendChild(heading);
+    [["Montant demandé",money(amount)],["Durée",duration+" mois"],["Mensualité estimée hors intérêts et frais",money(monthly)]].forEach(([label,value])=>{const row=document.createElement("p");row.textContent=label+" : "+value;result.appendChild(row);});
+    const note=document.createElement("small");note.textContent="Cette estimation divise simplement le montant par la durée. Elle ne constitue pas une offre de financement et n’inclut ni intérêts ni frais.";result.appendChild(note);
   });
 
   function renderOperations(containerId,limit,productFilter) {
@@ -919,14 +1365,163 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("savings-count").textContent=count;
     document.getElementById("mobikisi-total").textContent=money(productBalance("Compte Mobikisi"));
     document.getElementById("mobikisi-count").textContent=state.operations.filter(op=>op.product==="Compte Mobikisi").length;
-    document.getElementById("simple-balance").textContent=money(productBalance("Épargne Simple"));
-    document.getElementById("blocked-balance").textContent=money(productBalance("Épargne Bloquée"));
-    document.getElementById("mobikisi-savings-balance").textContent=money(productBalance("Compte Mobikisi"));
+    // Certains emplacements secondaires peuvent être absents selon la page affichée.
+    // Leur absence ne doit pas interrompre le rafraîchissement du reste de l'interface.
+    const optionalBalances=[
+      ["simple-balance",money(productBalance("Épargne Simple"))],
+      ["blocked-balance",money(productBalance("Épargne Bloquée"))],
+      ["mobikisi-savings-balance",money(productBalance("Compte Mobikisi"))]
+    ];
+    optionalBalances.forEach(([id,value])=>{
+      const element=document.getElementById(id);
+      if(element)element.textContent=value;
+    });
     renderOperations("recent-activity",5);
     renderOperations("mobikisi-history",5,"Compte Mobikisi");
     renderOperations("savings-history",5);
     renderOperations("history-table");
   }
+
+  // Liaison de disponibilité avec le backend central MATA-PAY.
+  // Aucun jeton client ni aucune donnée financière ne sont transmis à ce stade.
+  const CLIENT_API_ORIGIN_KEY="matapay-api-origin-v1";
+  const apiOriginInput=document.getElementById("client-api-origin");
+  const apiCheckButton=document.getElementById("client-api-check");
+  const apiStatus=document.getElementById("client-api-status");
+  const apiDetails=document.getElementById("client-api-details");
+  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"";}catch(error){console.warn("Adresse API locale indisponible.",error);}
+  function setClientApiStatus(label,detail){
+    apiStatus.textContent=label;
+    apiDetails.textContent=detail;
+  }
+  apiCheckButton.addEventListener("click",async()=>{
+    let origin;
+    try{
+      const raw=apiOriginInput.value.trim();
+      const parsed=new URL(raw);
+      if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/"){
+        throw new Error("Saisissez uniquement l’adresse HTTPS du backend, sans chemin ni identifiants.");
+      }
+      if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1"){
+        throw new Error("Une adresse HTTPS est obligatoire hors environnement local.");
+      }
+      origin=parsed.origin;
+    }catch(error){
+      setClientApiStatus("Adresse invalide",error instanceof Error?error.message:"Vérifiez l’adresse du backend.");
+      return;
+    }
+    apiCheckButton.disabled=true;
+    setClientApiStatus("Vérification…","Connexion au point de contrôle du backend.");
+    try{
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      let response;
+      try{response=await fetch(origin+"/api/v1/health",{method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store",signal:controller.signal});}
+      finally{clearTimeout(timeout);}
+      if(!response.ok)throw new Error("Le backend a répondu avec le code HTTP "+response.status+".");
+      const health=await response.json();
+      if(health.service!=="MATA-PAY ADMIN API"||health.financialMode!=="simulation-only"){
+        throw new Error("Le service détecté ne correspond pas au backend MATA-PAY attendu.");
+      }
+      try{localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);}catch(error){console.warn("Adresse API non mémorisée.",error);}
+      if(health.readiness!=="ready"||health.database!=="connected"){
+        setClientApiStatus("Backend joignable · base indisponible","Le serveur répond, mais PostgreSQL n’est pas prêt. Aucune donnée client n’a été envoyée.");
+      }else{
+        setClientApiStatus("Backend connecté · base disponible","Connexion vérifiée. Les espaces clients et les opérations financières restent en mode démonstration.");
+      }
+    }catch(error){
+      const message=error instanceof Error?(error.name==="AbortError"?"Délai dépassé : le backend n’a pas répondu en 10 secondes.":error.message):"Connexion impossible.";
+      setClientApiStatus("Connexion non établie",message+" Vérifiez l’adresse, le serveur et la configuration CORS.");
+    }finally{apiCheckButton.disabled=false;}
+  });
+
+  // Authentification client séparée ; le jeton n'est jamais persisté dans le navigateur.
+  let customerSessionToken=null;
+  const customerApiStatus=document.getElementById("customer-api-status");
+  const customerApiProfile=document.getElementById("customer-api-profile");
+  const customerApiLogout=document.getElementById("customer-api-logout");
+  const customerApiSyncProfile=document.getElementById("customer-api-sync-profile");
+  function customerApiOrigin(){
+    const raw=apiOriginInput.value.trim();
+    const parsed=new URL(raw);
+    if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1")throw new Error("Configurez d’abord une adresse HTTPS valide du backend.");
+    if(parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/")throw new Error("L’adresse doit contenir uniquement l’origine du backend.");
+    return parsed.origin;
+  }
+  async function customerApiRequest(path,options={}){
+    const headers={Accept:"application/json","Content-Type":"application/json",...(options.headers||{})};
+    if(customerSessionToken)headers.Authorization="Bearer "+customerSessionToken;
+    const response=await fetch(customerApiOrigin()+"/api/v1"+path,{...options,headers,credentials:"omit",cache:"no-store"});
+    if(response.status===204)return null;
+    const payload=await response.json().catch(()=>({message:"Réponse du serveur illisible."}));
+    if(!response.ok)throw new Error(typeof payload.message==="string"?payload.message:"La requête a échoué (HTTP "+response.status+").");
+    return payload;
+  }
+  function customerApiMessage(message){customerApiStatus.textContent=message;}
+  function customerApiFields(){
+    return {
+      email:document.getElementById("customer-api-email").value.trim(),
+      password:document.getElementById("customer-api-password").value,
+      fullName:document.getElementById("customer-api-name").value.trim(),
+      phone:document.getElementById("customer-api-phone").value.trim(),
+      code:document.getElementById("customer-api-code").value.trim()
+    };
+  }
+  async function withCustomerApiAction(action){
+    const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-sync-profile","customer-api-logout"].map(id=>document.getElementById(id));
+    buttons.forEach(button=>button.disabled=true);
+    try{await action();}catch(error){customerApiMessage(error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.");}
+    finally{buttons.forEach(button=>button.disabled=false);}
+  }
+  document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const data=customerApiFields();
+    await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify({email:data.email,fullName:data.fullName,password:data.password,...(data.phone?{phone:data.phone}:{})})});
+    document.getElementById("customer-api-password").value="";
+    customerApiMessage("Compte créé. Consultez votre boîte e-mail et confirmez le code reçu.");
+  }));
+  document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const data=customerApiFields();
+    await customerApiRequest("/customers/verify-email",{method:"POST",body:JSON.stringify({email:data.email,code:data.code})});
+    customerApiMessage("Adresse e-mail vérifiée. Vous pouvez maintenant vous connecter.");
+  }));
+  document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const data=customerApiFields();
+    await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
+    customerApiMessage("Si un compte en attente existe pour cette adresse, un nouveau code sera envoyé si les délais le permettent.");
+  }));
+  document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const data=customerApiFields();
+    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email:data.email,password:data.password})});
+    customerSessionToken=session.accessToken;
+    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+profile.email+" · "+profile.status;
+    customerApiLogout.hidden=false;
+    customerApiSyncProfile.hidden=false;
+    document.getElementById("customer-api-password").value="";
+    customerApiMessage("Session client ouverte. Le jeton n’est conservé qu’en mémoire jusqu’au rechargement de cette page.");
+  }));
+  customerApiSyncProfile.addEventListener("click",()=>withCustomerApiAction(async()=>{
+    if(!customerSessionToken)throw new Error("Connectez-vous avant de synchroniser votre profil.");
+    const surname=document.getElementById("profile-surname").value.trim();
+    const firstnames=document.getElementById("profile-firstnames").value.trim();
+    const phone=document.getElementById("profile-phone").value.trim();
+    const fullName=[surname,firstnames].filter(Boolean).join(" ").trim();
+    if(!fullName&&!phone)throw new Error("Renseignez au moins le nom complet ou le téléphone dans vos informations personnelles.");
+    const payload={};
+    if(fullName)payload.fullName=fullName;
+    if(phone)payload.phone=phone;
+    const profile=await customerApiRequest("/customers/me",{method:"PATCH",body:JSON.stringify(payload)});
+    customerApiProfile.textContent="Profil synchronisé : "+profile.fullName+" · "+profile.email;
+    customerApiMessage("Vos informations autorisées ont été synchronisées avec le compte client central.");
+  }));
+  customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
+    await customerApiRequest("/customers/logout",{method:"POST"});
+    customerSessionToken=null;
+    customerApiProfile.textContent="Aucun compte client connecté.";
+    customerApiLogout.hidden=true;
+    customerApiSyncProfile.hidden=true;
+    customerApiMessage("Session client fermée.");
+  }));
 
   const STORAGE_KEY="matapay-demo-v1";
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn("Sauvegarde locale indisponible :",error);alert("La sauvegarde locale n'est pas disponible sur cet appareil.");}}
@@ -935,12 +1530,59 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(!saved||!Array.isArray(saved.operations))return;
       state.operations=saved.operations.filter(op=>op&&Number.isSafeInteger(op.amount)&&op.amount>0&&typeof op.note==="string"&&typeof op.date==="string")
         .map(op=>({...op,product:op.product||"Épargne Simple",reference:op.reference||"MP-ANCIEN-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"confirmed"}));
-      state.dailyChecks=Array.isArray(saved.dailyChecks)?saved.dailyChecks:[];
+      state.dailyChecks=Array.isArray(saved.dailyChecks)?saved.dailyChecks.map(item=>typeof item==="string"?({dayKey:item,time:"Heure non disponible",validated:false}):item).filter(item=>item&&typeof item.dayKey==="string"):[];
       state.withdrawalRequests=Array.isArray(saved.withdrawalRequests)?saved.withdrawalRequests:[];
       state.balance=state.operations.reduce((total,op)=>total+op.amount,0);saveState();
     }catch(error){console.warn("Données locales non récupérables :",error);}
   }
   loadState();updateDepositRule();updateInterface();refreshSavingsTracking();
+
+  // Diaporamas MATA-PAY : rotation automatique toutes les 15 secondes et geste tactile.
+  document.querySelectorAll(".matapay-slideshow").forEach(slideshow => {
+    const slides = Array.from(slideshow.querySelectorAll(".reference-slide"));
+    if (slides.length < 2) return;
+    let current = 0, timer = null, startX = 0, startY = 0, pointerActive = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === current;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        if (active) slide.removeAttribute("inert");
+        else slide.setAttribute("inert", "");
+      });
+    }
+    function stopAuto() { if (timer) window.clearInterval(timer); timer = null; }
+    function startAuto() {
+      stopAuto();
+      if (!reducedMotion && !document.hidden) timer = window.setInterval(() => showSlide(current + 1), 15000);
+    }
+    slideshow.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse") return;
+      pointerActive = true; startX = event.clientX; startY = event.clientY;
+    }, {passive:true});
+    slideshow.addEventListener("pointerup", event => {
+      if (!pointerActive) return;
+      pointerActive = false;
+      const dx = event.clientX - startX, dy = event.clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        showSlide(current + (dx < 0 ? 1 : -1)); startAuto();
+      }
+    }, {passive:true});
+    slideshow.addEventListener("pointercancel", () => { pointerActive = false; });
+    slideshow.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") { event.preventDefault(); showSlide(current + 1); startAuto(); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); showSlide(current - 1); startAuto(); }
+    });
+    slideshow.addEventListener("mouseenter", stopAuto);
+    slideshow.addEventListener("mouseleave", startAuto);
+    slideshow.addEventListener("focusin", stopAuto);
+    slideshow.addEventListener("focusout", event => { if (!slideshow.contains(event.relatedTarget)) startAuto(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopAuto(); else startAuto(); });
+    showSlide(0); startAuto();
+  });
+
 </script>
 </body>
 </html>

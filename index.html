@@ -668,6 +668,16 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   .nav-btn .nav-icon,.mobile-nav button [data-icon],.action,.action-icon{transition:none}
 }
 
+  
+/* Sélecteur de comptes d'épargne */
+.savings-product-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 10px}
+.savings-product-tab{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 14px;border:1px solid var(--border);border-radius:15px;background:#fff;color:var(--green);text-align:left;box-shadow:var(--shadow);transition:all .18s}
+.savings-product-tab strong{font-size:13px}.savings-product-tab small{font-size:11px;color:var(--muted);line-height:1.4}.savings-tab-icon{font-size:22px;color:var(--gold)}
+.savings-product-tab.is-active{border:2px solid var(--gold);background:#FFFCF4;box-shadow:0 7px 20px rgba(18,75,53,.10)}
+.savings-selected-caption{font-size:12px;color:var(--muted);margin:0 0 14px 2px}
+.savings-modality-card[hidden]{display:none!important}
+@media(max-width:520px){.savings-product-switch{gap:7px}.savings-product-tab{padding:12px 9px}.savings-product-tab strong{font-size:11px}.savings-product-tab small{font-size:10px}}
+
   </style>
 </head>
 
@@ -774,7 +784,13 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
         </section>
 
-        <div class="card">
+        <section class="savings-product-switch" aria-label="Choisir un compte d'épargne">
+          <button type="button" class="savings-product-tab is-active" data-savings-product="Épargne Simple" aria-pressed="true"><span class="savings-tab-icon">◷</span><strong>Épargne simple</strong><small>Retrait mensuel</small></button>
+          <button type="button" class="savings-product-tab" data-savings-product="Épargne Bloquée" aria-pressed="false"><span class="savings-tab-icon">▣</span><strong>Compte bloqué</strong><small>Engagement sur 1 an</small></button>
+          <button type="button" class="savings-product-tab" data-savings-product="Compte Mobikisi" aria-pressed="false"><span class="savings-tab-icon">▤</span><strong>Mobikisi</strong><small>Contribution quotidienne</small></button>
+        </section>
+        <p class="savings-selected-caption" id="savings-selected-caption">Compte sélectionné : Épargne simple</p>
+        <div class="card" id="savings-operation-card">
           <h3 class="section-title">Enregistrer une opération fictive</h3>
           <div class="field">
             <label for="deposit-product">Formule d'épargne</label>
@@ -806,13 +822,18 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <button class="btn" type="button" id="deposit-button"><span class="button-icon" data-icon="plus-circle" aria-hidden="true"></span><span>Enregistrer l’opération fictive</span></button>
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
-        <div class="card">
+        <div class="card savings-modality-card" id="mobikisi-modality-card" hidden>
+          <h3 class="section-title">Compte Mobikisi — contributions quotidiennes</h3>
+          <p class="savings-rule-copy">Choisissez votre montant quotidien dans le formulaire ci-dessus. Le calendrier de suivi des contributions Mobikisi sera associé à ce compte ; les autres formules conservent leurs propres modalités.</p>
+          <p class="stat-note">Montants de référence disponibles : 300, 500, 1 000 ou 2 000 FCFA par jour. Les opérations restent fictives dans ce prototype.</p>
+        </div>
+        <div class="card savings-modality-card" id="simple-modality-card">
           <h3 class="section-title">Épargne Simple — retrait mensuel</h3>
           
           <button class="btn btn-light" type="button" id="simple-withdrawal-button"><span class="button-icon" data-icon="calendar-clock" aria-hidden="true"></span><span>Simuler une demande de retrait mensuel</span></button>
           <div class="result" id="simple-withdrawal-result" aria-live="polite"></div>
         </div>
-        <div class="card">
+        <div class="card savings-modality-card" id="blocked-modality-card" hidden>
           <h3 class="section-title">Épargne Bloquée — fiche de pointage</h3>
           
           <div class="checkin-calendar">
@@ -1165,7 +1186,29 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     }
   }
   depositProduct.addEventListener("change",updateDepositRule);
+  const savingsProductTabs=Array.from(document.querySelectorAll("[data-savings-product]"));
+  const savingsProductCaption=document.getElementById("savings-selected-caption");
+  const savingsModalityCards={
+    "Épargne Simple":document.getElementById("simple-modality-card"),
+    "Épargne Bloquée":document.getElementById("blocked-modality-card"),
+    "Compte Mobikisi":document.getElementById("mobikisi-modality-card")
+  };
+  function selectSavingsProduct(product){
+    if(!Object.prototype.hasOwnProperty.call(savingsModalityCards,product))return;
+    depositProduct.value=product;
+    updateDepositRule();
+    Object.entries(savingsModalityCards).forEach(([name,card])=>{card.hidden=name!==product;});
+    savingsProductTabs.forEach(tab=>{
+      const active=tab.dataset.savingsProduct===product;
+      tab.classList.toggle("is-active",active);
+      tab.setAttribute("aria-pressed",String(active));
+    });
+    savingsProductCaption.textContent="Compte sélectionné : "+(product==="Épargne Simple"?"Épargne simple":product==="Épargne Bloquée"?"Compte bloqué":"Mobikisi");
+  }
+  savingsProductTabs.forEach(tab=>tab.addEventListener("click",()=>selectSavingsProduct(tab.dataset.savingsProduct)));
+
   mobikisiChoice.addEventListener("change",()=>{depositAmount.value=mobikisiChoice.value;depositAmount.min=mobikisiChoice.value;});
+  selectSavingsProduct("Épargne Simple");
 
   document.getElementById("deposit-button").addEventListener("click",()=>{
     const amount=Number(depositAmount.value), product=depositProduct.value;

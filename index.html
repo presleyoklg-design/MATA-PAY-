@@ -774,28 +774,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
         </section>
 
-        <div class="grid">
-          <div class="card">
-            <div class="stat-label">Épargne Simple</div>
-            <div class="stat-value">10 %</div>
-            <div class="stat-note">Compte ouvert · Retrait mensuel · Taux indiqué sur l'affiche</div>
-          </div>
-          <div class="card">
-            <div class="stat-label">Épargne Bloquée</div>
-            <div class="stat-value">1 an</div>
-            <div class="stat-note">Épargne bloquée pendant un an · Pointage journalier</div>
-          </div>
-          <div class="card">
-            <div class="stat-label">Compte Mobikisi</div>
-            <div class="stat-value">Dès 300 FCFA</div>
-            <div class="stat-note">Contributions quotidiennes : 300, 500, 1 000 ou 2 000 FCFA</div>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="section-title">Mon solde total simulé</h3>
-          <div class="stat-value" id="savings-balance">0 FCFA</div>
-          <div class="stat-note"><span id="savings-count">0</span> dépôt(s) fictif(s) enregistré(s)</div>
-        </div>
         <div class="card">
           <h3 class="section-title">Enregistrer une opération fictive</h3>
           <div class="field">
@@ -854,7 +832,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <div class="result" id="blocked-checkin-result" aria-live="polite"></div>
           <div class="checkin-detail" id="blocked-checkin-detail" aria-live="polite">Sélectionnez une date pour consulter son détail.</div>
         </div>
-        <div class="card"><h3 class="section-title">Historique et reçus</h3><div id="savings-history" class="empty">Aucun dépôt enregistré.</div></div>
       </section>
 
       <!-- MOBIKISI -->
@@ -1304,6 +1281,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 
   function renderOperations(containerId,limit,productFilter) {
     const container=document.getElementById(containerId);
+    if(!container)return;
     const filtered=productFilter?state.operations.filter(op=>op.product===productFilter):state.operations;
     const operations=limit?filtered.slice(0,limit):filtered;
     if(!operations.length){container.className="empty";container.textContent="Aucune opération enregistrée.";return;}
@@ -1324,8 +1302,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const count=state.operations.length,balanceText=money(state.balance);
     document.getElementById("dashboard-balance").textContent=balanceText;
     document.getElementById("dashboard-count").textContent=count;
-    document.getElementById("savings-balance").textContent=balanceText;
-    document.getElementById("savings-count").textContent=count;
+    const savingsBalance=document.getElementById("savings-balance");
+    const savingsCount=document.getElementById("savings-count");
+    if(savingsBalance)savingsBalance.textContent=balanceText;
+    if(savingsCount)savingsCount.textContent=count;
     document.getElementById("mobikisi-total").textContent=money(productBalance("Compte Mobikisi"));
     document.getElementById("mobikisi-count").textContent=state.operations.filter(op=>op.product==="Compte Mobikisi").length;
     // Certains emplacements secondaires peuvent être absents selon la page affichée.

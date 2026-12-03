@@ -869,18 +869,8 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- MOBIKISI -->
       <section class="page" id="mobikisi">
-        <div class="welcome">
-          <h1>Carte Mobikisi</h1>
-          <p>Retrouvez votre carte de suivi et consultez les contributions enregistrées.</p>
-        </div>
-
-        <div class="notice">
-          Carte numérique fictive destinée à tester l'expérience utilisateur.
-        </div>
-
         <div class="mobikisi mobikisi-card" aria-label="Carte Mobikisi de démonstration">
           <div class="mobikisi-card-head">
-            
             <div class="mobikisi-brand"><strong>MATA-PAY</strong><span>CARTE MOBIKISI</span></div>
             <span class="mobikisi-chip" aria-hidden="true">MP</span>
           </div>
@@ -890,22 +880,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <div class="mobikisi-owner"><span>TITULAIRE DE LA CARTE</span><strong id="mobikisi-owner-name">NOM DU PROPRIÉTAIRE</strong></div>
           </div>
           <div class="mobikisi-card-status">CARTE DE SUIVI · DÉMONSTRATION</div>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <div class="stat-label">Total enregistré</div>
-            <div class="stat-value" id="mobikisi-total">0 FCFA</div>
-          </div>
-          <div class="card">
-            <div class="stat-label">Versements enregistrés</div>
-            <div class="stat-value" id="mobikisi-count">0</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3 class="section-title">Derniers versements</h3>
-          <div id="mobikisi-history" class="empty">Aucun versement enregistré.</div>
         </div>
       </section>
 
@@ -1400,8 +1374,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const savingsCount=document.getElementById("savings-count");
     if(savingsBalance)savingsBalance.textContent=balanceText;
     if(savingsCount)savingsCount.textContent=count;
-    document.getElementById("mobikisi-total").textContent=money(productBalance("Compte Mobikisi"));
-    document.getElementById("mobikisi-count").textContent=state.operations.filter(op=>op.product==="Compte Mobikisi").length;
+    const mobikisiTotal=document.getElementById("mobikisi-total");
+    if(mobikisiTotal)mobikisiTotal.textContent=money(productBalance("Compte Mobikisi"));
+    const mobikisiCount=document.getElementById("mobikisi-count");
+    if(mobikisiCount)mobikisiCount.textContent=state.operations.filter(op=>op.product==="Compte Mobikisi").length;
     // Certains emplacements secondaires peuvent être absents selon la page affichée.
     // Leur absence ne doit pas interrompre le rafraîchissement du reste de l'interface.
     const optionalBalances=[

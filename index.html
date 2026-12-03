@@ -1108,7 +1108,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
     svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
   });
-  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Mon compte" };
+  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Inscription / Connexion" };
 
   function navigate(page) {
     const target=document.getElementById(page);
@@ -1462,8 +1462,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const data=customerApiFields();
     if(!data.surname||!data.firstNames||!data.profileType||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez les informations personnelles obligatoires avant l'inscription.");
     if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
-    saveSignupProfile();
     const result=await customerApiRequest("/customer/register",{method:"POST",body:JSON.stringify({email:data.email,phoneNumber:data.phone,password:data.password,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||undefined,country:data.country,city:data.city,district:data.district||undefined,neighborhood:data.neighborhood||undefined})});
+    saveSignupProfile();
     customerVerificationChallenges=Array.isArray(result.verification)?result.verification:[];
     document.getElementById("customer-api-password").value="";
     const devCodes=customerVerificationChallenges.filter(item=>item.code).map(item=>item.channel+": "+item.code).join(" · ");

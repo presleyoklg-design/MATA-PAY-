@@ -29,6 +29,7 @@ const checks = [
   ['renvoi du code client', html.includes('customers/resend-verification')],
   ['connexion et profil client', html.includes('customers/login') && html.includes('customers/me')],
   ['déconnexion client', html.includes('customers/logout')],
+  ['synchronisation du profil client', html.includes('customers/me') && html.includes('method:"PATCH"') && html.includes('customer-api-sync-profile')],
   ['jeton client non persisté', html.includes('let customerSessionToken=null') && !html.includes('localStorage.setItem("customerSessionToken"')],
 ];
 

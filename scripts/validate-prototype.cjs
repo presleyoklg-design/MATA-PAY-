@@ -19,6 +19,11 @@ const checks = [
   ['espace Crédit', /Crédit/.test(html)],
   ['carte Mobikisi', /Mobikisi/.test(html)],
   ['indication de simulation', /simulation|simulé|fictif/i.test(html)],
+  ['liaison au contrôle API', /\/api\/v1\/health/.test(html)],
+  ['vérification de l’identité du backend', /MATA-PAY ADMIN API/.test(html)],
+  ['mode financier simulé vérifié', /simulation-only/.test(html)],
+  ['requête sans cookies ni identifiants', /credentials:\s*['"]omit['"]/.test(html)],
+  ['adresse API validée en HTTPS', /Une adresse HTTPS est obligatoire/.test(html)],
 ];
 
 

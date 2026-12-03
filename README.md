@@ -38,7 +38,7 @@ Dans **Mon compte → Mon espace client sécurisé**, le prototype propose les p
 1. Créer un compte client avec nom, e-mail, mot de passe et téléphone facultatif.
 2. Confirmer l’adresse e-mail avec le code reçu.
 3. Renvoyer le code si nécessaire (sous réserve des limites anti-abus).
-4. Se connecter, consulter le profil serveur et fermer la session.
+4. Se connecter, consulter le profil serveur, synchroniser le nom et le téléphone depuis le formulaire personnel, puis fermer la session.
 
 Le jeton client reste uniquement en mémoire JavaScript : il n’est pas écrit dans `localStorage` ni dans `sessionStorage`. Après rechargement, il faut se reconnecter. Les requêtes utilisent l’origine API configurée plus haut et n’envoient pas de cookies.
 

@@ -1416,7 +1416,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   const customerApiStatus=document.getElementById("customer-api-status");
   const customerApiProfile=document.getElementById("customer-api-profile");
   const customerApiLogout=document.getElementById("customer-api-logout");
-  const customerApiSyncProfile=document.getElementById("customer-api-sync-profile");
   function customerApiOrigin(){
     const raw=apiOriginInput.value.trim();
     const parsed=new URL(raw);
@@ -1448,7 +1447,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       city:document.getElementById("profile-city").value.trim(),
       district:document.getElementById("profile-district").value.trim(),
       neighborhood:document.getElementById("profile-neighborhood").value.trim(),
-      code:document.getElementById("customer-api-code").value.trim()
+      emailCode:document.getElementById("customer-api-code-email").value.trim(),
+       phoneCode:document.getElementById("customer-api-code-phone").value.trim()
     };
   }
   let customerVerificationChallenges=[];
@@ -1474,7 +1474,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(customerVerificationChallenges.length!==2)throw new Error("Recommencez l'inscription ou rechargez les informations de vérification avant de confirmer les codes.");
     for(const challenge of customerVerificationChallenges){
       const code=challenge.channel==="EMAIL"?data.emailCode:data.phoneCode;
-      if(!/^\\d{6}$/.test(code))throw new Error("Saisissez les deux codes de vérification à 6 chiffres.");
+      if(!/^\d{6}$/.test(code))throw new Error("Saisissez les deux codes de vérification à 6 chiffres.");
       await customerApiRequest("/customer/verify",{method:"POST",body:JSON.stringify({verificationId:challenge.verificationId,channel:challenge.channel,code})});
     }
     customerApiMessage("Téléphone et adresse e-mail vérifiés. Vous pouvez maintenant vous connecter.");
@@ -1484,7 +1484,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const session=await customerApiRequest("/customer/login",{method:"POST",body:JSON.stringify({identifier:data.email,password:data.password})});
     customerSessionToken=session.accessToken;
     const profile=await customerApiRequest("/customer/me",{method:"GET"});
-    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+profile.email+" · "+profile.status;
+    customerApiProfile.textContent="Connecté : "+[profile.surname,profile.firstNames].filter(Boolean).join(" ")+" · "+profile.email+" · "+profile.status;
     customerApiLogout.hidden=false;
         document.getElementById("customer-api-password").value="";
     customerApiMessage("Session client ouverte. Le jeton n’est conservé qu’en mémoire jusqu’au rechargement de cette page.");
@@ -1494,7 +1494,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     customerSessionToken=null;
     customerApiProfile.textContent="Aucun compte client connecté.";
     customerApiLogout.hidden=true;
-    customerApiSyncProfile.hidden=true;
     customerApiMessage("Session client fermée.");
   }));
 

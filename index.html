@@ -790,26 +790,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- EPARGNE -->
       <section class="page" id="savings">
-        <section class="matapay-reference-gallery" aria-labelledby="matapay-reference-title">
-          <div class="reference-gallery-heading">
-            <h3 id="matapay-reference-title">Découvrez MATA-PAY</h3>
-            <p>Les supports visuels de présentation de nos formules et services.</p>
-          </div>
-          <div class="reference-slideshow matapay-slideshow" id="matapay-reference-slideshow" role="group" aria-roledescription="diaporama" aria-label="Affiches de présentation MATA-PAY" tabindex="0">
-            <div class="reference-slides">
-              <figure class="reference-slide is-active" aria-hidden="false">
-                <img src="assets/images/matapay-reference-epargne.jpg" alt="Affiche MATA-PAY présentant les formules d'épargne" loading="lazy">
-              </figure>
-              <figure class="reference-slide" aria-hidden="true" inert>
-                <img src="assets/images/matapay-reference-representante.jpg" alt="Affiche MATA-PAY présentant les services avec une représentante" loading="lazy">
-              </figure>
-              <figure class="reference-slide" aria-hidden="true" inert>
-                <img src="assets/images/matapay-reference-representant.jpg" alt="Affiche MATA-PAY présentant les services avec un représentant" loading="lazy">
-              </figure>
-            </div>
-          </div>
-        </section>
-
         <section class="savings-product-switch" aria-label="Choisir un compte d'épargne">
           <button type="button" class="savings-product-tab is-active" data-savings-product="Épargne Simple" aria-pressed="true"><span class="savings-tab-icon">◷</span><strong>Épargne simple</strong><small>Retrait mensuel</small></button>
           <button type="button" class="savings-product-tab" data-savings-product="Épargne Bloquée" aria-pressed="false"><span class="savings-tab-icon">▣</span><strong>Compte bloqué</strong><small>Engagement sur 1 an</small></button>
@@ -851,7 +831,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         <div class="card savings-modality-card" id="mobikisi-modality-card">
           <h3 class="section-title">Compte Mobikisi — contributions quotidiennes</h3>
           <p class="savings-rule-copy">Choisissez votre montant quotidien dans le formulaire ci-dessus. Consultez ici les jours où une contribution Mobikisi a été enregistrée. Les autres formules conservent leurs propres modalités.</p>
-          <p class="stat-note">Montants de référence disponibles : 300, 500, 1 000 ou 2 000 FCFA par jour. Les opérations restent fictives dans ce prototype.</p>
+          <p class="stat-note">Montants de contribution disponibles : 300, 500, 1 000 ou 2 000 FCFA par jour.</p>
           <div class="checkin-calendar">
             <div class="calendar-heading">
               <button class="calendar-nav" type="button" id="mobikisi-calendar-prev" aria-label="Mois précédent"><span data-icon="chevron-left" aria-hidden="true"></span></button>
@@ -894,17 +874,17 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- MOBIKISI -->
       <section class="page" id="mobikisi">
-        <div class="mobikisi mobikisi-card" aria-label="Carte Mobikisi de démonstration">
+        <div class="mobikisi mobikisi-card" aria-label="Carte Mobikisi">
           <div class="mobikisi-card-head">
             <div class="mobikisi-brand"><strong>MATA-PAY</strong><span>CARTE MOBIKISI</span></div>
             <span class="mobikisi-chip" aria-hidden="true">MP</span>
           </div>
           <div class="mobikisi-card-chip" aria-label="Puce de carte"><span></span></div>
-          <div class="mobikisi-card-number">MP •••• •••• 0001</div>
+          <div class="mobikisi-card-number">Numéro attribué après activation</div>
           <div class="mobikisi-card-footer">
             <div class="mobikisi-owner"><span>TITULAIRE DE LA CARTE</span><strong id="mobikisi-owner-name">NOM DU PROPRIÉTAIRE</strong></div>
           </div>
-          <div class="mobikisi-card-status">CARTE DE SUIVI · DÉMONSTRATION</div>
+          <div class="mobikisi-card-status">EN ATTENTE D’ATTRIBUTION</div>
         </div>
       </section>
 
@@ -1015,7 +995,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <button class="btn" type="button" id="client-api-check">Vérifier la connexion</button>
             <span id="client-api-status" class="stat-note" role="status" aria-live="polite">Backend non vérifié</span>
           </div>
-          <p class="stat-note" id="client-api-details" style="margin-top:10px">Les données de démonstration restent stockées localement sur cet appareil.</p>
+          <p class="stat-note" id="client-api-details" style="margin-top:10px">Les données enregistrées sur cette version sont conservées localement sur cet appareil.</p>
         </div>
       </section>
 
@@ -1023,7 +1003,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
       <section class="page" id="history">
         <div class="welcome">
           <h1>Historique des opérations</h1>
-          <p>Retrouvez les versements fictifs effectués dans le prototype.</p>
+          <p>Retrouvez ici vos opérations enregistrées.</p>
         </div>
 
         <div class="card">

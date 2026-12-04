@@ -6,6 +6,7 @@ Prototype web mobile-first de présentation de l'expérience client MATA-PAY.
 
 - Version actuellement publiée : https://presleyoklg-design.github.io/MATA-PAY-/
 - Branche de travail : `stabilisation-pwa-client-2026-12-04`
+- API centrale déjà hébergée : `https://mata-pay-admin-api-33bj.onrender.com`
 
 ## Parcours présentés
 
@@ -16,19 +17,22 @@ Prototype web mobile-first de présentation de l'expérience client MATA-PAY.
 - Simulation de crédit et suivi fictif d'un dossier.
 - Historique local et reçu imprimable.
 
-## Inscription client — intégration en cours
+## Inscription client — intégration de l'API centrale
 
-La branche de travail contient maintenant le formulaire de création de compte et de connexion vers l'API centrale :
+La branche de travail est raccordée au domaine client du backend MATA-PAY :
 
-- création unique du compte avec téléphone, e-mail et mot de passe ;
-- enregistrement des informations personnelles dans PostgreSQL via le backend ;
-- compte créé avec le statut `PENDING_REVIEW` ;
-- connexion uniquement après activation administrative ;
-- jeton de session conservé en mémoire dans la page, pas dans le stockage local.
+- création unique d'un compte avec nom, e-mail, téléphone, informations de profil et mot de passe ;
+- contrôle de majorité (18 ans minimum) dans le navigateur **et côté serveur** ;
+- stockage du compte et du profil dans PostgreSQL ;
+- envoi d'un code à usage unique par e-mail via le service de messagerie configuré ;
+- confirmation du code avant activation du compte ;
+- connexion par e-mail et mot de passe après activation ;
+- session client distincte des sessions ADMIN, avec jeton conservé uniquement en mémoire ;
+- déconnexion avec révocation de la session en base.
 
-Pour activer ce parcours, le serveur API doit être déployé en HTTPS, PostgreSQL configuré et les migrations appliquées. Dans « Mon compte », l'utilisateur saisit l'origine HTTPS fournie par l'administrateur puis vérifie la connexion.
+L'origine du backend est préconfigurée dans « Mon compte ». Le bouton « Vérifier la connexion » contrôle l'état du serveur et de PostgreSQL.
 
-**Cette intégration n'est pas encore publiée sur la version publique GitHub Pages.** Le site actuellement publié sur `main` ne doit pas être présenté comme acceptant des inscriptions réelles tant que les branches ne sont pas validées et déployées.
+**Cette intégration n'est pas encore publiée sur la version publique GitHub Pages.** Elle se trouve dans la branche de travail. Le site public sur `main` ne doit pas encore être présenté comme acceptant les inscriptions réelles.
 
 ## Installation PWA
 
@@ -36,12 +40,13 @@ Le projet comprend un manifeste Web et un service worker. Le cache hors ligne co
 
 ## Limites à présenter clairement
 
-- Les comptes clients sont destinés aux personnes majeures (18 ans et plus) ; l'âge est contrôlé côté serveur.
+- Les comptes sont réservés aux personnes majeures (18 ans et plus).
+- La confirmation e-mail active le compte client ; l'envoi réel du code dépend de la configuration du fournisseur de messagerie côté serveur.
 - Les opérations d'épargne, de carte, de crédit, les paiements, dépôts et retraits restent simulés.
 - Aucun fonds réel n'est accepté, conservé ou transféré.
 - Les reçus et références de démonstration n'ont aucune valeur financière ou contractuelle.
-- Aucun justificatif d'identité n'est transmis à l'API actuelle ; la vérification SMS/e-mail et le KYC restent à intégrer.
-- Le parcours d'inscription ne doit pas être ouvert au public avant revue de sécurité et configuration de production.
+- Aucun justificatif d'identité ni photo de pièce n'est envoyé à l'API actuelle ; le KYC et le contrôle documentaire restent à intégrer dans un flux sécurisé.
+- Le parcours d'inscription ne doit pas être ouvert au public avant revue de sécurité et validation de l'envoi des e-mails.
 
 ## Contrôle avant présentation
 

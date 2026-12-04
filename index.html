@@ -769,6 +769,25 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 .account-security-actions{display:flex;flex-wrap:wrap;gap:10px}
 .account-security-actions .btn{width:auto}
 @media(max-width:620px){.account-section-heading{gap:8px}.account-section-heading h2{font-size:15px}.account-section-tag{font-size:9px}.account-security-actions{display:grid;grid-template-columns:1fr}.account-security-actions .btn{width:100%}}
+
+/* Paramètres client — présentation mobile claire et familière */
+.settings-welcome{margin-bottom:22px}.settings-group{margin:0 0 22px}
+.settings-group>h2{font-size:14px;font-weight:800;color:#244A36;margin:0 0 10px 3px}
+.settings-list{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.settings-row{display:flex;align-items:center;gap:13px;min-height:74px;padding:13px 16px;border-bottom:1px solid #EDF1ED;color:inherit;text-align:left}
+.settings-row:last-child{border-bottom:0}.settings-row-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#F1F6F1;font-size:18px}
+.settings-row-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-row-copy strong{font-size:12px;color:#244333;font-weight:800}.settings-row-copy small{font-size:10px;line-height:1.5;color:var(--muted)}
+.settings-row-value{font-size:11px;font-weight:700;color:var(--green)}
+.settings-row-button{width:100%;border:0;background:#fff;font:inherit;cursor:pointer}.settings-row-button:active{background:#F7FAF7}
+.settings-chevron{font-size:25px;line-height:1;color:#829286}
+.settings-switch{position:relative;display:inline-flex;flex:0 0 44px;width:44px;height:25px;cursor:pointer}
+.settings-switch input{position:absolute;opacity:0;width:1px;height:1px}.settings-switch span{position:absolute;inset:0;border-radius:20px;background:#D7DED8;transition:background .18s}
+.settings-switch span:before{content:"";position:absolute;width:19px;height:19px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.settings-switch input:checked+span{background:#176344}.settings-switch input:checked+span:before{transform:translateX(19px)}
+.settings-switch input:focus-visible+span{outline:3px solid #D9AD45;outline-offset:2px}
+.settings-footnote{font-size:10px;line-height:1.6;color:var(--muted);text-align:center;padding:5px 12px 18px}
+@media(max-width:480px){.settings-row{padding:12px;gap:10px;min-height:70px}.settings-row-icon{width:35px;height:35px;flex-basis:35px}.settings-row-copy strong{font-size:11px}.settings-row-copy small{font-size:9px}}
   </style>
 
 </head>
@@ -1127,23 +1146,34 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- PARAMÈTRES DE L'APPLICATION — réglages techniques uniquement -->
       <section class="page" id="account">
-        <div class="welcome">
+        <div class="welcome settings-welcome">
           <h1>Paramètres</h1>
-          <p>Configuration technique de démonstration de l’application MATA-PAY.</p>
+          <p>Personnalisez vos préférences et gérez la sécurité de votre expérience MATA-PAY.</p>
         </div>
-                <div class="card" id="api-connection-card">
-          <h3 class="section-title">Connexion sécurisée à MATA-PAY</h3>
-          <p class="stat-note" style="margin-bottom:14px">Cette liaison vérifie uniquement la disponibilité du backend central. Les opérations financières restent en mode démonstration.</p>
-          <div class="field">
-            <label for="client-api-origin">Adresse HTTPS du backend</label>
-            <input id="client-api-origin" type="url" inputmode="url" autocomplete="url" placeholder="https://votre-api.example.com">
+        <section class="settings-group" aria-labelledby="settings-preferences-title">
+          <h2 id="settings-preferences-title">Préférences</h2>
+          <div class="settings-list">
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🔔</span><span class="settings-row-copy"><strong>Notifications</strong><small>Préférence pour les alertes dans l’application</small></span><label class="settings-switch" aria-label="Activer les notifications dans l’application"><input type="checkbox" id="setting-notifications" checked><span></span></label></div>
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🔊</span><span class="settings-row-copy"><strong>Effets sonores</strong><small>Préférence pour les sons de l’application</small></span><label class="settings-switch" aria-label="Activer les effets sonores"><input type="checkbox" id="setting-sounds"><span></span></label></div>
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🌐</span><span class="settings-row-copy"><strong>Langue</strong><small>Langue d’affichage de l’application</small></span><span class="settings-row-value">Français</span></div>
           </div>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
-            <button class="btn" type="button" id="client-api-check">Vérifier la connexion</button>
-            <span id="client-api-status" class="stat-note" role="status" aria-live="polite">Backend non vérifié</span>
+        </section>
+        <section class="settings-group" aria-labelledby="settings-account-title">
+          <h2 id="settings-account-title">Compte et sécurité</h2>
+          <div class="settings-list">
+            <button class="settings-row settings-row-button" type="button" data-go="my-account"><span class="settings-row-icon" aria-hidden="true">👤</span><span class="settings-row-copy"><strong>Informations personnelles</strong><small>Consulter votre profil et vos coordonnées</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+            <button class="settings-row settings-row-button" type="button" data-go="my-account"><span class="settings-row-icon" aria-hidden="true">🔐</span><span class="settings-row-copy"><strong>Sécurité et accès</strong><small>Retrouver les options de connexion à votre compte</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🛡️</span><span class="settings-row-copy"><strong>Confidentialité</strong><small>Vos informations restent dans votre espace de compte sur cet appareil dans cette version de démonstration.</small></span></div>
           </div>
-          <p class="stat-note" id="client-api-details" style="margin-top:10px">Les données de démonstration restent stockées localement sur cet appareil.</p>
-        </div>
+        </section>
+        <section class="settings-group" aria-labelledby="settings-help-title">
+          <h2 id="settings-help-title">Aide et informations</h2>
+          <div class="settings-list">
+            <button class="settings-row settings-row-button" type="button" data-go="history"><span class="settings-row-icon" aria-hidden="true">📄</span><span class="settings-row-copy"><strong>Historique de mes opérations</strong><small>Consulter les mouvements enregistrés</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">ℹ️</span><span class="settings-row-copy"><strong>À propos de MATA-PAY</strong><small>Prototype de démonstration · Version 1.0</small></span></div>
+          </div>
+        </section>
+        <p class="settings-footnote">MATA-PAY · Les opérations financières de cette version restent simulées.</p>
       </section>
 
       <!-- HISTORIQUE -->
@@ -1331,6 +1361,19 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   }
   document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.go)));
+
+  // Préférences locales de l'application.
+  const SETTINGS_KEY="matapay-app-settings-v1";
+  const settingsDefaults={notifications:true,sounds:false};
+  let appSettings={...settingsDefaults};
+  try{appSettings={...settingsDefaults,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")};}catch(error){console.warn("Préférences locales indisponibles :",error);}
+  function saveAppSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(appSettings));}catch(error){console.warn("Préférences non enregistrées :",error);}}
+  ["notifications","sounds"].forEach(key=>{
+    const control=document.getElementById("setting-"+key);
+    if(!control)return;
+    control.checked=Boolean(appSettings[key]);
+    control.addEventListener("change",()=>{appSettings[key]=control.checked;saveAppSettings();});
+  });
 
   // PROFIL DE DEMONSTRATION — stockage local uniquement
   const PROFILE_DATA_KEY="matapay-profile-data-v1";

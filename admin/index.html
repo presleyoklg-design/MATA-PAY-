@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#124b35">
+<meta name="description" content="Interface de démonstration MATA-PAY Administration.">
+<title>MATA-PAY | Administration — Démonstration</title>
+<style>
+:root{--g:#124b35;--g2:#1d684b;--gold:#d9ad45;--bg:#f3f6f3;--ink:#24342b;--muted:#718078;--line:#e4ebe5;--white:#fff;--red:#b94b4b;--amber:#9a6a13;--blue:#315e91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button{font:inherit;cursor:pointer}.shell{min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--g);color:white;padding:25px 17px;display:flex;flex-direction:column;z-index:3}.brand{font-size:21px;font-weight:850;letter-spacing:.7px;color:var(--gold);padding:4px 10px}.brand small{display:block;color:#d9e7dd;font-size:10px;letter-spacing:1.5px;font-weight:600}.navlabel{margin:32px 12px 10px;color:#a9c5b4;font-size:10px;font-weight:800;letter-spacing:1.3px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#dce9e0;text-align:left;padding:11px 12px;border-radius:9px;display:flex;gap:11px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.sidefoot{margin-top:auto;border-top:1px solid #ffffff24;padding:16px 10px;color:#c6d9cc;font-size:11px}.main{margin-left:248px;min-height:100vh}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:2}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.user{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e6efe8;color:var(--g);font-weight:800}.content{max-width:1280px;margin:auto;padding:28px 30px 50px}.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#755414;border-radius:10px;padding:12px 15px;margin-bottom:22px;font-size:12px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}.eyebrow{color:var(--g2);font-weight:800;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}.head h1{font-size:25px;letter-spacing:-.5px;margin:4px 0}.sub{color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:12px;background:white;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 4px 16px #153d2510}.statlabel{font-size:11px;color:var(--muted)}.statval{font-size:26px;font-weight:800;margin:7px 0 2px}.statfoot{font-size:10px;color:var(--muted)}.staticon{float:right;width:34px;height:34px;border-radius:9px;background:#eaf2ec;display:grid;place-items:center;color:var(--g);font-weight:800}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr);gap:16px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.cardhead h2{font-size:14px;margin:0}.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#f4f6f4;color:var(--muted)}.incident{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:center}.sev{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:850;font-size:11px;background:#fff0ed;color:var(--red)}.sev.s2{background:#fff5df;color:var(--amber)}.sev.s3{background:#eaf1fb;color:var(--blue)}.incident b{font-size:12px}.incident p{margin:2px 0 0;color:var(--muted);font-size:10px}.status{font-size:10px;padding:5px 8px;border-radius:20px;background:#fff5df;color:#875c12;white-space:nowrap}.status.done{background:#e8f4ec;color:#286344}.rolelist{display:grid;gap:10px}.role{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.role:last-child{border:0}.role b{font-size:12px}.role small{display:block;color:var(--muted);font-size:10px}.count{font-weight:800;color:var(--g);background:#edf4ef;padding:5px 9px;border-radius:8px}.tablecard{margin-top:16px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th{text-align:left;color:var(--muted);font-size:10px;font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{font-size:11px;padding:12px 9px;border-bottom:1px solid #eef2ee}td:first-child{font-weight:700}.logstate{color:var(--g2);font-weight:700}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;color:var(--ink)}.btn.primary{background:var(--g);border-color:var(--g);color:white}.page{display:none}.page.active{display:block}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}.toast{position:fixed;right:20px;bottom:20px;background:#20392b;color:white;padding:12px 16px;border-radius:9px;box-shadow:0 8px 24px #0002;display:none;z-index:8;font-size:12px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:680px){.side{position:sticky;top:0;width:100%;height:auto;padding:10px 12px;display:block}.brand{font-size:17px;padding:2px 5px}.brand small{display:none}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto;margin-top:8px}.nav button{font-size:10px;white-space:nowrap;padding:8px 10px}.main{margin:0}.top{height:54px;padding:0 15px}.content{padding:20px 14px 36px}.head{display:block}.date{display:inline-block;margin-top:10px}.stats{gap:9px}.card{padding:13px}.statval{font-size:22px}.incident{grid-template-columns:40px 1fr}.incident .status{grid-column:2;justify-self:start}.user span{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand">MATA-PAY<small>ADMINISTRATION</small></div>
+  <div class="navlabel">ESPACE DE PILOTAGE</div>
+  <nav class="nav" aria-label="Navigation administration">
+    <button class="active" data-page="dashboard">▦ Tableau de bord</button>
+    <button data-page="incidents">◉ Incidents</button>
+    <button data-page="roles">♙ Rôles & accès</button>
+    <button data-page="audit">≡ Journal d'audit</button>
+  </nav>
+  <div class="sidefoot">Environnement de démonstration<br>Version de travail · 04.12.2026</div>
+</aside>
+<main class="main">
+<header class="top"><div class="crumb">MATA-PAY / <b id="crumb">Tableau de bord</b></div><div class="user"><div class="avatar">SA</div><span><b>Super administrateur</b><br><small style="color:#718078">Compte de démonstration</small></span></div></header>
+<div class="content">
+<div class="notice"><b>MODE DÉMONSTRATION —</b> les chiffres, comptes, incidents et journaux affichés sont fictifs. Cette interface n'authentifie aucun véritable administrateur et ne permet aucune opération financière réelle. Ne saisissez aucune donnée personnelle ou bancaire.</div>
+<section class="page active" id="page-dashboard">
+<div class="head"><div><div class="eyebrow">Vue générale</div><h1>Tableau de bord</h1><div class="sub">Suivi de l'activité et des contrôles de sécurité</div></div><div class="date">Données fictives · Démo</div></div>
+<div class="stats">
+<div class="card"><span class="staticon">◎</span><div class="statlabel">Comptes de démonstration</div><div class="statval">1 248</div><div class="statfoot">Valeur fictive</div></div>
+<div class="card"><span class="staticon">↗</span><div class="statlabel">Opérations simulées</div><div class="statval">3 806</div><div class="statfoot">Aucune transaction réelle</div></div>
+<div class="card"><span class="staticon">!</span><div class="statlabel">Incidents à traiter</div><div class="statval">04</div><div class="statfoot">Données de démonstration</div></div>
+<div class="card"><span class="staticon">✓</span><div class="statlabel">Contrôles en attente</div><div class="statval">07</div><div class="statfoot">Exemple de suivi interne</div></div>
+</div>
+<div class="grid">
+<div class="card"><div class="cardhead"><h2>Incidents récents</h2><span class="tag">Exemples fictifs</span></div>
+<div class="incident"><div class="sev">S4</div><div><b>Suspicion d'accès non autorisé</b><p>SEC · Aujourd'hui, 09:42 · Référence DEMO-004</p></div><span class="status">Pris en charge</span></div>
+<div class="incident"><div class="sev s2">S2</div><div><b>Anomalie de validation d'un dossier</b><p>Agent clientèle · Aujourd'hui, 08:16 · DEMO-003</p></div><span class="status">En qualification</span></div>
+<div class="incident"><div class="sev s3">S3</div><div><b>Écart dans un journal de test</b><p>CI · Hier, 16:30 · DEMO-002</p></div><span class="status done">Résolu</span></div>
+<div class="incident"><div class="sev s2">S2</div><div><b>Contrôle périodique en retard</b><p>RS · Hier, 11:05 · DEMO-001</p></div><span class="status">En cours</span></div>
+<div class="actions"><button class="btn" data-go="incidents">Consulter les incidents</button></div>
+</div>
+<div class="card"><div class="cardhead"><h2>Répartition des rôles</h2><span class="tag">Exemple</span></div><div class="rolelist">
+<div class="role"><div><b>Agents</b><small>Opérations limitées</small></div><span class="count">18</span></div>
+<div class="role"><div><b>Responsables de service</b><small>Supervision de service</small></div><span class="count">04</span></div>
+<div class="role"><div><b>Contrôle interne (CI)</b><small>Vérification indépendante</small></div><span class="count">02</span></div>
+<div class="role"><div><b>Sécurité (SEC)</b><small>Protection et continuité</small></div><span class="count">02</span></div>
+<div class="role"><div><b>Direction générale</b><small>Pilotage et gouvernance</small></div><span class="count">01</span></div>
+</div><button class="btn" style="margin-top:10px" data-go="roles">Voir les accès</button></div>
+</div>
+<div class="card tablecard"><div class="cardhead"><h2>Dernières actions enregistrées</h2><span class="tag">Journal fictif</span></div><div class="tablewrap"><table><thead><tr><th>UTILISATEUR</th><th>ACTION</th><th>DATE</th><th>RÉSULTAT</th></tr></thead><tbody>
+<tr><td>SEC-DEMO-02</td><td>Consultation d'un incident S4</td><td>04/12/2026 09:42</td><td class="logstate">Autorisée</td></tr>
+<tr><td>CI-DEMO-01</td><td>Vérification d'une preuve de test</td><td>04/12/2026 09:10</td><td class="logstate">Enregistrée</td></tr>
+<tr><td>RS-DEMO-03</td><td>Revue de dossier fictif</td><td>03/12/2026 16:24</td><td class="logstate">Autorisée</td></tr>
+</tbody></table></div></div>
+</section>
+<section class="page" id="page-incidents"><div class="head"><div><div class="eyebrow">Sécurité & continuité</div><h1>Gestion des incidents</h1><div class="sub">Cycle de traitement et traçabilité — exemples uniquement</div></div><button class="btn primary" id="report">+ Signaler un incident de démo</button></div>
+<div class="card"><div class="cardhead"><h2>Registre des incidents</h2><span class="tag">4 exemples</span></div><div class="tablewrap"><table><thead><tr><th>RÉFÉRENCE</th><th>GRAVITÉ</th><th>DESCRIPTION</th><th>STATUT</th><th>ÉQUIPE</th></tr></thead><tbody>
+<tr><td>DEMO-004</td><td><b style="color:#b94b4b">S4 · Critique</b></td><td>Suspicion d'accès non autorisé</td><td>Pris en charge</td><td>SEC</td></tr>
+<tr><td>DEMO-003</td><td><b style="color:#9a6a13">S2 · Élevée</b></td><td>Anomalie de validation</td><td>En qualification</td><td>RS</td></tr>
+<tr><td>DEMO-002</td><td><b style="color:#315e91">S3 · Modérée</b></td><td>Écart dans un journal de test</td><td>Résolu</td><td>CI</td></tr>
+<tr><td>DEMO-001</td><td><b style="color:#9a6a13">S2 · Élevée</b></td><td>Contrôle périodique en retard</td><td>En cours</td><td>RS</td></tr>
+</tbody></table></div></div><div class="card" style="margin-top:15px"><b>Règle de gouvernance</b><p class="sub" style="margin-top:6px">Tous les profils peuvent signaler un incident. Les incidents S3 et S4 nécessitent une revue après incident et un suivi des actions correctives. Cette maquette ne stocke ni ne transmet de signalements réels.</p></div></section>
+<section class="page" id="page-roles"><div class="head"><div><div class="eyebrow">Administration des accès</div><h1>Rôles & permissions</h1><div class="sub">Présentation indicative des responsabilités prévues</div></div></div><div class="card"><div class="cardhead"><h2>Matrice des profils</h2><span class="tag">Non connectée à un système d'accès réel</span></div><div class="tablewrap"><table><thead><tr><th>PROFIL</th><th>RESPONSABILITÉ</th><th>PORTÉE</th><th>CONTRÔLE</th></tr></thead><tbody>
+<tr><td>Super administrateur</td><td>Paramétrage global et création des profils</td><td>Globale, contrôlée</td><td>Journalisation renforcée</td></tr>
+<tr><td>Administrateur</td><td>Gestion opérationnelle autorisée</td><td>Selon délégation</td><td>Revue périodique</td></tr>
+<tr><td>Responsable de service (RS)</td><td>Supervision de son service</td><td>Service</td><td>Validation hiérarchique</td></tr>
+<tr><td>Agent / Agent clientèle</td><td>Traitement des tâches attribuées</td><td>Limitée</td><td>Traçabilité par action</td></tr>
+<tr><td>Contrôle interne (CI)</td><td>Vérification indépendante et constats</td><td>Lecture et contrôle</td><td>Indépendance fonctionnelle</td></tr>
+<tr><td>Sécurité (SEC)</td><td>Mesures techniques, sécurité et continuité</td><td>Technique</td><td>Preuves et journaux</td></tr>
+<tr><td>Direction générale (DG)</td><td>Gouvernance et décisions</td><td>Pilotage</td><td>Accès justifié et journalisé</td></tr>
+</tbody></table></div></div><div class="card" style="margin-top:15px"><b>Principe de sécurité</b><p class="sub" style="margin-top:6px">Moindre privilège, autorisations vérifiées côté serveur, séparation des tâches, authentification renforcée et revue régulière des habilitations. Les règles ne sont pas appliquées par cette maquette statique.</p></div></section>
+<section class="page" id="page-audit"><div class="head"><div><div class="eyebrow">Traçabilité</div><h1>Journal d'audit</h1><div class="sub">Exemples d'événements de démonstration</div></div><button class="btn" id="export">Exporter l'exemple CSV</button></div><div class="card"><div class="tablewrap"><table id="audit-table"><thead><tr><th>HORODATAGE</th><th>ACTEUR</th><th>ÉVÉNEMENT</th><th>OBJET</th><th>RÉSULTAT</th></tr></thead><tbody>
+<tr><td>04/12/2026 09:42:11</td><td>SEC-DEMO-02</td><td>INCIDENT_CONSULTÉ</td><td>DEMO-004</td><td class="logstate">OK</td></tr>
+<tr><td>04/12/2026 09:10:03</td><td>CI-DEMO-01</td><td>PREUVE_VÉRIFIÉE</td><td>TEST-017</td><td class="logstate">OK</td></tr>
+<tr><td>03/12/2026 16:24:51</td><td>RS-DEMO-03</td><td>DOSSIER_CONSULTÉ</td><td>DOSSIER-FICTIF-09</td><td class="logstate">OK</td></tr>
+</tbody></table></div></div><div class="card" style="margin-top:15px"><b>Limite importante</b><p class="sub" style="margin-top:6px">Un vrai journal d'audit doit être conservé côté serveur, horodaté, protégé contre l'altération et accessible selon des permissions strictes. Les lignes ci-dessus sont uniquement illustratives.</p></div></section>
+</div></main></div><div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+ const pages = [...document.querySelectorAll('.page')];
+ const nav = [...document.querySelectorAll('[data-page]')];
+ const crumb = document.getElementById('crumb');
+ const toast = document.getElementById('toast');
+ let toastTimer;
+ function notify(message){toast.textContent=message;toast.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.style.display='none',2800)}
+ function show(name){
+  pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+  nav.forEach(n=>n.classList.toggle('active',n.dataset.page===name));
+  const active=nav.find(n=>n.dataset.page===name);crumb.textContent=active?active.textContent.trim():'Administration';
+ }
+ nav.forEach(n=>n.addEventListener('click',()=>show(n.dataset.page)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+ document.getElementById('report').addEventListener('click',()=>notify('Démonstration : aucun incident réel n’a été transmis.'));
+ document.getElementById('export').addEventListener('click',()=>{
+  const rows=[['Horodatage','Acteur','Evenement','Objet','Resultat'],['04/12/2026 09:42:11','SEC-DEMO-02','INCIDENT_CONSULTE','DEMO-004','OK'],['04/12/2026 09:10:03','CI-DEMO-01','PREUVE_VERIFIEE','TEST-017','OK'],['03/12/2026 16:24:51','RS-DEMO-03','DOSSIER_CONSULTE','DOSSIER-FICTIF-09','OK']];
+  const csv=rows.map(row=>row.map(v=>'"'+v.replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='matapay-journal-demo.csv';a.click();URL.revokeObjectURL(url);
+ });
+})();
+</script>
+</body></html>

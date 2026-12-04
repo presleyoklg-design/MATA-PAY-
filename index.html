@@ -1512,7 +1512,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(!data.email||!document.getElementById("profile-email").checkValidity())throw new Error("Saisissez l’adresse e-mail utilisée lors de l’inscription.");
     if(!/^\\d{6}$/.test(data.emailCode))throw new Error("Saisissez le code à 6 chiffres reçu par e-mail.");
     await customerApiRequest("/customers/verify-email",{method:"POST",body:JSON.stringify({email:data.email,code:data.emailCode})});
-    customerVerificationChallenges=[];
     customerApiMessage("Adresse e-mail vérifiée. Votre compte client est activé ; vous pouvez maintenant vous connecter.");
   }));
   document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{

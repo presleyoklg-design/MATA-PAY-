@@ -1640,18 +1640,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("simple-withdrawal-result").style.display="block";
   });
 
-  // SIMULATION DE CRÉDIT EXISTANTE
-  document.getElementById("credit-button").addEventListener("click",()=>{
-    const amount=Number(document.getElementById("credit-amount").value),duration=Number(document.getElementById("credit-duration").value);
-    if(!Number.isSafeInteger(amount)||amount<50000||amount>200000||!Number.isInteger(duration)||duration<1||duration>60){
-      const output=document.getElementById("credit-result");output.textContent="Saisissez un montant entier compris entre 50 000 et 200 000 FCFA et une durée comprise entre 1 et 60 mois.";
-      output.style.display="block";return;
-    }
-    const monthly=amount/duration,result=document.getElementById("credit-result");result.replaceChildren();result.style.display="block";
-    const heading=document.createElement("strong");heading.textContent="Résultat indicatif";result.appendChild(heading);
-    [["Montant demandé",money(amount)],["Durée",duration+" mois"],["Mensualité estimée hors intérêts et frais",money(monthly)]].forEach(([label,value])=>{const row=document.createElement("p");row.textContent=label+" : "+value;result.appendChild(row);});
-    const note=document.createElement("small");note.textContent="Cette estimation divise simplement le montant par la durée. Elle ne constitue pas une offre de financement et n’inclut ni intérêts ni frais.";result.appendChild(note);
-  });
+  // Aucun calcul de crédit fictif dans cette version.
 
   function renderOperations(containerId,limit,productFilter) {
     const container=document.getElementById(containerId);

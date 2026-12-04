@@ -1132,14 +1132,17 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <div class="field full"><label for="client-api-origin">Adresse du serveur MATA-PAY</label><input id="client-api-origin" type="url" inputmode="url" placeholder="https://votre-api.example.com" autocomplete="url"></div>
             <div class="field"><button class="btn btn-light" type="button" id="client-api-check">Vérifier la connexion</button></div>
             <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
+            <div class="field"><label for="customer-api-code-email">Code de vérification e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres"></div>
           </div>
           <div class="account-security-actions">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
+            <button class="btn btn-light" type="button" id="customer-api-verify">Confirmer mon e-mail</button>
+            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
           <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Un compte créé est conservé dans la base centrale et doit être validé par MATA-PAY avant la première connexion.</p>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Un compte est créé dans la base centrale, puis activé après confirmation du code envoyé par e-mail. La création est réservée aux personnes majeures.</p>
           <p class="stat-note" id="client-api-status" role="status" aria-live="polite" style="margin-top:8px">Serveur non configuré.</p>
           <p class="stat-note" id="client-api-details" style="margin-top:4px">L’adresse du serveur doit être fournie par l’administrateur MATA-PAY.</p>
         </section>
@@ -1715,7 +1718,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     updateAccountProfile();
   }
 
-  // Connexion au backend central MATA-PAY.
+  // Connexion au backend central MATA-PAY — domaine client distinct de l'ADMIN.
   const CLIENT_API_ORIGIN_KEY="matapay-api-origin-v1";
   const apiOriginInput=document.getElementById("client-api-origin");
   const apiCheckButton=document.getElementById("client-api-check");
@@ -1739,7 +1742,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       if(!response.ok||health.service!=="MATA-PAY ADMIN API")throw new Error("Le serveur MATA-PAY n’a pas répondu correctement.");
       if(health.database!=="connected")throw new Error("Le serveur répond, mais la base PostgreSQL n’est pas disponible.");
       localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);
-      setClientApiStatus("Serveur et base connectés","La connexion technique est prête. Les opérations financières restent simulées.");
+      setClientApiStatus("Serveur et base connectés","Le domaine client est disponible. Les opérations financières restent simulées.");
     }catch(error){setClientApiStatus("Connexion non établie",error instanceof Error?error.message:"Vérifiez l’adresse du serveur.");}
     finally{apiCheckButton.disabled=false;}
   });
@@ -1752,6 +1755,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const headers={Accept:"application/json","Content-Type":"application/json",...(options.headers||{})};
     if(customerSessionToken)headers.Authorization="Bearer "+customerSessionToken;
     const response=await fetch(customerApiOrigin()+"/api/v1"+path,{...options,headers,credentials:"omit",cache:"no-store"});
+    if(response.status===204)return null;
     const payload=await response.json().catch(()=>({message:"Réponse du serveur illisible."}));
     if(!response.ok)throw new Error(typeof payload.message==="string"?payload.message:"La requête a échoué (HTTP "+response.status+").");
     return payload;
@@ -1767,48 +1771,78 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       password:document.getElementById("customer-api-password").value,
       fullName:[document.getElementById("profile-surname").value.trim(),document.getElementById("profile-firstnames").value.trim()].filter(Boolean).join(" "),
       phone,
-      gender:document.getElementById("profile-gender").value,
       birthDate:document.getElementById("profile-birthdate").value,
       birthPlace:document.getElementById("profile-birthplace").value.trim(),
+      gender:document.getElementById("profile-gender").value,
       country:document.getElementById("profile-country").value.trim(),
       city:document.getElementById("profile-city").value.trim(),
       district:document.getElementById("profile-district").value.trim(),
       neighborhood:document.getElementById("profile-neighborhood").value.trim()
     };
   }
+  function applyCustomerProfile(profile){
+    const parts=String(profile.fullName||"").trim().split(/\s+/);
+    const surname=parts.shift()||"";
+    const fields={
+      surname,firstnames:parts.join(" "),email:profile.email||"",phone:profile.phone||"",
+      birthdate:profile.birthDate?String(profile.birthDate).slice(0,10):"",
+      birthplace:profile.birthPlace||"",gender:profile.gender||"",country:profile.country||"",
+      city:profile.city||"",district:profile.district||"",neighborhood:profile.neighborhood||""
+    };
+    Object.entries(fields).forEach(([key,value])=>{const field=document.getElementById("profile-"+key);if(field)field.value=value;});
+    const name=document.getElementById("account-display-name");
+    const contact=document.getElementById("account-display-contact");
+    if(name)name.textContent=profile.fullName||"Mon compte";
+    if(contact)contact.textContent=[profile.email,profile.phone].filter(Boolean).join(" · ");
+  }
   async function withCustomerApiAction(action){
-    const buttons=["customer-api-register","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
+    const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id)).filter(Boolean);
     buttons.forEach(button=>button.disabled=true);
     try{await action();}catch(error){customerApiStatus.textContent=error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.";}
     finally{buttons.forEach(button=>button.disabled=false);}
   }
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    if(!data.fullName||!data.gender||!data.birthDate||!data.birthPlace||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez tous les champs obligatoires de votre profil.");
+    if(!data.fullName||!data.email||!data.phone||!data.birthDate||!data.birthPlace||!data.gender||!data.country||!data.city)throw new Error("Complétez tous les champs obligatoires du profil.");
     if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
-    const ageDate=new Date(data.birthDate+"T00:00:00");
-    let age=new Date().getFullYear()-ageDate.getFullYear();
-    const now=new Date();if(now.getMonth()<ageDate.getMonth()||(now.getMonth()===ageDate.getMonth()&&now.getDate()<ageDate.getDate()))age--;
-    if(!Number.isFinite(age)||age<18||age>120)throw new Error("La création d’un compte financier est réservée aux personnes majeures.");
+    const birth=new Date(data.birthDate+"T00:00:00");
+    let age=new Date().getFullYear()-birth.getFullYear();const now=new Date();
+    if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
+    if(!Number.isFinite(age)||age<18||age>120)throw new Error("La création d’un compte est réservée aux personnes majeures.");
     if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
-    const result=await customerApiRequest("/customers/auth/register",{method:"POST",body:JSON.stringify(data)});
-    customerApiProfile.textContent="Compte créé : "+result.account.fullName+" · "+result.account.phone+" · Statut : "+result.account.status;
+    const result=await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify(data)});
+    customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+result.customer.email+" · En attente de vérification e-mail.";
     document.getElementById("customer-api-password").value="";
-    customerApiStatus.textContent="Inscription enregistrée dans la base centrale. Votre compte est en attente de validation par MATA-PAY. Vous pourrez vous connecter après activation.";
+    customerApiStatus.textContent="Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre e-mail avant de vous connecter.";
+  }));
+  document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const data=customerApiFields();
+    const code=document.getElementById("customer-api-code-email").value.trim();
+    if(!data.email||!/^\d{6}$/.test(code))throw new Error("Saisissez votre e-mail et le code à 6 chiffres reçu.");
+    await customerApiRequest("/customers/verify-email",{method:"POST",body:JSON.stringify({email:data.email,code})});
+    customerApiStatus.textContent="Adresse e-mail confirmée. Votre compte est activé ; vous pouvez maintenant vous connecter.";
+    document.getElementById("customer-api-code-email").value="";
+  }));
+  document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const email=document.getElementById("profile-email").value.trim();
+    if(!email)throw new Error("Saisissez l’adresse e-mail utilisée lors de l’inscription.");
+    await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email})});
+    customerApiStatus.textContent="Si un compte est en attente pour cette adresse, un nouveau code a été envoyé. Vérifiez votre boîte e-mail.";
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    if(!data.phone||!data.password)throw new Error("Saisissez votre numéro de téléphone et votre mot de passe.");
-    const session=await customerApiRequest("/customers/auth/login",{method:"POST",body:JSON.stringify({phone:data.phone,password:data.password})});
+    if(!data.email||!data.password)throw new Error("Saisissez votre adresse e-mail et votre mot de passe.");
+    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email:data.email,password:data.password})});
     customerSessionToken=session.accessToken;
-    const profile=await customerApiRequest("/customers/auth/me",{method:"GET"});
-    customerApiProfile.textContent="Connecté : "+profile.account.fullName+" · "+profile.account.phone+" · "+profile.account.status;
+    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    applyCustomerProfile(profile);
+    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+profile.email+" · "+profile.status;
     customerApiLogout.hidden=false;
     document.getElementById("customer-api-password").value="";
-    customerApiStatus.textContent="Session ouverte. Le jeton est conservé uniquement en mémoire jusqu’au rechargement de la page.";
+    customerApiStatus.textContent="Session ouverte. Le jeton reste uniquement en mémoire jusqu’au rechargement de la page.";
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
-    await customerApiRequest("/customers/auth/logout",{method:"POST"});
+    await customerApiRequest("/customers/logout",{method:"POST"});
     customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
     customerApiStatus.textContent="Session fermée.";
   }));

@@ -1060,7 +1060,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     profileDetailsContent.replaceChildren();
     const available=rows.filter(([,value])=>String(value||"").trim());
     if(!available.length){
-      const empty=document.createElement("p");empty.className="stat-note";empty.textContent="Aucune information de profil enregistrée sur cet appareil pour le moment.";profileDetailsContent.appendChild(empty);
+      const empty=document.createElement("p");empty.className="stat-note";empty.textContent="Connectez-vous à votre compte pour afficher vos informations personnelles. Si vous utilisez seulement le mode démonstration, créez d'abord votre profil.";profileDetailsContent.appendChild(empty);
     }else{
       available.forEach(([label,value])=>{
         const row=document.createElement("div");row.className="profile-detail-row";
@@ -1595,6 +1595,26 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const session=await customerApiRequest("/customer/login",{method:"POST",body:JSON.stringify({identifier:data.email,password:data.password})});
     customerSessionToken=session.accessToken;
     const profile=await customerApiRequest("/customer/me",{method:"GET"});
+    const authenticatedProfile={
+      surname:profile.surname||"",
+      firstnames:profile.firstNames||"",
+      gender:profile.profileType||"",
+      birthdate:profile.birthDate||"",
+      email:profile.email||data.email,
+      phone:profile.phoneNumber||profile.phone||"",
+      country:profile.country||"",
+      city:profile.city||"",
+      district:profile.district||"",
+      neighborhood:profile.neighborhood||""
+    };
+    try{
+      localStorage.setItem("matapay-profile-data-v1",JSON.stringify({...authenticatedProfile,fullname:[authenticatedProfile.surname,authenticatedProfile.firstnames].filter(Boolean).join(" ")}));
+      profileFields.forEach(key=>{
+        const field=document.getElementById("profile-"+key);
+        if(field)field.value=authenticatedProfile[key]||"";
+      });
+      updateMobikisiCard();
+    }catch(storageError){console.warn("Profil connecté non mémorisé localement :",storageError);}
     customerApiProfile.textContent="Connecté : "+[profile.surname,profile.firstNames].filter(Boolean).join(" ")+" · "+profile.email+" · "+profile.status;
     customerApiLogout.hidden=false;
         document.getElementById("customer-api-password").value="";

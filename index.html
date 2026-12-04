@@ -1187,7 +1187,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     "chevron-left":'<path d="m15 18-6-6 6-6"/>',
     "chevron-right":'<path d="m9 18 6-6-6-6"/>',
     save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
-    settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.9.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1.2h-.2l-1.7-2.9.1-.2a1.7 1.7 0 0 0-.2-1.9l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1.2-1.5v-.2l2.9-1.7.2.1a1.7 1.7 0 0 0 1.9-.2l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1.2h.2l1.7 2.9-.1.2a1.7 1.7 0 0 0 .2 1.9l.1.2v3.4l-.2.1a1.7 1.7 0 0 0-1.2 1.5v.2"/>'
+    settings:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.7"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.07 5.07l1.56 1.56M17.37 17.37l1.56 1.56M18.93 5.07l-1.56 1.56M6.63 17.37l-1.56 1.56"/></g>'
   };
   document.querySelectorAll("[data-icon]").forEach(node=>{
     const path=iconPaths[node.dataset.icon];if(!path)return;

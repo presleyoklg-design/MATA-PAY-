@@ -1125,15 +1125,14 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
         <section class="card account-security-section" id="customer-account-api-card">
           <div class="account-section-heading">
-            <div><h2>Sécurité et accès au compte</h2><p>Création unique du compte, puis connexion avec votre téléphone et votre mot de passe.</p></div>
-            <span class="account-section-tag">Compte centralisé</span>
+            <div><h2>Accès à mon compte</h2><p>Créez votre compte ou connectez-vous en toute simplicité.</p></div>
           </div>
           <div class="form-grid" style="margin-bottom:14px">
-            <div class="field full"><label for="client-api-origin">Adresse du serveur MATA-PAY</label><input id="client-api-origin" type="url" inputmode="url" placeholder="https://votre-api.example.com" autocomplete="url"></div>
-            <div class="field full"><label for="customer-verification-method">Méthode de vérification du compte</label><select id="customer-verification-method"><option value="email">Par e-mail</option><option value="sms" disabled>Par SMS (bientôt disponible)</option></select></div>
-            <div class="field"><button class="btn btn-light" type="button" id="client-api-check">Vérifier la connexion</button></div>
-            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
-            <div class="field"><label for="customer-api-code-email">Code de vérification</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres"></div>
+            <div class="field full" hidden><label for="client-api-origin">Adresse du serveur</label><input id="client-api-origin" type="url" inputmode="url" autocomplete="url"></div>
+            <div class="field full" hidden><label for="customer-verification-method">Vérification</label><select id="customer-verification-method"><option value="email" selected>E-mail</option><option value="sms" disabled>SMS</option></select></div>
+            <div class="field" hidden><button class="btn btn-light" type="button" id="client-api-check" tabindex="-1">Vérifier</button></div>
+            <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
+            <div class="field full"><label for="customer-api-code-email">Code reçu par e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Saisissez le code à 6 chiffres"></div>
           </div>
           <div class="account-security-actions">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
@@ -1142,10 +1141,10 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
-          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Inscription par e-mail actuellement disponible. La vérification par SMS sera activée après configuration du fournisseur centralisé. Le compte est activé après confirmation du code. La création est réservée aux personnes majeures.</p>
-          <p class="stat-note" id="client-api-status" role="status" aria-live="polite" style="margin-top:8px">Serveur non configuré.</p>
-          <p class="stat-note" id="client-api-details" style="margin-top:4px">L’adresse du serveur doit être fournie par l’administrateur MATA-PAY.</p>
+          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte connecté.</div>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Inscription par e-mail disponible. Confirmez le code reçu pour activer votre compte.</p>
+          <p class="stat-note" id="client-api-status" role="status" aria-live="polite" hidden>Serveur non configuré.</p>
+          <p class="stat-note" id="client-api-details" hidden>L’adresse du serveur est gérée par MATA-PAY.</p>
         </section>
 
       </section>

@@ -918,14 +918,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         <p class="savings-selected-caption" id="savings-selected-caption">Compte sélectionné : Épargne simple</p>
         <div class="card" id="savings-operation-card">
           <h3 class="section-title">Enregistrer une opération d’épargne</h3>
-          <div class="field">
-            <label for="deposit-product">Formule d'épargne</label>
-            <select id="deposit-product">
-              <option value="Épargne Simple">Épargne Simple — retrait mensuel</option>
-              <option value="Épargne Bloquée">Épargne Bloquée — 1 an</option>
-              <option value="Compte Mobikisi">Compte Mobikisi — contribution quotidienne</option>
-            </select>
-          </div>
+          <input type="hidden" id="deposit-product" value="Épargne Simple">
           <div class="field" id="mobikisi-choice-field" hidden>
             <label for="mobikisi-choice">Contribution quotidienne Mobikisi</label>
             <select id="mobikisi-choice">

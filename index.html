@@ -1130,7 +1130,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
           <div class="form-grid" style="margin-bottom:14px">
             <div class="field full"><label for="client-api-origin">Adresse du serveur MATA-PAY</label><input id="client-api-origin" type="url" inputmode="url" placeholder="https://votre-api.example.com" autocomplete="url"></div>
-            <div class="field full"><label for="customer-verification-method">Méthode de vérification du compte</label><select id="customer-verification-method"><option value="email">Par e-mail</option><option value="sms">Par SMS (sans adresse e-mail)</option></select></div>
+            <div class="field full"><label for="customer-verification-method">Méthode de vérification du compte</label><select id="customer-verification-method"><option value="email">Par e-mail</option><option value="sms" disabled>Par SMS (bientôt disponible)</option></select></div>
             <div class="field"><button class="btn btn-light" type="button" id="client-api-check">Vérifier la connexion</button></div>
             <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
             <div class="field"><label for="customer-api-code-email">Code de vérification</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres"></div>
@@ -1143,7 +1143,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
           <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Choisissez une vérification par e-mail ou par SMS. Le compte est activé après confirmation du code. La création est réservée aux personnes majeures.</p>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Inscription par e-mail actuellement disponible. La vérification par SMS sera activée après configuration du fournisseur centralisé. Le compte est activé après confirmation du code. La création est réservée aux personnes majeures.</p>
           <p class="stat-note" id="client-api-status" role="status" aria-live="polite" style="margin-top:8px">Serveur non configuré.</p>
           <p class="stat-note" id="client-api-details" style="margin-top:4px">L’adresse du serveur doit être fournie par l’administrateur MATA-PAY.</p>
         </section>

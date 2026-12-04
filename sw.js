@@ -1,4 +1,4 @@
-const CACHE_NAME = "matapay-client-shell-v5";
+const CACHE_NAME = "matapay-client-shell-v6";
 const APP_SHELL = "./";
 const CORE_ASSETS = [
   "./",

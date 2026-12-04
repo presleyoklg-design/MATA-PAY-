@@ -708,6 +708,40 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 .savings-modality-card[hidden]{display:none!important}
 @media(max-width:520px){.savings-product-switch{gap:7px}.savings-product-tab{padding:12px 9px}.savings-product-tab strong{font-size:11px}.savings-product-tab small{font-size:10px}}
 
+
+/* PROFIL CLIENT — présentation de compte inspirée des réseaux sociaux, identité MATA-PAY */
+.account-cover-card{overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.account-cover-art{height:190px;background:radial-gradient(circle at 82% 24%,rgba(255,255,255,.20) 0 8%,transparent 8.5%),radial-gradient(circle at 82% 24%,transparent 0 17%,rgba(255,255,255,.13) 17.5% 18%,transparent 18.5%),linear-gradient(115deg,#103F2D,#176344 58%,#D9AD45 145%);position:relative;overflow:hidden}
+.account-cover-art:after{content:"MATA-PAY";position:absolute;right:26px;bottom:16px;color:rgba(255,255,255,.15);font-weight:900;font-size:clamp(26px,5vw,54px);letter-spacing:4px}
+.account-profile-row{display:flex;align-items:flex-end;gap:22px;padding:0 28px;min-height:118px;position:relative}
+.account-profile-row .profile-photo-panel{margin:-66px 0 0;padding:0;flex:0 0 132px;z-index:1}
+.account-profile-row .profile-avatar-centered{width:132px;height:132px;border:5px solid #fff;background:#F6F0DF}
+.account-profile-row .profile-photo-panel>p,.account-profile-row .profile-photo-panel>small{display:none}
+.account-profile-row .profile-actions{position:absolute;left:0;top:75px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;box-shadow:var(--shadow);z-index:4}
+.account-identity{min-width:0;padding:12px 0 18px;flex:1}
+.account-identity h1{font-size:clamp(21px,3vw,29px);line-height:1.2;color:#173D2B;margin-bottom:5px;overflow-wrap:anywhere}
+.account-identity p{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.account-type-pill{display:inline-flex;margin-top:9px;padding:5px 10px;border-radius:20px;background:var(--green-light);color:var(--green);font-size:10px;font-weight:800;letter-spacing:.03em}
+.account-cover-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 28px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+.account-cover-footer .btn{width:auto;min-height:38px;padding:9px 14px;font-size:11px}
+.account-tabs{display:flex;gap:26px;overflow-x:auto;padding:0 20px;margin-bottom:18px;background:#fff;border:1px solid var(--border);border-radius:13px}
+.account-tabs span{padding:15px 4px 12px;white-space:nowrap;color:var(--muted);font-size:12px;font-weight:700}
+.account-tabs .is-active{color:var(--green);border-bottom:3px solid var(--gold)}
+.account-content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px;align-items:start}
+.account-intro{font-size:12px;line-height:1.7;color:var(--muted);margin:-6px 0 16px}
+.account-details{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.account-details>div{padding:12px 0;border-bottom:1px solid #EDF1ED;min-width:0}
+.account-details dt{font-size:10px;color:var(--muted);margin-bottom:5px}
+.account-details dd{font-size:13px;font-weight:700;color:#294333;overflow-wrap:anywhere}
+.account-private-note{margin-top:15px;padding:11px 13px;background:#F7FAF7;border-radius:10px;color:var(--muted);font-size:10px;line-height:1.6}
+.account-activity-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 17px}
+.account-activity-stats>div{padding:15px 12px;border:1px solid var(--border);border-radius:12px;background:#FBFDFB;min-width:0}
+.account-activity-stats strong{display:block;color:var(--green);font-size:21px;overflow-wrap:anywhere}
+.account-activity-stats span{font-size:10px;color:var(--muted)}
+@media(max-width:700px){.account-cover-art{height:145px}.account-profile-row{padding:0 15px;gap:13px;min-height:104px}.account-profile-row .profile-photo-panel{flex-basis:104px;margin-top:-52px}.account-profile-row .profile-avatar-centered{width:104px;height:104px}.account-identity{padding:11px 0 13px}.account-identity h1{font-size:20px}.account-cover-footer{padding:11px 15px}.account-content-grid{grid-template-columns:1fr}.account-tabs{gap:21px}}
+@media(max-width:480px){.account-cover-art{height:125px}.account-profile-row{gap:10px;min-height:94px;padding:0 12px}.account-profile-row .profile-photo-panel{flex-basis:86px;margin-top:-43px}.account-profile-row .profile-avatar-centered{width:86px;height:86px;border-width:4px}.account-identity h1{font-size:17px}.account-identity p{font-size:10px}.account-type-pill{font-size:9px;padding:4px 8px}.account-cover-footer{font-size:10px}.account-cover-footer .btn{padding:8px 10px;font-size:10px}.account-details{grid-template-columns:1fr}.account-tabs span{font-size:11px;padding:13px 2px}}
+@media(max-width:360px){.mobile-nav button{font-size:8px}.mobile-nav button>span:first-child{width:19px;height:19px}}
+
   </style>
 
   <style id="mata-pay-topbar-centering-fix">
@@ -743,6 +777,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     <button class="nav-btn" type="button" data-page="mobikisi"><span class="nav-icon" data-icon="credit-card" aria-hidden="true"></span><span>Carte Mobikisi</span></button>
     <button class="nav-btn" type="button" data-page="credit"><span class="nav-icon" data-icon="calculator" aria-hidden="true"></span><span>Simulation crédit</span></button>
     <button class="nav-btn" type="button" data-page="history"><span class="nav-icon" data-icon="history" aria-hidden="true"></span><span>Historique</span></button>
+    <button class="nav-btn" type="button" data-page="my-account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Mon compte</span></button>
     <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span>Paramètres</span></button>
 
     <div class="sidebar-bottom">
@@ -952,32 +987,78 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         </div>
       </section>
 
-      <!-- INSCRIPTION ET CONNEXION -->
-      <section class="page" id="account">
-        <div class="profile-photo-panel">
-          <button class="avatar profile-avatar-centered" type="button" id="profile-photo-trigger" aria-label="Ouvrir les options du profil" title="Voir le profil ou modifier la photo">M</button>
-          <p>Photo de profil</p>
-          <small>Appuyez pour voir votre profil ou gérer votre photo</small>
-          <div class="profile-actions" id="profile-actions" hidden>
+      <!-- MON COMPTE — présentation personnelle inspirée des profils sociaux -->
+      <section class="page" id="my-account">
+        <div class="account-cover-card">
+          <div class="account-cover-art" aria-label="Bannière MATA-PAY"></div>
+          <div class="account-profile-row">
+            <div class="profile-photo-panel">
+            <button class="avatar profile-avatar-centered" type="button" id="profile-photo-trigger" aria-label="Ouvrir les options du profil" title="Voir le profil ou modifier la photo">M</button>
+            <p>Photo de profil</p>
+            <small>Appuyez pour voir votre profil ou gérer votre photo</small>
+            <div class="profile-actions" id="profile-actions" hidden>
             <button class="btn btn-light" type="button" id="profile-view-button">Voir mon profil</button>
             <button class="btn" type="button" id="profile-edit-photo-button">Modifier la photo</button>
             <div class="profile-photo-choices" id="profile-photo-choices" hidden>
-              <button class="btn btn-light" type="button" id="profile-gallery-button">Choisir une photo</button>
-              <button class="btn btn-light" type="button" id="profile-camera-button">Prendre une photo</button>
+            <button class="btn btn-light" type="button" id="profile-gallery-button">Choisir une photo</button>
+            <button class="btn btn-light" type="button" id="profile-camera-button">Prendre une photo</button>
             </div>
-          </div>
-          <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
-          <input type="file" id="profile-camera-input" accept="image/*" capture="user" hidden>
-          <div class="profile-photo-viewer" id="profile-photo-viewer" hidden role="dialog" aria-modal="true" aria-label="Photo de profil agrandie">
+            </div>
+            <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
+            <input type="file" id="profile-camera-input" accept="image/*" capture="user" hidden>
+            <div class="profile-photo-viewer" id="profile-photo-viewer" hidden role="dialog" aria-modal="true" aria-label="Photo de profil agrandie">
             <button class="profile-viewer-close" id="profile-viewer-close" type="button" aria-label="Fermer">×</button>
             <div class="profile-viewer-stage"><img id="profile-viewer-image" alt="Photo de profil agrandie"></div>
             <div class="profile-viewer-controls">
-              <button type="button" id="profile-zoom-out" aria-label="Dézoomer">−</button>
-              <button type="button" id="profile-zoom-reset">Réinitialiser</button>
-              <button type="button" id="profile-zoom-in" aria-label="Zoomer">+</button>
+            <button type="button" id="profile-zoom-out" aria-label="Dézoomer">−</button>
+            <button type="button" id="profile-zoom-reset">Réinitialiser</button>
+            <button type="button" id="profile-zoom-in" aria-label="Zoomer">+</button>
+            </div>
+            </div>
+            </div>
+            <div class="account-identity">
+              <h1 id="account-display-name">Mon compte</h1>
+              <p id="account-display-contact">Ajoutez vos informations lors de la création du compte</p>
+              <span class="account-type-pill">Compte client MATA-PAY</span>
             </div>
           </div>
+          <div class="account-cover-footer">
+            <span>Votre espace personnel sécurisé</span>
+            <button class="btn btn-light" type="button" id="account-edit-photo">Modifier la photo</button>
+          </div>
         </div>
+        <div class="account-tabs" aria-label="Sections du profil">
+          <span class="is-active">Vue d’ensemble</span>
+          <span>À propos</span>
+          <span>Activité</span>
+        </div>
+        <div class="account-content-grid">
+          <section class="card account-about-card">
+            <h3 class="section-title">À propos</h3>
+            <p class="account-intro">Les informations enregistrées pour votre compte MATA-PAY.</p>
+            <dl class="account-details">
+              <div><dt>Type de profil</dt><dd id="account-type">Non renseigné</dd></div>
+              <div><dt>Téléphone</dt><dd id="account-phone">Non renseigné</dd></div>
+              <div><dt>Adresse e-mail</dt><dd id="account-email">Non renseignée</dd></div>
+              <div><dt>Localisation</dt><dd id="account-location">Non renseignée</dd></div>
+              <div><dt>Date de naissance</dt><dd id="account-birthdate">Non renseignée</dd></div>
+            </dl>
+            <p class="account-private-note">Ces informations sont privées et visibles uniquement dans votre espace de compte sur cet appareil.</p>
+          </section>
+          <section class="card account-activity-card">
+            <h3 class="section-title">Mon activité</h3>
+            <div class="account-activity-stats">
+              <div><strong id="account-operation-count">0</strong><span>Opérations</span></div>
+              <div><strong id="account-savings-total">0 FCFA</strong><span>Épargne simulée</span></div>
+            </div>
+            <p class="account-intro">Consultez le détail de vos opérations dans votre historique.</p>
+            <button class="btn btn-light" type="button" data-go="history">Voir mon historique</button>
+          </section>
+        </div>
+      </section>
+
+      <!-- PARAMÈTRES ET GESTION DU COMPTE -->
+      <section class="page" id="account">
         <div class="welcome">
           <h1>Inscription et connexion</h1>
           <p>Renseignez vos informations personnelles une seule fois, lors de la création de votre compte MATA-PAY.</p>
@@ -1055,6 +1136,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   <button type="button" data-page="mobikisi"><span data-icon="credit-card" aria-hidden="true"></span><span class="mobile-label">Mobikisi</span></button>
   <button type="button" data-page="credit"><span data-icon="calculator" aria-hidden="true"></span><span class="mobile-label">Crédit</span></button>
   <button type="button" data-page="history"><span data-icon="history" aria-hidden="true"></span><span class="mobile-label">Historique</span></button>
+  <button type="button" data-page="my-account"><span data-icon="user-round" aria-hidden="true"></span><span class="mobile-label">Compte</span></button>
 </nav>
 
  <script>
@@ -1107,6 +1189,8 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     document.body.style.overflow="hidden";
   }
   document.querySelector("[data-profile-view]").addEventListener("click",openProfilePhoto);
+  profilePhotoTrigger.addEventListener("click",()=>{profileActions.hidden=!profileActions.hidden;profilePhotoChoices.hidden=true;});
+  document.getElementById("account-edit-photo").addEventListener("click",()=>{profileActions.hidden=false;profilePhotoChoices.hidden=false;document.getElementById("profile-gallery-button").focus();});
   function closeProfilePhoto(){
     profilePhotoViewer.hidden=true;
     document.body.style.overflow="";
@@ -1196,7 +1280,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
     svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
   });
-  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Paramètres" };
+  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", "my-account":"Mon compte", account:"Paramètres" };
 
   function navigate(page) {
     const target=document.getElementById(page);
@@ -1236,13 +1320,33 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     if(owner)owner.textContent=[profile.surname,profile.firstnames].filter(Boolean).join(" ").trim().toLocaleUpperCase("fr-FR")||"NOM DU PROPRIÉTAIRE";
   }
   updateMobikisiCard();
+  function updateAccountProfile(){
+    let data={};
+    try{data=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}")||{};}catch(error){console.warn("Profil à afficher indisponible :",error);}
+    const fullName=[data.surname,data.firstnames].filter(Boolean).join(" ").trim();
+    const set=(id,value,fallback="Non renseigné")=>{const node=document.getElementById(id);if(node)node.textContent=value||fallback;};
+    set("account-display-name",fullName,"Mon compte");
+    set("account-display-contact",[data.email,data.phone].filter(Boolean).join(" · "),"Ajoutez vos informations lors de la création du compte");
+    const types={MAN:"Homme",WOMAN:"Femme",BUSINESS:"Entreprise"};
+    set("account-type",types[data.gender]||data.gender,"Non renseigné");
+    set("account-phone",data.phone,"Non renseigné");
+    set("account-email",data.email,"Non renseignée");
+    set("account-location",[data.neighborhood,data.district,data.city,data.country].filter(Boolean).join(", "),"Non renseignée");
+    set("account-birthdate",data.birthdate?new Date(data.birthdate+"T12:00:00").toLocaleDateString("fr-FR"):"","Non renseignée");
+    const count=document.getElementById("account-operation-count");
+    if(count)count.textContent=String(state.operations.length);
+    const total=document.getElementById("account-savings-total");
+    if(total)total.textContent=money(state.operations.reduce((sum,item)=>sum+item.amount,0));
+  }
   function saveSignupProfile(){
     const data={};
     profileFields.forEach(key=>{const field=document.getElementById("profile-"+key);data[key]=field?field.value.trim():"";});
     data.fullname=[data.surname,data.firstnames].filter(Boolean).join(" ");
     localStorage.setItem(PROFILE_DATA_KEY,JSON.stringify(data));
     updateMobikisiCard();
+    updateAccountProfile();
   }
+  updateAccountProfile();
 
   function money(amount) { return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)+" FCFA"; }
   function localDateKey(date=new Date()) { return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-"); }
@@ -1520,6 +1624,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     renderOperations("mobikisi-history",5,"Compte Mobikisi");
     renderOperations("savings-history",5);
     renderOperations("history-table");
+    updateAccountProfile();
   }
 
   // Liaison de disponibilité avec le backend central MATA-PAY.

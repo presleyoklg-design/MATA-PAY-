@@ -1004,12 +1004,19 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- CREDIT -->
       <section class="page" id="credit">
-        <div class="welcome">
-          <h1>Services de crédit</h1>
-          <p>Les informations et conditions de financement seront présentées ici après validation du service.</p>
-        </div>
-        <div class="notice">
-          Aucun calcul fictif ni aucune demande de crédit ne sont enregistrés dans cette version. Pour connaître les conditions réelles, rapprochez-vous directement de l'établissement.
+        <div class="card">
+          <h3 class="section-title">Simulation de crédit</h3>
+          <div class="field">
+            <label for="credit-amount">Montant souhaité (FCFA)</label>
+            <input type="number" id="credit-amount" min="50000" max="200000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
+            <small class="stat-note" id="credit-help">Montant compris entre 50 000 et 200 000 FCFA.</small>
+          </div>
+          <div class="field">
+            <label for="credit-duration">Durée (mois)</label>
+            <input type="number" id="credit-duration" min="1" max="60" step="1" value="12" inputmode="numeric">
+          </div>
+          <button class="btn" type="button" id="credit-button"><span class="button-icon" data-icon="calculator" aria-hidden="true"></span><span>Calculer ma simulation</span></button>
+          <div class="result" id="credit-result" role="status" aria-live="polite"></div>
         </div>
       </section>
 
@@ -1635,7 +1642,28 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("simple-withdrawal-result").style.display="block";
   });
 
-  // Aucun calcul de crédit fictif dans cette version.
+  // Simulation indicative de crédit — sans intérêts ni frais réels.
+  const creditButton=document.getElementById("credit-button");
+  if(creditButton) creditButton.addEventListener("click",()=>{
+    const amount=Number(document.getElementById("credit-amount").value);
+    const duration=Number(document.getElementById("credit-duration").value);
+    const output=document.getElementById("credit-result");
+    output.replaceChildren();
+    output.style.display="block";
+    if(!Number.isSafeInteger(amount)||amount<50000||amount>200000||!Number.isInteger(duration)||duration<1||duration>60){
+      output.textContent="Saisissez un montant entier compris entre 50 000 et 200 000 FCFA et une durée comprise entre 1 et 60 mois.";
+      return;
+    }
+    const monthly=amount/duration;
+    const heading=document.createElement("strong");
+    heading.textContent="Résultat indicatif";
+    output.appendChild(heading);
+    [["Montant demandé",money(amount)],["Durée",duration+" mois"],["Mensualité estimée hors intérêts et frais",money(monthly)]].forEach(([label,value])=>{
+      const row=document.createElement("p");
+      row.textContent=label+" : "+value;
+      output.appendChild(row);
+    });
+  });
 
   function renderOperations(containerId,limit,productFilter) {
     const container=document.getElementById(containerId);

@@ -545,7 +545,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .avatar{cursor:pointer;padding:0;flex:0 0 auto;display:grid;place-items:center;background:var(--gold-light);color:var(--green);border-radius:50%;font-weight:800;line-height:1;transition:transform .18s,border-color .18s}
 .avatar:hover{transform:scale(1.04);border-color:var(--gold)}
 .avatar:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
-.user-label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:750}
+.user-label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:750;border:0;background:transparent;color:inherit;padding:0;text-align:left;cursor:pointer}
+.user-label:hover{color:var(--green)}
 .user-label small{font-size:10px;color:var(--muted);font-weight:500}
 @media(max-width:480px){.user{gap:9px}.user-label{font-size:12px}.user-label small{font-size:9px}}
 .field input,.field select{font:inherit}.field input::placeholder{color:#89968D}@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
@@ -712,6 +713,10 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     <header class="topbar">
       <h2 id="page-title">Tableau de bord</h2>
       <div class="user">
+        <button class="user-label" type="button" data-go="account" aria-label="Accéder à mon compte">
+          <span>Mon compte</span>
+          <small>Mon espace MATA-PAY</small>
+        </button>
         <button class="avatar" type="button" id="profile-photo-trigger" aria-label="Ajouter ou modifier la photo de profil" title="Ajouter ou modifier la photo de profil">M</button>
         <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
@@ -730,21 +735,6 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
         </div>
 
-        <div class="grid">
-          <div class="card">
-            <div class="stat-label">Total des dépôts simulés</div>
-            <div class="stat-value" id="dashboard-balance">0 FCFA</div>
-            <div class="stat-note">Toutes les formules confondues</div>
-          </div>
-
-          <div class="card">
-            <div class="stat-label">Nombre de versements</div>
-            <div class="stat-value" id="dashboard-count">0</div>
-            <div class="stat-note">Opérations enregistrées</div>
-          </div>
-
-        </div>
-
         <section class="matapay-reference-gallery home-reference-gallery" aria-labelledby="matapay-home-gallery-title">
           <div class="reference-gallery-heading">
             <h3 id="matapay-home-gallery-title">Découvrez MATA-PAY</h3>
@@ -761,6 +751,12 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             </div>
           </div>
         </section>
+
+        <div class="card dashboard-mobikisi-account">
+          <div class="stat-label">Mon compte Mobikisi</div>
+          <div class="stat-value" id="dashboard-balance">0 FCFA</div>
+          <div class="stat-note">Solde de démonstration — opérations fictives uniquement</div>
+        </div>
 
       </section>
 
@@ -1369,9 +1365,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
 
   function updateInterface() {
-    const count=state.operations.length,balanceText=money(state.balance);
-    document.getElementById("dashboard-balance").textContent=balanceText;
-    document.getElementById("dashboard-count").textContent=count;
+    const count=state.operations.length;
+    const dashboardBalance=document.getElementById("dashboard-balance");
+    if(dashboardBalance)dashboardBalance.textContent=money(productBalance("Compte Mobikisi"));
+    const dashboardCount=document.getElementById("dashboard-count");
+    if(dashboardCount)dashboardCount.textContent=count;
     const savingsBalance=document.getElementById("savings-balance");
     const savingsCount=document.getElementById("savings-count");
     if(savingsBalance)savingsBalance.textContent=balanceText;

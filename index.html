@@ -764,6 +764,18 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 @media(max-width:480px){.account-cover-art{height:125px}.account-profile-row{gap:10px;min-height:94px;padding:0 12px}.account-profile-row .profile-photo-panel{flex-basis:86px;margin-top:-43px}.account-profile-row .profile-avatar-centered{width:86px;height:86px;border-width:4px}.account-identity h1{font-size:17px}.account-identity p{font-size:10px}.account-type-pill{font-size:9px;padding:4px 8px}.account-cover-footer{font-size:10px}.account-cover-footer .btn{padding:8px 10px;font-size:10px}.account-details{grid-template-columns:1fr}.account-tabs span{font-size:11px;padding:13px 2px}}
 @media(max-width:360px){.mobile-nav button{font-size:8px}.mobile-nav button>span:first-child{width:19px;height:19px}}
 
+  
+    body:not(.customer-authenticated) .app{display:none!important}
+    .customer-auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:#f3f7f4;color:#183d2e;font-family:inherit}
+    body.customer-authenticated #customer-auth-gate{display:none}
+    .customer-auth-card{width:min(100%,470px);background:#fff;border:1px solid #e1e9e3;border-radius:24px;padding:28px;box-shadow:0 16px 45px rgba(18,75,53,.09)}
+    .customer-auth-brand{font-weight:900;letter-spacing:.06em;color:#124b35;font-size:21px}.customer-auth-brand span{display:block;font-size:10px;letter-spacing:.14em;color:#8b9b90;margin-top:4px}
+    .customer-auth-heading{margin:28px 0 20px}.customer-auth-heading h1{font-size:25px;line-height:1.2;margin:0 0 8px}.customer-auth-heading p{margin:0;color:#718078;line-height:1.55}
+    .customer-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#f1f5f2;border-radius:14px;margin-bottom:20px}.customer-auth-tabs button{border:0;border-radius:10px;padding:12px 8px;background:transparent;color:#587064;font-weight:700}.customer-auth-tabs button.active{background:#fff;color:#124b35;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .customer-auth-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#344f42}.customer-auth-card input{width:100%;min-height:50px;border:1px solid #dce5df;border-radius:12px;padding:12px 14px;background:#fff;color:#203a2d;font:inherit;box-sizing:border-box}.customer-auth-card input:focus{outline:2px solid #c6dfd0;border-color:#438264}
+    .customer-auth-primary{width:100%;border:0;border-radius:12px;padding:15px;background:#124b35;color:#fff;font-weight:800;font-size:15px;margin-top:20px}.customer-auth-verification{border-top:1px solid #edf1ee;margin-top:22px;padding-top:8px}.customer-auth-verification button{border:1px solid #dce7df;border-radius:10px;padding:11px 13px;margin:10px 8px 0 0;background:#f7faf8;color:#124b35;font-weight:700}.customer-auth-note,.customer-auth-status{font-size:12px;line-height:1.55;color:#748279;margin:16px 0 0}.customer-auth-status{padding:12px;background:#f4f8f5;border-radius:10px;color:#365c47}
+    @media(max-width:480px){.customer-auth-card{padding:22px 18px;border-radius:18px}.customer-auth-heading h1{font-size:23px}}
+
   </style>
 
   <style id="mata-pay-topbar-centering-fix">
@@ -815,6 +827,48 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 </head>
 
 <body>
+<section id="customer-auth-gate" class="customer-auth-gate" aria-labelledby="customer-auth-title">
+  <div class="customer-auth-card">
+    <div class="customer-auth-brand">MATA-PAY <span>ÉPARGNE &amp; MICROFINANCE</span></div>
+    <div class="customer-auth-heading">
+      <h1 id="customer-auth-title">Bienvenue chez MATA-PAY</h1>
+      <p id="customer-auth-subtitle">Créez votre compte pour accéder à votre espace personnel.</p>
+    </div>
+    <div class="customer-auth-tabs" role="group" aria-label="Type d'accès">
+      <button type="button" class="active" id="gate-mode-register">Créer un compte</button>
+      <button type="button" id="gate-mode-login">Se connecter</button>
+    </div>
+    <div id="gate-register-fields">
+      <label for="gate-fullname">Nom et prénom(s)</label>
+      <input id="gate-fullname" type="text" autocomplete="name" placeholder="Votre nom complet">
+      <label for="gate-email">Adresse e-mail</label>
+      <input id="gate-email" type="email" autocomplete="email" placeholder="vous@exemple.com">
+      <label for="gate-phone">Téléphone</label>
+      <input id="gate-phone" type="tel" autocomplete="tel" placeholder="+242 06 ...">
+      <label for="gate-birthdate">Date de naissance</label>
+      <input id="gate-birthdate" type="date">
+      <label for="gate-password">Créer un mot de passe</label>
+      <input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum">
+      <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
+      <div class="customer-auth-verification">
+        <label for="gate-code">Code reçu par e-mail</label>
+        <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
+        <button type="button" id="gate-verify">Confirmer mon e-mail</button>
+        <button type="button" id="gate-resend">Renvoyer le code</button>
+      </div>
+      <p class="customer-auth-note">La confirmation de l'adresse e-mail est nécessaire avant la connexion. La création de compte est réservée aux personnes majeures.</p>
+    </div>
+    <div id="gate-login-fields" hidden>
+      <label for="gate-login-email">Adresse e-mail</label>
+      <input id="gate-login-email" type="email" autocomplete="username" placeholder="Votre adresse e-mail">
+      <label for="gate-login-password">Mot de passe</label>
+      <input id="gate-login-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+      <button class="customer-auth-primary" type="button" id="gate-login">Se connecter</button>
+    </div>
+    <p class="customer-auth-status" id="gate-status" role="status" aria-live="polite">Vos informations restent privées. Connectez-vous pour accéder aux services.</p>
+  </div>
+</section>
+
 <div class="app">
 
   <aside class="sidebar">
@@ -1139,6 +1193,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <button class="btn btn-light" type="button" id="customer-api-verify">Confirmer mon e-mail</button>
             <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
+            <button class="btn btn-light" type="button" id="customer-api-switch" hidden>Se connecter à un autre compte</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
           <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte connecté.</div>
@@ -1799,7 +1854,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id)).filter(Boolean);
     buttons.forEach(button=>button.disabled=true);
     try{await action();}catch(error){customerApiStatus.textContent=error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.";}
-    finally{buttons.forEach(button=>button.disabled=false);}
+    finally{buttons.forEach(button=>button.disabled=false);const gateStatus=document.getElementById("gate-status");if(gateStatus&&customerApiStatus)gateStatus.textContent=customerApiStatus.textContent;}
   }
   const verificationMethod=document.getElementById("customer-verification-method");
   const verificationCodeField=document.getElementById("customer-api-code-email");
@@ -1820,7 +1875,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
     const smsMode=verificationMethod.value==="sms";
-    if(!data.fullName||!data.phone||!data.birthDate||!data.birthPlace||!data.gender||!data.country||!data.city)throw new Error("Complétez tous les champs obligatoires du profil.");
+    if(!data.fullName||!data.phone||!data.birthDate)throw new Error("Complétez votre nom, votre téléphone et votre date de naissance.");
     if(smsMode){
       if(!/^\+[1-9]\d{7,14}$/.test(data.phone))throw new Error("Saisissez un numéro au format international, par exemple +24206XXXXXXX.");
     }else{
@@ -1879,11 +1934,79 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     customerApiLogout.hidden=false;
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent="Session ouverte. Le jeton reste uniquement en mémoire jusqu’au rechargement de la page.";
+    activateCustomerApp();
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
     customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
-    customerApiStatus.textContent="Session fermée.";
+    customerApiStatus.textContent="Session fermée.";deactivateCustomerApp();
+  }));
+
+  function copyGateRegistrationFields(){
+    const fullName=document.getElementById("gate-fullname").value.trim().replace(/\\s+/g," ");
+    const parts=fullName.split(" ");
+    document.getElementById("profile-surname").value=parts.shift()||"";
+    document.getElementById("profile-firstnames").value=parts.join(" ");
+    document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
+    document.getElementById("profile-phone").value=document.getElementById("gate-phone").value.trim();
+    document.getElementById("profile-birthdate").value=document.getElementById("gate-birthdate").value;
+    document.getElementById("customer-api-password").value=document.getElementById("gate-password").value;
+    document.getElementById("customer-verification-method").value="email";
+  }
+  function activateCustomerApp(){
+    document.body.classList.add("customer-authenticated");
+    document.getElementById("customer-api-register").hidden=true;
+    document.getElementById("customer-api-verify").hidden=true;
+    document.getElementById("customer-api-resend").hidden=true;
+    document.getElementById("customer-api-login").hidden=true;
+    document.getElementById("customer-api-logout").hidden=false;
+    const switchButton=document.getElementById("customer-api-switch");if(switchButton)switchButton.hidden=false;
+    navigate("dashboard");
+  }
+  function deactivateCustomerApp(){
+    document.body.classList.remove("customer-authenticated");
+    document.getElementById("customer-api-register").hidden=false;
+    document.getElementById("customer-api-verify").hidden=false;
+    document.getElementById("customer-api-resend").hidden=false;
+    document.getElementById("customer-api-login").hidden=false;
+    document.getElementById("customer-api-logout").hidden=true;
+    const switchButton=document.getElementById("customer-api-switch");if(switchButton)switchButton.hidden=true;
+    document.getElementById("gate-mode-login").click();
+    document.getElementById("gate-status").textContent="Vous êtes déconnecté. Connectez-vous pour accéder à MATA-PAY.";
+  }
+  function setGateMode(mode){
+    const registering=mode==="register";
+    document.getElementById("gate-register-fields").hidden=!registering;
+    document.getElementById("gate-login-fields").hidden=registering;
+    document.getElementById("gate-mode-register").classList.toggle("active",registering);
+    document.getElementById("gate-mode-login").classList.toggle("active",!registering);
+    document.getElementById("customer-auth-title").textContent=registering?"Bienvenue chez MATA-PAY":"Heureux de vous retrouver";
+    document.getElementById("customer-auth-subtitle").textContent=registering?"Créez votre compte pour accéder à votre espace personnel.":"Connectez-vous pour retrouver votre espace MATA-PAY.";
+  }
+  document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
+  document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
+  document.getElementById("gate-register").addEventListener("click",()=>{
+    copyGateRegistrationFields();
+    document.getElementById("customer-api-register").click();
+  });
+  document.getElementById("gate-verify").addEventListener("click",()=>{
+    document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
+    document.getElementById("customer-api-code-email").value=document.getElementById("gate-code").value.trim();
+    document.getElementById("customer-api-verify").click();
+  });
+  document.getElementById("gate-resend").addEventListener("click",()=>{
+    document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
+    document.getElementById("customer-api-resend").click();
+  });
+  document.getElementById("gate-login").addEventListener("click",()=>{
+    document.getElementById("profile-email").value=document.getElementById("gate-login-email").value.trim();
+    document.getElementById("customer-api-password").value=document.getElementById("gate-login-password").value;
+    document.getElementById("customer-api-login").click();
+  });
+  document.getElementById("customer-api-switch").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    await customerApiRequest("/customers/logout",{method:"POST"});
+    customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";
+    customerApiLogout.hidden=true;deactivateCustomerApp();
   }));
 
   const STORAGE_KEY="matapay-demo-v1";

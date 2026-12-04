@@ -709,6 +709,22 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 @media(max-width:520px){.savings-product-switch{gap:7px}.savings-product-tab{padding:12px 9px}.savings-product-tab strong{font-size:11px}.savings-product-tab small{font-size:10px}}
 
   </style>
+
+  <style id="mata-pay-topbar-centering-fix">
+    .topbar {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+      align-items: center;
+    }
+    .topbar > #page-title { justify-self: start; min-width: 0; }
+    .topbar > .topbar-profile-button { justify-self: center; }
+    .topbar > .settings-corner {
+      justify-self: end;
+      margin-left: 0;
+      width: auto;
+    }
+  </style>
+
 </head>
 
 <body>

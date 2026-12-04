@@ -1,4 +1,4 @@
-const CACHE_NAME = "matapay-client-shell-v3";
+const CACHE_NAME = "matapay-client-shell-v4";
 const APP_SHELL = "./";
 
 self.addEventListener("install", event => {
@@ -27,7 +27,7 @@ self.addEventListener("fetch", event => {
   // Ne jamais mettre en cache les API, les requêtes non-GET ou les autres domaines.
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Toujours demander la dernière page au réseau; le cache sert uniquement hors ligne.
+  // Réseau prioritaire pour la page; cache uniquement comme secours hors ligne.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request, { cache: "no-store" })

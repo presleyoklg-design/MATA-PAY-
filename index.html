@@ -496,6 +496,10 @@
 
 
 
+/* Présentation carte Mobikisi sans numéro ni identité inventés */
+.mobikisi-card-caption{max-width:520px;margin:14px auto 0;color:var(--muted);font-size:13px;text-align:center}
+#savings-operation-card,.savings-modality-card,.dashboard-mobikisi-account{display:none!important}
+#savings .savings-selected-caption{margin-bottom:18px}
 /* Carte Mobikisi : état neutre, sans maquette ni données fictives */
 .mobikisi-card-empty{max-width:680px;margin:28px auto;text-align:center;padding:clamp(28px,6vw,52px)}
 .mobikisi-empty-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:#EEF5F0;color:#124B35;display:grid;place-items:center}
@@ -876,11 +880,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
         </section>
 
-        <div class="card dashboard-mobikisi-account">
-          <div class="stat-label">Mon compte Mobikisi</div>
-          <div class="stat-value" id="dashboard-balance">0 FCFA</div>
-          <div class="stat-note">Solde de démonstration — opérations fictives uniquement</div>
-        </div>
+        <!-- Le solde s'affichera lorsqu'un compte Mobikisi réel sera attribué. -->
 
       </section>
 
@@ -990,41 +990,29 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- MOBIKISI -->
       <section class="page" id="mobikisi">
-        <div class="card mobikisi-card-empty">
-          <div class="mobikisi-empty-icon" aria-hidden="true"><span data-icon="credit-card"></span></div>
-          <h2>Carte Mobikisi</h2>
-          <p>Les informations de votre carte apparaîtront ici après son attribution.</p>
+        <div class="mobikisi-card" aria-label="Carte Mobikisi en attente d'attribution">
+          <div class="mobikisi-card-head">
+            <div class="mobikisi-brand"><strong>MATA-PAY</strong><span>CARTE MOBIKISI</span></div>
+          </div>
+          <div class="mobikisi-card-chip" aria-hidden="true"></div>
+          <div class="mobikisi-card-number">•••• &nbsp; •••• &nbsp; ••••</div>
+          <div class="mobikisi-card-footer">
+            <div class="mobikisi-owner"><span>TITULAIRE</span><strong>En attente d'attribution</strong></div>
+            <div class="mobikisi-contact"><span>STATUT</span><strong>Carte non attribuée</strong></div>
+          </div>
+          <div class="mobikisi-card-status">CARTE MOBIKISI · APERÇU</div>
         </div>
+        <p class="mobikisi-card-caption">Votre carte personnelle et ses informations seront affichées après son attribution officielle.</p>
       </section>
 
       <!-- CREDIT -->
       <section class="page" id="credit">
         <div class="welcome">
-          <h1>Simulation de crédit</h1>
-          <p>Estimez une mensualité indicative selon votre projet.</p>
+          <h1>Services de crédit</h1>
+          <p>Les informations et conditions de financement seront présentées ici après validation du service.</p>
         </div>
-
         <div class="notice">
-          Cette simulation ne constitue ni une offre de crédit, ni une décision d'octroi. MATA-PAY ne prête pas d'argent dans ce prototype.
-        </div>
-
-        <div class="card">
-          <h3 class="section-title">Mon projet de financement</h3>
-
-          <div class="field">
-            <label for="credit-amount">Montant souhaité (FCFA)</label>
-            <input type="number" id="credit-amount" min="50000" max="200000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
-            <small class="stat-note" id="credit-help">Montants de référence : de 50 000 à 200 000 FCFA. Les autres conditions sont à confirmer auprès de l'établissement.</small>
-          </div>
-
-          <div class="field">
-            <label for="credit-duration">Durée (mois)</label>
-            <input type="number" id="credit-duration" min="1" max="60" step="1" value="12" inputmode="numeric" aria-describedby="credit-duration-help">
-            <small class="stat-note" id="credit-duration-help">Choisissez une durée de 1 à 60 mois.</small>
-          </div>
-
-          <button class="btn" type="button" id="credit-button"><span class="button-icon" data-icon="calculator" aria-hidden="true"></span><span>Calculer ma simulation</span></button>
-          <div class="result" id="credit-result" role="status" aria-live="polite"></div>
+          Aucun calcul fictif ni aucune demande de crédit ne sont enregistrés dans cette version. Pour connaître les conditions réelles, rapprochez-vous directement de l'établissement.
         </div>
       </section>
 
@@ -1857,14 +1845,12 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   const STORAGE_KEY="matapay-demo-v1";
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn("Sauvegarde locale indisponible :",error);alert("La sauvegarde locale n'est pas disponible sur cet appareil.");}}
   function loadState(){
-    try{
-      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(!saved||!Array.isArray(saved.operations))return;
-      state.operations=saved.operations.filter(op=>op&&Number.isSafeInteger(op.amount)&&op.amount>0&&typeof op.note==="string"&&typeof op.date==="string")
-        .map(op=>({...op,product:op.product||"Épargne Simple",reference:op.reference||"MP-ANCIEN-"+Math.random().toString(36).slice(2,8).toUpperCase(),status:"confirmed"}));
-      state.dailyChecks=Array.isArray(saved.dailyChecks)?saved.dailyChecks.map(item=>typeof item==="string"?({dayKey:item,time:"Heure non disponible",validated:false}):item).filter(item=>item&&typeof item.dayKey==="string"):[];
-      state.withdrawalRequests=Array.isArray(saved.withdrawalRequests)?saved.withdrawalRequests:[];
-      state.balance=state.operations.reduce((total,op)=>total+op.amount,0);saveState();
-    }catch(error){console.warn("Données locales non récupérables :",error);}
+    // Nettoyage des anciennes données de démonstration : aucune opération fictive n'est reprise.
+    state.operations=[];
+    state.dailyChecks=[];
+    state.withdrawalRequests=[];
+    state.balance=0;
+    try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn("Nettoyage local indisponible :",error);}
   }
   loadState();updateDepositRule();updateInterface();refreshSavingsTracking();renderMobikisiCalendar();showMobikisiCalendarDetail(selectedMobikisiDate);
 

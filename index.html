@@ -726,7 +726,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     <button class="nav-btn" type="button" data-page="mobikisi"><span class="nav-icon" data-icon="credit-card" aria-hidden="true"></span><span>Carte Mobikisi</span></button>
     <button class="nav-btn" type="button" data-page="credit"><span class="nav-icon" data-icon="calculator" aria-hidden="true"></span><span>Simulation crédit</span></button>
     <button class="nav-btn" type="button" data-page="history"><span class="nav-icon" data-icon="history" aria-hidden="true"></span><span>Historique</span></button>
-    <button class="nav-btn profile-nav-btn" type="button" data-page="account" aria-label="Profil" title="Profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span><span>Profil</span></button>
+    <button class="nav-btn profile-nav-btn" type="button" data-profile-view="true" aria-label="Afficher la photo de profil" title="Afficher la photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span><span>Profil</span></button>
     <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span>Paramètres</span></button>
 
     <div class="sidebar-bottom">
@@ -1089,6 +1089,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     profilePhotoViewer.hidden=false;
     document.body.style.overflow="hidden";
   }
+  document.querySelector("[data-profile-view]").addEventListener("click",openProfilePhoto);
   function closeProfilePhoto(){
     profilePhotoViewer.hidden=true;
     document.body.style.overflow="";

@@ -757,6 +757,18 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
       margin-left: 0;
       width: auto;
     }
+
+/* Organisation des informations personnelles dans Mon compte */
+.account-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.account-section-heading h2{font-size:17px;color:#193F2D;margin-bottom:5px}
+.account-section-heading p{font-size:12px;color:var(--muted);line-height:1.6}
+.account-section-tag{flex:0 0 auto;padding:6px 10px;border-radius:20px;background:var(--green-light);color:var(--green);font-size:10px;font-weight:750}
+.account-form-section{padding:18px 0 4px;border-top:1px solid #EDF1ED}
+.account-form-section h3{font-size:13px;color:#294333;margin-bottom:16px}
+.account-form-section .form-grid{gap:12px 18px}
+.account-security-actions{display:flex;flex-wrap:wrap;gap:10px}
+.account-security-actions .btn{width:auto}
+@media(max-width:620px){.account-section-heading{gap:8px}.account-section-heading h2{font-size:15px}.account-section-tag{font-size:9px}.account-security-actions{display:grid;grid-template-columns:1fr}.account-security-actions .btn{width:100%}}
   </style>
 
 </head>
@@ -1055,48 +1067,71 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <button class="btn btn-light" type="button" data-go="history">Voir mon historique</button>
           </section>
         </div>
-      </section>
 
-      <!-- PARAMÈTRES ET GESTION DU COMPTE -->
-      <section class="page" id="account">
-        <div class="welcome">
-          <h1>Inscription et connexion</h1>
-          <p>Renseignez vos informations personnelles une seule fois, lors de la création de votre compte MATA-PAY.</p>
-        </div>
-        <div class="notice">Les informations personnelles sont demandées à l'inscription. Elles ne sont pas modifiables depuis une page de profil dans cette version de démonstration.</div>
-        <div class="card">
-          <h3 class="section-title">Informations personnelles</h3>
-          <div class="form-grid">
-            <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Ex. : OKOULONGUIA-MAN" required></div>
-            <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénoms" required></div>
-            <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-            <div class="field"><label for="profile-birthdate">Date de naissance (si personne physique)</label><input id="profile-birthdate" type="date"></div>
-            <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
-            <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required></div>
-            <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="République du Congo" required></div>
-            <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Brazzaville" required></div>
-            <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Ex. : Talangaï"></div>
-            <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Ex. : Ngamakosso"></div>
+        <!-- INFORMATIONS DU TITULAIRE — regroupées dans Mon compte -->
+        <section class="card account-profile-information" aria-labelledby="account-profile-information-title">
+          <div class="account-section-heading">
+            <div><h2 id="account-profile-information-title">Informations personnelles</h2><p>Les informations fournies lors de la création de votre compte.</p></div>
+            <span class="account-section-tag">Compte privé</span>
           </div>
-        </div>
-        <div class="card" id="customer-account-api-card">
-          <h3 class="section-title">Sécurisation du compte</h3>
-          <p class="stat-note" style="margin-bottom:14px">Créez votre compte client normal. Les accès administratifs nécessiteront une invitation distincte et une validation.</p>
+          <div class="account-form-section">
+            <h3>Identité</h3>
+            <div class="form-grid">
+              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required></div>
+              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required></div>
+              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+              <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
+            </div>
+          </div>
+          <div class="account-form-section">
+            <h3>Coordonnées</h3>
+            <div class="form-grid">
+              <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
+              <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required></div>
+            </div>
+          </div>
+          <div class="account-form-section">
+            <h3>Adresse et localisation</h3>
+            <div class="form-grid">
+              <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Pays de résidence" required></div>
+              <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ville" required></div>
+              <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Arrondissement"></div>
+              <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Quartier"></div>
+            </div>
+          </div>
+          <p class="account-private-note">Ces informations sont personnelles. Dans cette version de démonstration, elles sont conservées localement sur cet appareil et sont renseignées lors de la création du compte.</p>
+        </section>
+
+        <section class="card account-security-section" id="customer-account-api-card">
+          <div class="account-section-heading">
+            <div><h2>Sécurité et accès au compte</h2><p>Création, vérification et connexion au compte client.</p></div>
+            <span class="account-section-tag">Sécurité</span>
+          </div>
+          <p class="stat-note" style="margin-bottom:14px">La création du compte se fait une seule fois. Pour les connexions suivantes, utilisez vos identifiants.</p>
           <div class="form-grid">
             <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
             <div class="field"><label for="customer-api-code-email">Code e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par e-mail"></div>
             <div class="field"><label for="customer-api-code-phone">Code téléphone</label><input id="customer-api-code-phone" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <div class="account-security-actions">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
-            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mon adresse</button>
+            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mes coordonnées</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
           <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
           <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Les comptes en attente doivent confirmer leurs coordonnées avant la connexion.</p>
+        </section>
+
+      </section>
+
+      <!-- PARAMÈTRES DE L'APPLICATION — réglages techniques uniquement -->
+      <section class="page" id="account">
+        <div class="welcome">
+          <h1>Paramètres</h1>
+          <p>Configuration technique de démonstration de l’application MATA-PAY.</p>
         </div>
-        <div class="card" id="api-connection-card">
+                <div class="card" id="api-connection-card">
           <h3 class="section-title">Connexion sécurisée à MATA-PAY</h3>
           <p class="stat-note" style="margin-bottom:14px">Cette liaison vérifie uniquement la disponibilité du backend central. Les opérations financières restent en mode démonstration.</p>
           <div class="field">

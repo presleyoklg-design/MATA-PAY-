@@ -498,7 +498,9 @@
 
 /* Présentation carte Mobikisi sans numéro ni identité inventés */
 .mobikisi-card-caption{max-width:520px;margin:14px auto 0;color:var(--muted);font-size:13px;text-align:center}
-#savings-operation-card,.savings-modality-card,.dashboard-mobikisi-account{display:none!important}
+/* Le formulaire d’épargne et la formule sélectionnée restent visibles. */
+#savings-operation-card{display:block!important}
+.dashboard-mobikisi-account{display:none!important}
 #savings .savings-selected-caption{margin-bottom:18px}
 /* Carte Mobikisi : état neutre, sans maquette ni données fictives */
 .mobikisi-card-empty{max-width:680px;margin:28px auto;text-align:center;padding:clamp(28px,6vw,52px)}
@@ -886,25 +888,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- EPARGNE -->
       <section class="page" id="savings">
-        <section class="matapay-reference-gallery" aria-labelledby="matapay-reference-title">
-          <div class="reference-gallery-heading">
-            <h3 id="matapay-reference-title">Découvrez MATA-PAY</h3>
-            <p>Les supports visuels de présentation de nos formules et services.</p>
-          </div>
-          <div class="reference-slideshow matapay-slideshow" id="matapay-reference-slideshow" role="group" aria-roledescription="diaporama" aria-label="Affiches de présentation MATA-PAY" tabindex="0">
-            <div class="reference-slides">
-              <figure class="reference-slide is-active" aria-hidden="false">
-                <img src="assets/images/matapay-reference-epargne.jpg" alt="Affiche MATA-PAY présentant les formules d'épargne" loading="lazy">
-              </figure>
-              <figure class="reference-slide" aria-hidden="true" inert>
-                <img src="assets/images/matapay-reference-representante.jpg" alt="Affiche MATA-PAY présentant les services avec une représentante" loading="lazy">
-              </figure>
-              <figure class="reference-slide" aria-hidden="true" inert>
-                <img src="assets/images/matapay-reference-representant.jpg" alt="Affiche MATA-PAY présentant les services avec un représentant" loading="lazy">
-              </figure>
-            </div>
-          </div>
-        </section>
+        
 
         <section class="savings-product-switch" aria-label="Choisir un compte d'épargne">
           <button type="button" class="savings-product-tab is-active" data-savings-product="Épargne Simple" aria-pressed="true"><span class="savings-tab-icon">◷</span><strong>Épargne simple</strong><small>Retrait mensuel</small></button>
@@ -913,7 +897,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         </section>
         <p class="savings-selected-caption" id="savings-selected-caption">Compte sélectionné : Épargne simple</p>
         <div class="card" id="savings-operation-card">
-          <h3 class="section-title">Enregistrer une opération fictive</h3>
+          <h3 class="section-title">Enregistrer une opération d’épargne</h3>
           <div class="field">
             <label for="deposit-product">Formule d'épargne</label>
             <select id="deposit-product">
@@ -941,13 +925,13 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
             <label for="deposit-note">Description (facultatif)</label>
             <input type="text" id="deposit-note" maxlength="120" placeholder="Exemple : Contribution du jour">
           </div>
-          <button class="btn" type="button" id="deposit-button"><span class="button-icon" data-icon="plus-circle" aria-hidden="true"></span><span>Enregistrer l’opération fictive</span></button>
+          <button class="btn" type="button" id="deposit-button"><span class="button-icon" data-icon="plus-circle" aria-hidden="true"></span><span>Enregistrer l’opération</span></button>
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
         <div class="card savings-modality-card" id="mobikisi-modality-card" hidden>
           <h3 class="section-title">Compte Mobikisi — contributions quotidiennes</h3>
           <p class="savings-rule-copy">Choisissez votre montant quotidien dans le formulaire ci-dessus. Consultez ici les jours où une contribution Mobikisi a été enregistrée. Les autres formules conservent leurs propres modalités.</p>
-          <p class="stat-note">Montants de référence disponibles : 300, 500, 1 000 ou 2 000 FCFA par jour. Les opérations restent fictives dans ce prototype.</p>
+          <p class="stat-note">Montants de référence : 300, 500, 1 000 ou 2 000 FCFA par jour.</p>
           <div class="checkin-calendar">
             <div class="calendar-heading">
               <button class="calendar-nav" type="button" id="mobikisi-calendar-prev" aria-label="Mois précédent"><span data-icon="chevron-left" aria-hidden="true"></span></button>
@@ -1469,7 +1453,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(isMobikisi){
       depositAmount.value=mobikisiChoice.value;
       depositAmount.readOnly=true;
-      depositMinimum.textContent="Une seule contribution quotidienne par date est autorisée dans cette démonstration.";
+      depositMinimum.textContent="Une seule contribution Mobikisi par jour peut être enregistrée dans le prototype.";
       depositAmount.placeholder="Montant choisi ci-dessus";
     } else {
       depositAmount.readOnly=false;
@@ -1510,7 +1494,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       const selected=Number(mobikisiChoice.value);
       if(amount!==selected){alert("Choisissez l'un des montants Mobikisi affichés.");return;}
       const today=localDateKey();
-      if(state.operations.some(op=>op.product==="Compte Mobikisi"&&op.dayKey===today)){alert("Une contribution Mobikisi a déjà été enregistrée aujourd'hui dans cette démonstration.");return;}
+      if(state.operations.some(op=>op.product==="Compte Mobikisi"&&op.dayKey===today)){alert("Une contribution Mobikisi a déjà été enregistrée aujourd’hui dans le prototype.");return;}
     }
     const confirmedAt=new Date();
     const maturityDate=product==="Épargne Bloquée"?new Date(confirmedAt.getFullYear()+1,confirmedAt.getMonth(),confirmedAt.getDate()).toLocaleDateString("fr-FR"):null;
@@ -1518,10 +1502,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     state.balance+=amount;state.operations.unshift(operation);saveState();
     depositAmount.value=product==="Compte Mobikisi"?mobikisiChoice.value:"";noteInput.value="";
     const result=document.getElementById("deposit-result");result.style.display="block";result.replaceChildren();
-    const message=document.createElement("p");message.textContent="Dépôt fictif confirmé : "+money(amount)+" — "+operation.reference;
-    const receiptButton=document.createElement("button");receiptButton.className="btn btn-light";receiptButton.style.marginTop="12px";
-    receiptButton.textContent="Consulter / enregistrer le reçu PDF";receiptButton.addEventListener("click",()=>openReceipt(operation));
-    result.append(message,receiptButton);updateInterface();
+    const message=document.createElement("p");message.textContent="Opération enregistrée dans le prototype : "+money(amount)+". Aucun fonds réel n’a été transféré.";
+    result.append(message);updateInterface();
   });
 
   function todayKey(){return localDateKey();}

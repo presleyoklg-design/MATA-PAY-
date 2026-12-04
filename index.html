@@ -556,11 +556,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .profile-photo-panel small{color:var(--muted);font-size:12px}
 .profile-actions{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,360px);margin-top:16px}
 .profile-photo-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
-.profile-details{width:100%;max-width:650px;text-align:left;margin:12px auto 22px}
-.profile-detail-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px}
-.profile-detail-row:last-child{border-bottom:0}
-.profile-detail-row span:first-child{color:var(--muted)}
-@media(max-width:480px){.profile-photo-choices{flex-direction:column}.profile-photo-choices .btn{width:100%}.profile-detail-row{flex-direction:column;gap:4px}}
+.profile-photo-viewer{position:fixed;inset:0;z-index:9999;background:rgba(8,18,13,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;gap:18px}
+.profile-photo-viewer[hidden]{display:none}
+.profile-viewer-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#173b2c;font-size:30px;line-height:1;cursor:pointer}
+.profile-viewer-stage{width:min(88vw,620px);height:min(68vh,620px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.profile-viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(1);transition:transform .18s ease;transform-origin:center}
+.profile-viewer-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.profile-viewer-controls button{min-width:46px;min-height:42px;padding:8px 14px;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:#fff;color:#173b2c;font-weight:700;font-size:16px;cursor:pointer}
+.profile-viewer-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){.profile-viewer-stage{width:90vw;height:65vh}.profile-viewer-controls{gap:8px}.profile-viewer-controls button{padding:8px 12px}}
 @media(max-width:620px){.profile-photo-panel{padding:18px 12px 14px}.profile-avatar-centered{width:96px;height:96px}}
 @media(max-width:480px){.user{gap:9px}.user-label{font-size:12px}.user-label small{font-size:9px}}
 .field input,.field select{font:inherit}.field input::placeholder{color:#89968D}@media(max-width:620px){.form-grid{grid-template-columns:1fr}}
@@ -939,9 +943,14 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           </div>
           <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
           <input type="file" id="profile-camera-input" accept="image/*" capture="user" hidden>
-          <div class="profile-details card" id="profile-details" hidden>
-            <h3 class="section-title">Mon profil</h3>
-            <div id="profile-details-content" aria-live="polite"></div>
+          <div class="profile-photo-viewer" id="profile-photo-viewer" hidden role="dialog" aria-modal="true" aria-label="Photo de profil agrandie">
+            <button class="profile-viewer-close" id="profile-viewer-close" type="button" aria-label="Fermer">×</button>
+            <div class="profile-viewer-stage"><img id="profile-viewer-image" alt="Photo de profil agrandie"></div>
+            <div class="profile-viewer-controls">
+              <button type="button" id="profile-zoom-out" aria-label="Dézoomer">−</button>
+              <button type="button" id="profile-zoom-reset">Réinitialiser</button>
+              <button type="button" id="profile-zoom-in" aria-label="Zoomer">+</button>
+            </div>
           </div>
         </div>
         <div class="welcome">
@@ -1041,39 +1050,49 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   }catch(error){console.warn("Photo de profil locale indisponible :",error);}
   const profileActions=document.getElementById("profile-actions");
   const profilePhotoChoices=document.getElementById("profile-photo-choices");
-  const profileDetails=document.getElementById("profile-details");
-  const profileDetailsContent=document.getElementById("profile-details-content");
+  const profilePhotoViewer=document.getElementById("profile-photo-viewer");
+  const profileViewerImage=document.getElementById("profile-viewer-image");
+  const profileZoomOut=document.getElementById("profile-zoom-out");
+  const profileZoomIn=document.getElementById("profile-zoom-in");
+  const profileZoomReset=document.getElementById("profile-zoom-reset");
   const profileCameraInput=document.getElementById("profile-camera-input");
-  profilePhotoTrigger.addEventListener("click",()=>{
-    profileActions.hidden=!profileActions.hidden;
-    if(profileActions.hidden)profilePhotoChoices.hidden=true;
-  });
-  document.getElementById("profile-view-button").addEventListener("click",()=>{
-    let data={};
-    try{data=JSON.parse(localStorage.getItem("matapay-profile-data-v1")||"{}")||{};}catch(error){console.warn("Lecture du profil indisponible :",error);}
-    const rows=[
-      ["Nom(s)",data.surname],["Prénom(s)",data.firstnames],
-      ["Type de profil",({MAN:"Homme",WOMAN:"Femme",BUSINESS:"Entreprise"})[data.gender]||data.gender],
-      ["Date de naissance",data.birthdate],["E-mail",data.email],["Téléphone",data.phone],
-      ["Pays",data.country],["Ville",data.city],["Arrondissement",data.district],["Quartier",data.neighborhood]
-    ];
-    profileDetailsContent.replaceChildren();
-    const available=rows.filter(([,value])=>String(value||"").trim());
-    if(!available.length){
-      const empty=document.createElement("p");empty.className="stat-note";empty.textContent="Connectez-vous à votre compte pour afficher vos informations personnelles. Si vous utilisez seulement le mode démonstration, créez d'abord votre profil.";profileDetailsContent.appendChild(empty);
-    }else{
-      available.forEach(([label,value])=>{
-        const row=document.createElement("div");row.className="profile-detail-row";
-        const name=document.createElement("span");name.textContent=label;
-        const detail=document.createElement("strong");detail.textContent=String(value);
-        row.append(name,detail);profileDetailsContent.appendChild(row);
-      });
+  let profileZoom=1;
+  function updateProfileZoom(){
+    profileViewerImage.style.transform="scale("+profileZoom+")";
+    profileZoomOut.disabled=profileZoom<=1;
+    profileZoomIn.disabled=profileZoom>=3;
+  }
+  function openProfilePhoto(){
+    const avatarImage=profilePhotoTrigger.querySelector("img");
+    if(!avatarImage){
+      alert("Aucune photo de profil n’a encore été ajoutée.");
+      return;
     }
-    profileDetails.hidden=false;
+    profileViewerImage.src=avatarImage.src;
+    profileZoom=1;
+    updateProfileZoom();
+    profilePhotoViewer.hidden=false;
+    document.body.style.overflow="hidden";
+  }
+  function closeProfilePhoto(){
+    profilePhotoViewer.hidden=true;
+    document.body.style.overflow="";
+    profileZoom=1;
+    profileViewerImage.style.transform="scale(1)";
+  }
+  document.getElementById("profile-view-button").addEventListener("click",()=>{
     profileActions.hidden=true;
     profilePhotoChoices.hidden=true;
-    profileDetails.scrollIntoView({behavior:"smooth",block:"nearest"});
+    openProfilePhoto();
   });
+  document.getElementById("profile-viewer-close").addEventListener("click",closeProfilePhoto);
+  profilePhotoViewer.addEventListener("click",event=>{
+    if(event.target===profilePhotoViewer)closeProfilePhoto();
+  });
+  profileZoomIn.addEventListener("click",()=>{profileZoom=Math.min(3,+(profileZoom+.25).toFixed(2));updateProfileZoom();});
+  profileZoomOut.addEventListener("click",()=>{profileZoom=Math.max(1,+(profileZoom-.25).toFixed(2));updateProfileZoom();});
+  profileZoomReset.addEventListener("click",()=>{profileZoom=1;updateProfileZoom();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!profilePhotoViewer.hidden)closeProfilePhoto();});
   document.getElementById("profile-edit-photo-button").addEventListener("click",()=>{
     profilePhotoChoices.hidden=!profilePhotoChoices.hidden;
   });

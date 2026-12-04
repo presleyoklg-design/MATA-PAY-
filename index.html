@@ -509,12 +509,11 @@
 .mobikisi-card-empty h2{margin:0 0 10px;color:#183B2A;font-size:1.25rem}
 .mobikisi-card-empty p{margin:0;color:#64736A;line-height:1.6}
 
-/* MON COMPTE — affichage des seules informations personnelles en lecture seule */
-#my-account .account-cover-card,#my-account .account-tabs,#my-account .account-content-grid,#my-account #customer-account-api-card{display:none!important}
+/* MON COMPTE — inscription et accès au compte client */
+#my-account .account-cover-card,#my-account .account-tabs,#my-account .account-content-grid{display:none!important}
 #my-account .account-profile-information{max-width:900px;margin:8px auto 24px;padding:clamp(20px,4vw,32px)}
 #my-account .account-section-heading{margin-bottom:26px}
-#my-account .account-profile-information .field input[readonly],#my-account .account-profile-information .field select:disabled{background:#F5F8F5;border:1px solid #E1E9E2;color:#263B2E;box-shadow:none;opacity:1;cursor:default}
-#my-account .account-profile-information .field input[readonly]:focus{outline:none;box-shadow:none}
+
 #my-account .account-profile-information .account-private-note{margin-top:22px;padding:14px 16px;background:#F5F8F5;border-radius:12px}
 
 /* MATA-PAY CLIENT — REFONTE VISUELLE */
@@ -1098,50 +1097,50 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <div class="account-form-section">
             <h3>Identité</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required readonly></div>
-              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required readonly></div>
-              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required disabled><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-              <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date" readonly></div>
+              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required></div>
+              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required></div>
+              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+              <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date" required></div>\n              <div class="field"><label for="profile-birthplace">Lieu de naissance</label><input id="profile-birthplace" type="text" placeholder="Ville de naissance" required></div>
             </div>
           </div>
           <div class="account-form-section">
             <h3>Coordonnées</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required readonly></div>
-              <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required readonly></div>
+              <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
+              <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required></div>
             </div>
           </div>
           <div class="account-form-section">
             <h3>Adresse et localisation</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Pays de résidence" required readonly></div>
-              <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ville" required readonly></div>
-              <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Arrondissement" readonly></div>
-              <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Quartier" readonly></div>
+              <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Pays de résidence" required></div>
+              <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ville" required></div>
+              <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Arrondissement"></div>
+              <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Quartier"></div>
             </div>
           </div>
-          <p class="account-private-note">Ces informations sont personnelles. Dans cette version de démonstration, elles sont conservées localement sur cet appareil et sont renseignées lors de la création du compte.</p>
+          <p class="account-private-note">Vos informations sont envoyées au serveur MATA-PAY uniquement lors de la création du compte. Ne créez pas de compte avec des données qui ne vous appartiennent pas.</p>
         </section>
 
         <section class="card account-security-section" id="customer-account-api-card">
           <div class="account-section-heading">
-            <div><h2>Sécurité et accès au compte</h2><p>Création, vérification et connexion au compte client.</p></div>
-            <span class="account-section-tag">Sécurité</span>
+            <div><h2>Sécurité et accès au compte</h2><p>Création unique du compte, puis connexion avec votre téléphone et votre mot de passe.</p></div>
+            <span class="account-section-tag">Compte centralisé</span>
           </div>
-          <p class="stat-note" style="margin-bottom:14px">La création du compte se fait une seule fois. Pour les connexions suivantes, utilisez vos identifiants.</p>
-          <div class="form-grid">
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="field full"><label for="client-api-origin">Adresse du serveur MATA-PAY</label><input id="client-api-origin" type="url" inputmode="url" placeholder="https://votre-api.example.com" autocomplete="url"></div>
+            <div class="field"><button class="btn btn-light" type="button" id="client-api-check">Vérifier la connexion</button></div>
             <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
-            <div class="field"><label for="customer-api-code-email">Code e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par e-mail"></div>
-            <div class="field"><label for="customer-api-code-phone">Code téléphone</label><input id="customer-api-code-phone" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div>
           </div>
           <div class="account-security-actions">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
-            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mes coordonnées</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
           <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Les comptes en attente doivent confirmer leurs coordonnées avant la connexion.</p>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Un compte créé est conservé dans la base centrale et doit être validé par MATA-PAY avant la première connexion.</p>
+          <p class="stat-note" id="client-api-status" role="status" aria-live="polite" style="margin-top:8px">Serveur non configuré.</p>
+          <p class="stat-note" id="client-api-details" style="margin-top:4px">L’adresse du serveur doit être fournie par l’administrateur MATA-PAY.</p>
         </section>
 
       </section>
@@ -1379,7 +1378,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
   // PROFIL DE DEMONSTRATION — stockage local uniquement
   const PROFILE_DATA_KEY="matapay-profile-data-v1";
-  const profileFields=["surname","firstnames","gender","birthdate","email","phone","country","city","district","neighborhood"];
+  const profileFields=["surname","firstnames","gender","birthdate","birthplace","email","phone","country","city","district","neighborhood"];
   function loadProfileData(){
     try{
       const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");
@@ -1715,143 +1714,102 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     updateAccountProfile();
   }
 
-  // Liaison de disponibilité avec le backend central MATA-PAY.
-  // Aucun jeton client ni aucune donnée financière ne sont transmis à ce stade.
+  // Connexion au backend central MATA-PAY.
   const CLIENT_API_ORIGIN_KEY="matapay-api-origin-v1";
   const apiOriginInput=document.getElementById("client-api-origin");
   const apiCheckButton=document.getElementById("client-api-check");
   const apiStatus=document.getElementById("client-api-status");
   const apiDetails=document.getElementById("client-api-details");
   try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"";}catch(error){console.warn("Adresse API locale indisponible.",error);}
-  function setClientApiStatus(label,detail){
-    apiStatus.textContent=label;
-    apiDetails.textContent=detail;
+  function setClientApiStatus(label,detail){apiStatus.textContent=label;apiDetails.textContent=detail;}
+  function customerApiOrigin(){
+    const raw=apiOriginInput.value.trim();
+    const parsed=new URL(raw);
+    if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1")throw new Error("Une adresse HTTPS est obligatoire hors environnement local.");
+    if(parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/")throw new Error("Saisissez uniquement l’origine du serveur, sans chemin ni identifiants.");
+    return parsed.origin;
   }
-  if(apiCheckButton && apiOriginInput && apiStatus && apiDetails) apiCheckButton.addEventListener("click",async()=>{
-    let origin;
+  if(apiCheckButton)apiCheckButton.addEventListener("click",async()=>{
+    apiCheckButton.disabled=true;setClientApiStatus("Vérification…","Test de la connexion au serveur et à PostgreSQL.");
     try{
-      const raw=apiOriginInput.value.trim();
-      const parsed=new URL(raw);
-      if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/"){
-        throw new Error("Saisissez uniquement l’adresse HTTPS du backend, sans chemin ni identifiants.");
-      }
-      if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1"){
-        throw new Error("Une adresse HTTPS est obligatoire hors environnement local.");
-      }
-      origin=parsed.origin;
-    }catch(error){
-      setClientApiStatus("Adresse invalide",error instanceof Error?error.message:"Vérifiez l’adresse du backend.");
-      return;
-    }
-    apiCheckButton.disabled=true;
-    setClientApiStatus("Vérification…","Connexion au point de contrôle du backend.");
-    try{
-      const controller=new AbortController();
-      const timeout=setTimeout(()=>controller.abort(),10000);
-      let response;
-      try{response=await fetch(origin+"/api/v1/health",{method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store",signal:controller.signal});}
-      finally{clearTimeout(timeout);}
-      if(!response.ok)throw new Error("Le backend a répondu avec le code HTTP "+response.status+".");
+      const origin=customerApiOrigin();
+      const response=await fetch(origin+"/api/v1/health",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"});
       const health=await response.json();
-      if(health.service!=="MATA-PAY ADMIN API"||health.financialMode!=="simulation-only"){
-        throw new Error("Le service détecté ne correspond pas au backend MATA-PAY attendu.");
-      }
-      try{localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);}catch(error){console.warn("Adresse API non mémorisée.",error);}
-      if(health.readiness!=="ready"||health.database!=="connected"){
-        setClientApiStatus("Backend joignable · base indisponible","Le serveur répond, mais PostgreSQL n’est pas prêt. Aucune donnée client n’a été envoyée.");
-      }else{
-        setClientApiStatus("Backend connecté · base disponible","Connexion vérifiée. Les espaces clients et les opérations financières restent en mode démonstration.");
-      }
-    }catch(error){
-      const message=error instanceof Error?(error.name==="AbortError"?"Délai dépassé : le backend n’a pas répondu en 10 secondes.":error.message):"Connexion impossible.";
-      setClientApiStatus("Connexion non établie",message+" Vérifiez l’adresse, le serveur et la configuration CORS.");
-    }finally{apiCheckButton.disabled=false;}
+      if(!response.ok||health.service!=="MATA-PAY ADMIN API")throw new Error("Le serveur MATA-PAY n’a pas répondu correctement.");
+      if(health.database!=="connected")throw new Error("Le serveur répond, mais la base PostgreSQL n’est pas disponible.");
+      localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);
+      setClientApiStatus("Serveur et base connectés","La connexion technique est prête. Les opérations financières restent simulées.");
+    }catch(error){setClientApiStatus("Connexion non établie",error instanceof Error?error.message:"Vérifiez l’adresse du serveur.");}
+    finally{apiCheckButton.disabled=false;}
   });
 
-  // Authentification client séparée ; le jeton n'est jamais persisté dans le navigateur.
   let customerSessionToken=null;
   const customerApiStatus=document.getElementById("customer-api-status");
   const customerApiProfile=document.getElementById("customer-api-profile");
   const customerApiLogout=document.getElementById("customer-api-logout");
-  function customerApiOrigin(){
-    const raw=apiOriginInput.value.trim();
-    const parsed=new URL(raw);
-    if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1")throw new Error("Configurez d’abord une adresse HTTPS valide du backend.");
-    if(parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/")throw new Error("L’adresse doit contenir uniquement l’origine du backend.");
-    return parsed.origin;
-  }
   async function customerApiRequest(path,options={}){
     const headers={Accept:"application/json","Content-Type":"application/json",...(options.headers||{})};
     if(customerSessionToken)headers.Authorization="Bearer "+customerSessionToken;
     const response=await fetch(customerApiOrigin()+"/api/v1"+path,{...options,headers,credentials:"omit",cache:"no-store"});
-    if(response.status===204)return null;
     const payload=await response.json().catch(()=>({message:"Réponse du serveur illisible."}));
     if(!response.ok)throw new Error(typeof payload.message==="string"?payload.message:"La requête a échoué (HTTP "+response.status+").");
     return payload;
   }
-  function customerApiMessage(message){customerApiStatus.textContent=message;}
   function customerApiFields(){
+    const phoneRaw=document.getElementById("profile-phone").value.trim();
+    let phone=phoneRaw.replace(/[\\s().-]/g,"");
+    if(phone.startsWith("00"))phone="+"+phone.slice(2);
+    else if(!phone.startsWith("+")&&phone.startsWith("242"))phone="+"+phone;
+    else if(!phone.startsWith("+")&&phone.startsWith("0"))phone="+242"+phone;
     return {
       email:document.getElementById("profile-email").value.trim(),
       password:document.getElementById("customer-api-password").value,
       fullName:[document.getElementById("profile-surname").value.trim(),document.getElementById("profile-firstnames").value.trim()].filter(Boolean).join(" "),
-      phone:document.getElementById("profile-phone").value.trim(),
-      surname:document.getElementById("profile-surname").value.trim(),
-      firstNames:document.getElementById("profile-firstnames").value.trim(),
-      profileType:document.getElementById("profile-gender").value,
+      phone,
+      gender:document.getElementById("profile-gender").value,
       birthDate:document.getElementById("profile-birthdate").value,
+      birthPlace:document.getElementById("profile-birthplace").value.trim(),
       country:document.getElementById("profile-country").value.trim(),
       city:document.getElementById("profile-city").value.trim(),
       district:document.getElementById("profile-district").value.trim(),
-      neighborhood:document.getElementById("profile-neighborhood").value.trim(),
-      emailCode:document.getElementById("customer-api-code-email").value.trim(),
-       phoneCode:document.getElementById("customer-api-code-phone").value.trim()
+      neighborhood:document.getElementById("profile-neighborhood").value.trim()
     };
   }
-  let customerVerificationChallenges=[];
   async function withCustomerApiAction(action){
-    const buttons=["customer-api-register","customer-api-verify","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
+    const buttons=["customer-api-register","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
     buttons.forEach(button=>button.disabled=true);
-    try{await action();}catch(error){customerApiMessage(error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.");}
+    try{await action();}catch(error){customerApiStatus.textContent=error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.";}
     finally{buttons.forEach(button=>button.disabled=false);}
   }
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    if(!data.surname||!data.firstNames||!data.profileType||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez les informations personnelles obligatoires avant l'inscription.");
+    if(!data.fullName||!data.gender||!data.birthDate||!data.birthPlace||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez tous les champs obligatoires de votre profil.");
     if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
-    const result=await customerApiRequest("/customer/register",{method:"POST",body:JSON.stringify({email:data.email,phoneNumber:data.phone,password:data.password,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||undefined,country:data.country,city:data.city,district:data.district||undefined,neighborhood:data.neighborhood||undefined})});
-    saveSignupProfile();
-    customerVerificationChallenges=Array.isArray(result.verification)?result.verification:[];
+    const ageDate=new Date(data.birthDate+"T00:00:00");
+    let age=new Date().getFullYear()-ageDate.getFullYear();
+    const now=new Date();if(now.getMonth()<ageDate.getMonth()||(now.getMonth()===ageDate.getMonth()&&now.getDate()<ageDate.getDate()))age--;
+    if(!Number.isFinite(age)||age<18||age>120)throw new Error("La création d’un compte financier est réservée aux personnes majeures.");
+    if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
+    const result=await customerApiRequest("/customers/auth/register",{method:"POST",body:JSON.stringify(data)});
+    customerApiProfile.textContent="Compte créé : "+result.account.fullName+" · "+result.account.phone+" · Statut : "+result.account.status;
     document.getElementById("customer-api-password").value="";
-    const devCodes=customerVerificationChallenges.filter(item=>item.code).map(item=>item.channel+": "+item.code).join(" · ");
-    customerApiMessage("Compte créé. Vérifiez votre téléphone et votre e-mail."+ (devCodes?" Codes de développement : "+devCodes:""));
-  }));
-  document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
-    const data=customerApiFields();
-    if(customerVerificationChallenges.length!==2)throw new Error("Recommencez l'inscription ou rechargez les informations de vérification avant de confirmer les codes.");
-    for(const challenge of customerVerificationChallenges){
-      const code=challenge.channel==="EMAIL"?data.emailCode:data.phoneCode;
-      if(!/^\d{6}$/.test(code))throw new Error("Saisissez les deux codes de vérification à 6 chiffres.");
-      await customerApiRequest("/customer/verify",{method:"POST",body:JSON.stringify({verificationId:challenge.verificationId,channel:challenge.channel,code})});
-    }
-    customerApiMessage("Téléphone et adresse e-mail vérifiés. Vous pouvez maintenant vous connecter.");
+    customerApiStatus.textContent="Inscription enregistrée dans la base centrale. Votre compte est en attente de validation par MATA-PAY. Vous pourrez vous connecter après activation.";
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    const session=await customerApiRequest("/customer/login",{method:"POST",body:JSON.stringify({identifier:data.email,password:data.password})});
+    if(!data.phone||!data.password)throw new Error("Saisissez votre numéro de téléphone et votre mot de passe.");
+    const session=await customerApiRequest("/customers/auth/login",{method:"POST",body:JSON.stringify({phone:data.phone,password:data.password})});
     customerSessionToken=session.accessToken;
-    const profile=await customerApiRequest("/customer/me",{method:"GET"});
-    customerApiProfile.textContent="Connecté : "+[profile.surname,profile.firstNames].filter(Boolean).join(" ")+" · "+profile.email+" · "+profile.status;
+    const profile=await customerApiRequest("/customers/auth/me",{method:"GET"});
+    customerApiProfile.textContent="Connecté : "+profile.account.fullName+" · "+profile.account.phone+" · "+profile.account.status;
     customerApiLogout.hidden=false;
-        document.getElementById("customer-api-password").value="";
-    customerApiMessage("Session client ouverte. Le jeton n’est conservé qu’en mémoire jusqu’au rechargement de cette page.");
+    document.getElementById("customer-api-password").value="";
+    customerApiStatus.textContent="Session ouverte. Le jeton est conservé uniquement en mémoire jusqu’au rechargement de la page.";
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
-    await customerApiRequest("/customer/logout",{method:"POST"});
-    customerSessionToken=null;
-    customerApiProfile.textContent="Aucun compte client connecté.";
-    customerApiLogout.hidden=true;
-    customerApiMessage("Session client fermée.");
+    await customerApiRequest("/customers/auth/logout",{method:"POST"});
+    customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
+    customerApiStatus.textContent="Session fermée.";
   }));
 
   const STORAGE_KEY="matapay-demo-v1";

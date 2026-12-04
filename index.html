@@ -525,6 +525,29 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .action:hover{transform:translateY(-3px);border-color:#D9AD45;background:#FFFCF4;box-shadow:0 8px 18px rgba(18,75,53,.07)}
 .action-icon{font-size:25px}
 .field{margin-bottom:18px}.field label{font-size:12px;color:#31483A}
+.settings-corner{margin-left:auto;justify-content:flex-end}
+.settings-icon-button{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--white);color:var(--green);cursor:pointer;box-shadow:0 2px 8px rgba(18,75,53,.08)}
+.settings-icon-button:hover{background:var(--soft-green);border-color:var(--green)}
+.settings-icon-button .nav-icon{display:inline-flex;width:21px;height:21px;align-items:center;justify-content:center}
+.settings-icon-button .nav-icon svg{width:21px;height:21px}
+.settings-icon-button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
+.profile-photo-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 auto 26px;padding:24px 16px 18px}
+.profile-avatar-centered{width:104px;height:104px;border:4px solid white;box-shadow:0 3px 18px rgba(18,75,53,.16);overflow:hidden;font-size:30px}
+.profile-avatar-centered img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-photo-panel p{margin:12px 0 3px;font-weight:750;color:var(--green)}
+.profile-photo-panel small{color:var(--muted);font-size:12px}
+.profile-actions{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,360px);margin-top:16px}
+.profile-photo-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.profile-photo-viewer{position:fixed;inset:0;z-index:9999;background:rgba(8,18,13,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;gap:18px}
+.profile-photo-viewer[hidden]{display:none}
+.profile-viewer-close{position:absolute;top:16px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#173b2c;font-size:30px;line-height:1;cursor:pointer}
+.profile-viewer-stage{width:min(88vw,620px);height:min(68vh,620px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.profile-viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(1);transition:transform .18s ease;transform-origin:center}
+.profile-viewer-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.profile-viewer-controls button{min-width:46px;min-height:42px;padding:8px 14px;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:#fff;color:#173b2c;font-weight:700;font-size:16px;cursor:pointer}
+.profile-viewer-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:480px){.profile-viewer-stage{width:90vw;height:65vh}.profile-viewer-controls{gap:8px}.profile-viewer-controls button{padding:8px 12px}}
+@media(max-width:620px){.profile-photo-panel{padding:18px 12px 14px}.profile-avatar-centered{width:96px;height:96px}}
 .field input,.field select{padding:14px 15px;border-radius:11px;border-color:#DDE6DE;background:#FBFCFB;min-height:48px}
 .field input:focus,.field select:focus{border-color:#1C7650;box-shadow:0 0 0 3px rgba(28,118,80,.10)}
 .btn{border-radius:11px;padding:14px 20px;min-height:46px;box-shadow:0 5px 12px rgba(18,75,53,.12);transition:transform .15s,filter .15s}
@@ -699,7 +722,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     <button class="nav-btn" type="button" data-page="mobikisi"><span class="nav-icon" data-icon="credit-card" aria-hidden="true"></span><span>Carte Mobikisi</span></button>
     <button class="nav-btn" type="button" data-page="credit"><span class="nav-icon" data-icon="calculator" aria-hidden="true"></span><span>Simulation crédit</span></button>
     <button class="nav-btn" type="button" data-page="history"><span class="nav-icon" data-icon="history" aria-hidden="true"></span><span>Historique</span></button>
-    <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="user-round" aria-hidden="true"></span><span>Inscription / Connexion</span></button>
+    <button class="nav-btn" type="button" data-page="account"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span>Paramètres</span></button>
 
     <div class="sidebar-bottom">
       MATA-PAY<br>
@@ -711,9 +734,10 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   <main class="main">
     <header class="topbar">
       <h2 id="page-title">Tableau de bord</h2>
-      <div class="user">
-        <button class="avatar" type="button" id="profile-photo-trigger" aria-label="Ajouter ou modifier la photo de profil" title="Ajouter ou modifier la photo de profil">M</button>
-        <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="user settings-corner">
+        <button class="settings-icon-button" type="button" data-page="account" aria-label="Paramètres" title="Paramètres">
+          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
@@ -917,6 +941,30 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- INSCRIPTION ET CONNEXION -->
       <section class="page" id="account">
+        <div class="profile-photo-panel">
+          <button class="avatar profile-avatar-centered" type="button" id="profile-photo-trigger" aria-label="Ouvrir les options du profil" title="Voir le profil ou modifier la photo">M</button>
+          <p>Photo de profil</p>
+          <small>Appuyez pour voir votre profil ou gérer votre photo</small>
+          <div class="profile-actions" id="profile-actions" hidden>
+            <button class="btn btn-light" type="button" id="profile-view-button">Voir mon profil</button>
+            <button class="btn" type="button" id="profile-edit-photo-button">Modifier la photo</button>
+            <div class="profile-photo-choices" id="profile-photo-choices" hidden>
+              <button class="btn btn-light" type="button" id="profile-gallery-button">Choisir une photo</button>
+              <button class="btn btn-light" type="button" id="profile-camera-button">Prendre une photo</button>
+            </div>
+          </div>
+          <input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
+          <input type="file" id="profile-camera-input" accept="image/*" capture="user" hidden>
+          <div class="profile-photo-viewer" id="profile-photo-viewer" hidden role="dialog" aria-modal="true" aria-label="Photo de profil agrandie">
+            <button class="profile-viewer-close" id="profile-viewer-close" type="button" aria-label="Fermer">×</button>
+            <div class="profile-viewer-stage"><img id="profile-viewer-image" alt="Photo de profil agrandie"></div>
+            <div class="profile-viewer-controls">
+              <button type="button" id="profile-zoom-out" aria-label="Dézoomer">−</button>
+              <button type="button" id="profile-zoom-reset">Réinitialiser</button>
+              <button type="button" id="profile-zoom-in" aria-label="Zoomer">+</button>
+            </div>
+          </div>
+        </div>
         <div class="welcome">
           <h1>Inscription et connexion</h1>
           <p>Renseignez vos informations personnelles une seule fois, lors de la création de votre compte MATA-PAY.</p>
@@ -1014,41 +1062,95 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     const savedPhoto=localStorage.getItem(PROFILE_PHOTO_KEY);
     if(savedPhoto)applyProfilePhoto(savedPhoto);
   }catch(error){console.warn("Photo de profil locale indisponible :",error);}
-  profilePhotoTrigger.addEventListener("click",()=>profilePhotoInput.click());
-  profilePhotoInput.addEventListener("change",()=>{
-    const file=profilePhotoInput.files&&profilePhotoInput.files[0];
-    if(!file)return;
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-      alert("Choisissez une image JPG, PNG ou WEBP.");profilePhotoInput.value="";return;
+  const profileActions=document.getElementById("profile-actions");
+  const profilePhotoChoices=document.getElementById("profile-photo-choices");
+  const profilePhotoViewer=document.getElementById("profile-photo-viewer");
+  const profileViewerImage=document.getElementById("profile-viewer-image");
+  const profileZoomOut=document.getElementById("profile-zoom-out");
+  const profileZoomIn=document.getElementById("profile-zoom-in");
+  const profileZoomReset=document.getElementById("profile-zoom-reset");
+  const profileCameraInput=document.getElementById("profile-camera-input");
+  let profileZoom=1;
+  function updateProfileZoom(){
+    profileViewerImage.style.transform="scale("+profileZoom+")";
+    profileZoomOut.disabled=profileZoom<=1;
+    profileZoomIn.disabled=profileZoom>=3;
+  }
+  function openProfilePhoto(){
+    const avatarImage=profilePhotoTrigger.querySelector("img");
+    if(!avatarImage){
+      alert("Aucune photo de profil n’a encore été ajoutée.");
+      return;
     }
-    if(file.size>5*1024*1024){
-      alert("La photo doit peser 5 Mo maximum.");profilePhotoInput.value="";return;
-    }
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const sourceImage=new Image();
-      sourceImage.onload=()=>{
-        const canvas=document.createElement("canvas");
-        const scale=Math.min(1,400/Math.max(sourceImage.width,sourceImage.height));
-        canvas.width=Math.max(1,Math.round(sourceImage.width*scale));
-        canvas.height=Math.max(1,Math.round(sourceImage.height*scale));
-        const context=canvas.getContext("2d");
-        context.drawImage(sourceImage,0,0,canvas.width,canvas.height);
-        const optimizedPhoto=canvas.toDataURL("image/jpeg",0.78);
-        try{
-          localStorage.setItem(PROFILE_PHOTO_KEY,optimizedPhoto);
-          applyProfilePhoto(optimizedPhoto);
-        }catch(error){
-          alert("Impossible d'enregistrer cette photo sur cet appareil. Essayez une image plus légère.");
-        }
-        profilePhotoInput.value="";
-      };
-      sourceImage.onerror=()=>{alert("Cette image ne peut pas être ouverte.");profilePhotoInput.value="";};
-      sourceImage.src=reader.result;
-    };
-    reader.onerror=()=>{alert("La lecture de la photo a échoué.");profilePhotoInput.value="";};
-    reader.readAsDataURL(file);
+    profileViewerImage.src=avatarImage.src;
+    profileZoom=1;
+    updateProfileZoom();
+    profilePhotoViewer.hidden=false;
+    document.body.style.overflow="hidden";
+  }
+  function closeProfilePhoto(){
+    profilePhotoViewer.hidden=true;
+    document.body.style.overflow="";
+    profileZoom=1;
+    profileViewerImage.style.transform="scale(1)";
+  }
+  document.getElementById("profile-view-button").addEventListener("click",()=>{
+    profileActions.hidden=true;
+    profilePhotoChoices.hidden=true;
+    openProfilePhoto();
   });
+  document.getElementById("profile-viewer-close").addEventListener("click",closeProfilePhoto);
+  profilePhotoViewer.addEventListener("click",event=>{
+    if(event.target===profilePhotoViewer)closeProfilePhoto();
+  });
+  profileZoomIn.addEventListener("click",()=>{profileZoom=Math.min(3,+(profileZoom+.25).toFixed(2));updateProfileZoom();});
+  profileZoomOut.addEventListener("click",()=>{profileZoom=Math.max(1,+(profileZoom-.25).toFixed(2));updateProfileZoom();});
+  profileZoomReset.addEventListener("click",()=>{profileZoom=1;updateProfileZoom();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!profilePhotoViewer.hidden)closeProfilePhoto();});
+  document.getElementById("profile-edit-photo-button").addEventListener("click",()=>{
+    profilePhotoChoices.hidden=!profilePhotoChoices.hidden;
+  });
+  document.getElementById("profile-gallery-button").addEventListener("click",()=>profilePhotoInput.click());
+  document.getElementById("profile-camera-button").addEventListener("click",()=>profileCameraInput.click());
+  function handleProfilePhotoSelection(input){
+    input.addEventListener("change",()=>{
+      const file=input.files&&input.files[0];
+      if(!file)return;
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+        alert("Choisissez une image JPG, PNG ou WEBP.");input.value="";return;
+      }
+      if(file.size>5*1024*1024){
+        alert("La photo doit peser 5 Mo maximum.");input.value="";return;
+      }
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const sourceImage=new Image();
+        sourceImage.onload=()=>{
+          const canvas=document.createElement("canvas");
+          const scale=Math.min(1,400/Math.max(sourceImage.width,sourceImage.height));
+          canvas.width=Math.max(1,Math.round(sourceImage.width*scale));
+          canvas.height=Math.max(1,Math.round(sourceImage.height*scale));
+          const context=canvas.getContext("2d");
+          context.drawImage(sourceImage,0,0,canvas.width,canvas.height);
+          const optimizedPhoto=canvas.toDataURL("image/jpeg",0.78);
+          try{
+            localStorage.setItem(PROFILE_PHOTO_KEY,optimizedPhoto);
+            applyProfilePhoto(optimizedPhoto);
+            profileActions.hidden=true;profilePhotoChoices.hidden=true;
+          }catch(error){
+            alert("Impossible d'enregistrer cette photo sur cet appareil. Essayez une image plus légère.");
+          }
+          input.value="";
+        };
+        sourceImage.onerror=()=>{alert("Cette image ne peut pas être ouverte.");input.value="";};
+        sourceImage.src=reader.result;
+      };
+      reader.onerror=()=>{alert("La lecture de la photo a échoué.");input.value="";};
+      reader.readAsDataURL(file);
+    });
+  }
+  handleProfilePhotoSelection(profilePhotoInput);
+  handleProfilePhotoSelection(profileCameraInput);
 
   const state = { balance: 0, operations: [], dailyChecks: [], withdrawalRequests: [] };
 
@@ -1065,7 +1167,8 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     "calendar-check":'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 14l2 2 5-5"/>',
     "chevron-left":'<path d="m15 18-6-6 6-6"/>',
     "chevron-right":'<path d="m9 18 6-6-6-6"/>',
-    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'
+    save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+    settings:'<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.1.9-1.1 1.9-1.4-.5a7.8 7.8 0 0 1-1.4.8l-.2 1.5h-2.2l-.3-1.5a7.8 7.8 0 0 1-1.4-.8l-1.4.5-1.1-1.9 1.1-.9a7.3 7.3 0 0 1 0-1.6l-1.1-.9 1.1-1.9 1.4.5a7.8 7.8 0 0 1 1.4-.8l.3-1.5h2.2l.2 1.5a7.8 7.8 0 0 1 1.4.8l1.4-.5 1.1 1.9-1.1.9a7.3 7.3 0 0 1 0 1.6Z"/>'
   };
   document.querySelectorAll("[data-icon]").forEach(node=>{
     const path=iconPaths[node.dataset.icon];if(!path)return;
@@ -1074,7 +1177,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
     svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
   });
-  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Inscription / Connexion" };
+  const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", account:"Paramètres" };
 
   function navigate(page) {
     const target=document.getElementById(page);

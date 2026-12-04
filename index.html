@@ -1889,7 +1889,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
     const payload=smsMode
       ?{phone:data.phone,fullName:data.fullName,birthDate:data.birthDate,password:data.password}
-      :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password};
+      :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password,birthDate:data.birthDate,birthPlace:data.birthPlace,gender:data.gender,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood};
     const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
     customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+(smsMode?data.phone:data.email)+" · En attente de vérification.";
     document.getElementById("customer-api-password").value="";

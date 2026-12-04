@@ -494,6 +494,15 @@
       }
     }
 
+
+/* MON COMPTE — affichage des seules informations personnelles en lecture seule */
+#my-account .account-cover-card,#my-account .account-tabs,#my-account .account-content-grid,#my-account #customer-account-api-card{display:none!important}
+#my-account .account-profile-information{max-width:900px;margin:8px auto 24px;padding:clamp(20px,4vw,32px)}
+#my-account .account-section-heading{margin-bottom:26px}
+#my-account .account-profile-information .field input[readonly],#my-account .account-profile-information .field select:disabled{background:#F5F8F5;border:1px solid #E1E9E2;color:#263B2E;box-shadow:none;opacity:1;cursor:default}
+#my-account .account-profile-information .field input[readonly]:focus{outline:none;box-shadow:none}
+#my-account .account-profile-information .account-private-note{margin-top:22px;padding:14px 16px;background:#F5F8F5;border-radius:12px}
+
 /* MATA-PAY CLIENT — REFONTE VISUELLE */
 :root{--green:#124B35;--green-light:#EAF3ED;--gold:#D9AD45;--gold-light:#FBF4E3;--bg:#F4F7F3;--text:#20352A;--muted:#738177;--border:#E3EAE4;--shadow:0 12px 32px rgba(18,75,53,.075)}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);letter-spacing:-.01em}
@@ -1090,32 +1099,32 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         <!-- INFORMATIONS DU TITULAIRE — regroupées dans Mon compte -->
         <section class="card account-profile-information" aria-labelledby="account-profile-information-title">
           <div class="account-section-heading">
-            <div><h2 id="account-profile-information-title">Informations personnelles</h2><p>Les informations fournies lors de la création de votre compte.</p></div>
+            <div><h2 id="account-profile-information-title">Mon compte</h2><p>Consultez ici les informations personnelles enregistrées lors de la création de votre compte.</p></div>
             <span class="account-section-tag">Compte privé</span>
           </div>
           <div class="account-form-section">
             <h3>Identité</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required></div>
-              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required></div>
-              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-              <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date"></div>
+              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required readonly></div>
+              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required readonly></div>
+              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required disabled><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+              <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date" readonly></div>
             </div>
           </div>
           <div class="account-form-section">
             <h3>Coordonnées</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
-              <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required></div>
+              <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required readonly></div>
+              <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required readonly></div>
             </div>
           </div>
           <div class="account-form-section">
             <h3>Adresse et localisation</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Pays de résidence" required></div>
-              <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ville" required></div>
-              <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Arrondissement"></div>
-              <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Quartier"></div>
+              <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Pays de résidence" required readonly></div>
+              <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ville" required readonly></div>
+              <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Arrondissement" readonly></div>
+              <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Quartier" readonly></div>
             </div>
           </div>
           <p class="account-private-note">Ces informations sont personnelles. Dans cette version de démonstration, elles sont conservées localement sur cet appareil et sont renseignées lors de la création du compte.</p>

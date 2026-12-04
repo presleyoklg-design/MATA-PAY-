@@ -941,10 +941,11 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <h3 class="section-title">Sécurisation du compte</h3>
           <p class="stat-note" style="margin-bottom:14px">Créez votre compte client normal. Les accès administratifs nécessiteront une invitation distincte et une validation.</p>
           <div class="form-grid">
-            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
+            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
             <div class="field"><label for="customer-api-code-email">Code e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par e-mail"></div>
-            <div class="field"><label for="customer-api-code-phone">Code téléphone</label><input id="customer-api-code-phone" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div>
+            
           </div>
+          <p class="stat-note" style="margin-top:8px">Le numéro de téléphone est conservé dans le profil. La vérification du compte se fait actuellement par e-mail.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
             <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mon adresse</button>
@@ -1403,7 +1404,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   const apiCheckButton=document.getElementById("client-api-check");
   const apiStatus=document.getElementById("client-api-status");
   const apiDetails=document.getElementById("client-api-details");
-  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"";}catch(error){console.warn("Adresse API locale indisponible.",error);}
+  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||apiOriginInput.value||"https://mata-pay-admin-api-33bj.onrender.com";}catch(error){console.warn("Adresse API locale indisponible.",error);}
   function setClientApiStatus(label,detail){
     apiStatus.textContent=label;
     apiDetails.textContent=detail;
@@ -1486,7 +1487,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       district:document.getElementById("profile-district").value.trim(),
       neighborhood:document.getElementById("profile-neighborhood").value.trim(),
       emailCode:document.getElementById("customer-api-code-email").value.trim(),
-       phoneCode:document.getElementById("customer-api-code-phone").value.trim()
+
     };
   }
   let customerVerificationChallenges=[];
@@ -1500,35 +1501,33 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const data=customerApiFields();
     if(!data.surname||!data.firstNames||!data.profileType||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez les informations personnelles obligatoires avant l'inscription.");
     if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
-    const result=await customerApiRequest("/customer/register",{method:"POST",body:JSON.stringify({email:data.email,phoneNumber:data.phone,password:data.password,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||undefined,country:data.country,city:data.city,district:data.district||undefined,neighborhood:data.neighborhood||undefined})});
+    if(!data.password||data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
+    const result=await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify({email:data.email,fullName:data.fullName,phone:data.phone,password:data.password})});
     saveSignupProfile();
-    customerVerificationChallenges=Array.isArray(result.verification)?result.verification:[];
+    customerVerificationChallenges=[{channel:"EMAIL"}];
     document.getElementById("customer-api-password").value="";
-    const devCodes=customerVerificationChallenges.filter(item=>item.code).map(item=>item.channel+": "+item.code).join(" · ");
-    customerApiMessage("Compte créé. Vérifiez votre téléphone et votre e-mail."+ (devCodes?" Codes de développement : "+devCodes:""));
+    customerApiMessage(result.message||"Compte créé. Un code de vérification a été envoyé à votre adresse e-mail.");
   }));
   document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    if(customerVerificationChallenges.length!==2)throw new Error("Recommencez l'inscription ou rechargez les informations de vérification avant de confirmer les codes.");
-    for(const challenge of customerVerificationChallenges){
-      const code=challenge.channel==="EMAIL"?data.emailCode:data.phoneCode;
-      if(!/^\d{6}$/.test(code))throw new Error("Saisissez les deux codes de vérification à 6 chiffres.");
-      await customerApiRequest("/customer/verify",{method:"POST",body:JSON.stringify({verificationId:challenge.verificationId,channel:challenge.channel,code})});
-    }
-    customerApiMessage("Téléphone et adresse e-mail vérifiés. Vous pouvez maintenant vous connecter.");
+    if(customerVerificationChallenges.length!==1)throw new Error("Créez d'abord votre compte pour recevoir le code de vérification par e-mail.");
+    if(!/^\\d{6}$/.test(data.emailCode))throw new Error("Saisissez le code à 6 chiffres reçu par e-mail.");
+    await customerApiRequest("/customers/verify-email",{method:"POST",body:JSON.stringify({email:data.email,code:data.emailCode})});
+    customerVerificationChallenges=[];
+    customerApiMessage("Adresse e-mail vérifiée. Votre compte client est activé ; vous pouvez maintenant vous connecter.");
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    const session=await customerApiRequest("/customer/login",{method:"POST",body:JSON.stringify({identifier:data.email,password:data.password})});
+    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email:data.email,password:data.password})});
     customerSessionToken=session.accessToken;
-    const profile=await customerApiRequest("/customer/me",{method:"GET"});
-    customerApiProfile.textContent="Connecté : "+[profile.surname,profile.firstNames].filter(Boolean).join(" ")+" · "+profile.email+" · "+profile.status;
+    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    customerApiProfile.textContent="Connecté : "+[profile.fullName,profile.email].filter(Boolean).join(" · ")+" · "+profile.status;
     customerApiLogout.hidden=false;
-        document.getElementById("customer-api-password").value="";
+    document.getElementById("customer-api-password").value="";
     customerApiMessage("Session client ouverte. Le jeton n’est conservé qu’en mémoire jusqu’au rechargement de cette page.");
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
-    await customerApiRequest("/customer/logout",{method:"POST"});
+    await customerApiRequest("/customers/logout",{method:"POST"});
     customerSessionToken=null;
     customerApiProfile.textContent="Aucun compte client connecté.";
     customerApiLogout.hidden=true;

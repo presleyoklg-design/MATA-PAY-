@@ -1724,7 +1724,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   const apiCheckButton=document.getElementById("client-api-check");
   const apiStatus=document.getElementById("client-api-status");
   const apiDetails=document.getElementById("client-api-details");
-  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"";}catch(error){console.warn("Adresse API locale indisponible.",error);}
+  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"https://mata-pay-admin-api-33bj.onrender.com";}catch(error){console.warn("Adresse API locale indisponible.",error);}
   function setClientApiStatus(label,detail){apiStatus.textContent=label;apiDetails.textContent=detail;}
   function customerApiOrigin(){
     const raw=apiOriginInput.value.trim();

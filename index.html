@@ -1148,14 +1148,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 <div class="row"><span>Référence unique</span><strong>${safe(operation.reference)}</strong></div><div class="row"><span>Statut</span><strong class="status">Confirmé — simulation</strong></div>
 <div class="row"><span>Solde total simulé après dépôt</span><strong>${safe(money(operation.balanceAfter))}</strong></div><div class="row"><span>Description</span><strong>${safe(operation.note)}</strong></div>
 <p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA-PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
-<button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main>  <script>
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js", { scope: "./" })
-          .catch(error => console.warn("Installation hors ligne indisponible :", error));
-      });
-    }
-  </script>
+<button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main>
 </body></html>`);
     receiptWindow.document.close();
   }
@@ -1602,6 +1595,17 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     showSlide(0); startAuto();
   });
 
+</script>
+
+<script>
+  // Enregistrement global : doit s'exécuter sur l'application principale,
+  // et non uniquement dans la fenêtre d'impression d'un reçu.
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+        .catch(error => console.warn("Installation hors ligne indisponible :", error));
+    });
+  }
 </script>
 </body>
 </html>

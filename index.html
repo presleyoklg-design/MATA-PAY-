@@ -1812,7 +1812,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     verificationCodeField.closest(".field").querySelector("label").textContent=smsMode?"Code reçu par SMS":"Code reçu par e-mail";
     verificationCodeField.placeholder="Code à 6 chiffres";
     customerApiStatus.textContent=smsMode
-      ?"Le numéro de téléphone sera vérifié par SMS. Une passerelle Android Textbee active est nécessaire."
+      ?"Le numéro de téléphone sera vérifié par le service SMS centralisé de MATA-PAY. Son fournisseur doit être configuré par l’administrateur avant l’envoi des codes."
       :"L’adresse e-mail sera vérifiée avant l’activation du compte.";
   }
   verificationMethod.addEventListener("change",updateVerificationMode);

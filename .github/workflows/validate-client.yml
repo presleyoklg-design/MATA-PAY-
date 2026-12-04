@@ -1,0 +1,38 @@
+name: Validate MATA-PAY Client
+
+on:
+  push:
+    branches:
+      - stabilisation-pwa-client-2026-12-04
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check external JavaScript
+        run: node --check assets/js/app.js
+      - name: Check inline JavaScript and SMS routes
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1])
+            .filter(source => source.trim());
+          if (!scripts.length) throw new Error('No inline JavaScript blocks found');
+          scripts.forEach((source, index) => {
+            try { new Function(source); }
+            catch (error) { throw new Error('Inline script ' + (index + 1) + ': ' + error.message); }
+          });
+          for (const route of ['/customers/register-phone', '/customers/verify-phone', '/customers/resend-phone-verification']) {
+            if (!html.includes(route)) throw new Error('Missing client route: ' + route);
+          }
+          console.log('Inline JavaScript syntax and SMS route references are valid.');
+          NODE

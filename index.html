@@ -848,7 +848,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <button class="btn" type="button" id="deposit-button"><span class="button-icon" data-icon="plus-circle" aria-hidden="true"></span><span>Enregistrer</span></button>
           <div class="result" id="deposit-result" aria-live="polite"></div>
         </div>
-        <div class="card savings-modality-card" id="mobikisi-modality-card" hidden>
+        <div class="card savings-modality-card" id="mobikisi-modality-card">
           <h3 class="section-title">Compte Mobikisi — contributions quotidiennes</h3>
           <p class="savings-rule-copy">Choisissez votre montant quotidien dans le formulaire ci-dessus. Consultez ici les jours où une contribution Mobikisi a été enregistrée. Les autres formules conservent leurs propres modalités.</p>
           <p class="stat-note">Montants de référence disponibles : 300, 500, 1 000 ou 2 000 FCFA par jour. Les opérations restent fictives dans ce prototype.</p>
@@ -870,7 +870,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <button class="btn btn-light" type="button" id="simple-withdrawal-button"><span class="button-icon" data-icon="calendar-clock" aria-hidden="true"></span><span>Simuler une demande de retrait mensuel</span></button>
           <div class="result" id="simple-withdrawal-result" aria-live="polite"></div>
         </div>
-        <div class="card savings-modality-card" id="blocked-modality-card" hidden>
+        <div class="card savings-modality-card" id="blocked-modality-card">
           <h3 class="section-title">Épargne Bloquée — fiche de pointage</h3>
           
           <div class="checkin-calendar">
@@ -1290,7 +1290,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(!Object.prototype.hasOwnProperty.call(savingsModalityCards,product))return;
     depositProduct.value=product;
     updateDepositRule();
-    Object.entries(savingsModalityCards).forEach(([name,card])=>{card.hidden=name!==product;});
+    Object.values(savingsModalityCards).forEach(card=>{card.hidden=false;});
     savingsProductTabs.forEach(tab=>{
       const active=tab.dataset.savingsProduct===product;
       tab.classList.toggle("is-active",active);

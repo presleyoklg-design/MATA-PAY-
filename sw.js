@@ -1,10 +1,10 @@
-const CACHE_NAME = "matapay-client-shell-v2";
+const CACHE_NAME = "matapay-client-shell-v4";
 const APP_SHELL = "./";
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.add(APP_SHELL))
+      .then(cache => cache.add(new Request(APP_SHELL, { cache: "reload" })))
       .then(() => self.skipWaiting())
   );
 });
@@ -27,14 +27,16 @@ self.addEventListener("fetch", event => {
   // Ne jamais mettre en cache les API, les requêtes non-GET ou les autres domaines.
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // La page HTML utilise le réseau en priorité, puis une copie de secours hors ligne.
+  // Réseau prioritaire pour la page; cache uniquement comme secours hors ligne.
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(APP_SHELL, copy));
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(cache => cache.put(APP_SHELL, copy))
+            );
           }
           return response;
         })

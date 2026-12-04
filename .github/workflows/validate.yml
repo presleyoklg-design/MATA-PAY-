@@ -1,0 +1,23 @@
+name: Validation du prototype MATA-PAY
+
+on:
+  push:
+    branches:
+      - main
+      - reconstruction-stable-2026-12-04
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier la cohérence statique
+        run: node scripts/validate-prototype.cjs

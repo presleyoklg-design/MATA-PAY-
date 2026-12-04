@@ -1758,7 +1758,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   function customerApiFields(){
     const phoneRaw=document.getElementById("profile-phone").value.trim();
-    let phone=phoneRaw.replace(/[\\s().-]/g,"");
+    let phone=phoneRaw.replace(/[\s().-]/g,"");
     if(phone.startsWith("00"))phone="+"+phone.slice(2);
     else if(!phone.startsWith("+")&&phone.startsWith("242"))phone="+"+phone;
     else if(!phone.startsWith("+")&&phone.startsWith("0"))phone="+242"+phone;

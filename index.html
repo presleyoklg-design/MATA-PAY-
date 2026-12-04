@@ -549,6 +549,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .user-label:hover{color:var(--green)}
 .user-label small{font-size:10px;color:var(--muted);font-weight:500}
 .settings-corner{margin-left:auto;justify-content:flex-end}
+.settings-icon-button{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--white);color:var(--green);cursor:pointer;box-shadow:0 2px 8px rgba(18,75,53,.08)}
+.settings-icon-button:hover{background:var(--soft-green);border-color:var(--green)}
+.settings-icon-button .nav-icon{display:inline-flex;width:21px;height:21px;align-items:center;justify-content:center}
+.settings-icon-button .nav-icon svg{width:21px;height:21px}
+.settings-icon-button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 .profile-photo-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 auto 26px;padding:24px 16px 18px}
 .profile-avatar-centered{width:104px;height:104px;border:4px solid white;box-shadow:0 3px 18px rgba(18,75,53,.16);overflow:hidden;font-size:30px}
 .profile-avatar-centered img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -731,9 +736,8 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     <header class="topbar">
       <h2 id="page-title">Tableau de bord</h2>
       <div class="user settings-corner">
-        <button class="user-label" type="button" data-go="account" aria-label="Accéder aux paramètres">
-          <span>Paramètres</span>
-          <small>Paramètres du compte</small>
+        <button class="settings-icon-button" type="button" data-go="account" aria-label="Paramètres" title="Paramètres">
+          <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
         </button>
       </div>
     </header>

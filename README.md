@@ -21,18 +21,19 @@ Prototype web mobile-first de présentation de l'expérience client MATA-PAY.
 
 La branche de travail est raccordée au domaine client du backend MATA-PAY :
 
-- création unique d'un compte avec nom, e-mail, téléphone, informations de profil et mot de passe ;
+- création unique d'un compte avec nom, téléphone et mot de passe, avec vérification au choix par e-mail ou par SMS ;
+- parcours sans e-mail via `/customers/register-phone`, `/customers/verify-phone` et `/customers/resend-phone-verification` ;
+- connexion par e-mail ou par numéro de téléphone vérifié ;
 - contrôle de majorité (18 ans minimum) dans le navigateur **et côté serveur** ;
 - stockage du compte et du profil dans PostgreSQL ;
-- envoi d'un code à usage unique par e-mail via le service de messagerie configuré ;
+- envoi d'un code à usage unique par e-mail ou SMS selon la méthode choisie ;
 - confirmation du code avant activation du compte ;
-- connexion par e-mail et mot de passe après activation ;
 - session client distincte des sessions ADMIN, avec jeton conservé uniquement en mémoire ;
 - déconnexion avec révocation de la session en base.
 
 L'origine du backend est préconfigurée dans « Mon compte ». Le bouton « Vérifier la connexion » contrôle l'état du serveur et de PostgreSQL.
 
-**Cette intégration n'est pas encore publiée sur la version publique GitHub Pages.** Elle se trouve dans la branche de travail. Le site public sur `main` ne doit pas encore être présenté comme acceptant les inscriptions réelles.
+**Cette intégration n'est pas encore publiée sur la version publique GitHub Pages.** Le parcours SMS exige que la branche backend contenant Textbee soit déployée, qu'une clé API Textbee et un appareil Android actif soient configurés côté serveur. Le mode test n'envoie qu'aux numéros explicitement autorisés. Le téléphone iPhone du Super Administrateur ne remplace pas cette passerelle Android. Elle se trouve dans la branche de travail. Le site public sur `main` ne doit pas encore être présenté comme acceptant les inscriptions réelles.
 
 ## Installation PWA
 

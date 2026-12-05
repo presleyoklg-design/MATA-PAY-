@@ -895,6 +895,16 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
 @media(max-width:480px){.settings-row{padding:12px;gap:10px;min-height:70px}.settings-row-icon{width:35px;height:35px;flex-basis:35px}.settings-row-copy strong{font-size:11px}.settings-row-copy small{font-size:9px}}
   </style>
 
+
+<style id="mata-password-visibility-styles">
+.password-visibility-wrap{position:relative;display:flex;align-items:center;width:100%}
+.password-visibility-wrap input{width:100%;padding-right:3.1rem}
+.password-visibility-toggle{position:absolute;right:.55rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.25rem;height:2.25rem;border:0;border-radius:.6rem;background:transparent;color:#52645b;cursor:pointer}
+.password-visibility-toggle:hover{background:rgba(18,75,53,.08)}
+.password-visibility-toggle:focus-visible{outline:2px solid #D9AD45;outline-offset:2px}
+.password-visibility-toggle svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
 </head>
 
 <body>
@@ -938,8 +948,8 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
         <div class="form-grid">
-          <div class="field"><label for="gate-password">Création du mot de passe</label><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
-          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="Saisissez à nouveau le mot de passe" required></div>
+          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="Saisissez à nouveau le mot de passe" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
         </div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
@@ -2287,6 +2297,25 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     });
   }
 </script>
+
+<script id="mata-password-visibility">
+(function(){
+  document.querySelectorAll('[data-password-toggle]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var input=document.getElementById(button.getAttribute('data-password-toggle'));
+      if(!input)return;
+      var visible=input.type==='password';
+      input.type=visible?'text':'password';
+      button.setAttribute('aria-pressed',visible?'true':'false');
+      button.setAttribute('aria-label',visible?'Masquer le mot de passe':'Afficher le mot de passe');
+      button.innerHTML=visible
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"></path><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004-.8"></path></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
 

@@ -21,19 +21,19 @@ Prototype web mobile-first de présentation de l'expérience client MATA-PAY.
 
 La branche de travail est raccordée au domaine client du backend MATA-PAY :
 
-- création unique d'un compte avec nom, téléphone et mot de passe, avec vérification au choix par e-mail ou par SMS ;
-- parcours sans e-mail via `/customers/register-phone`, `/customers/verify-phone` et `/customers/resend-phone-verification` ;
-- connexion par e-mail ou par numéro de téléphone vérifié ;
+- création de compte par e-mail avec nom complet, téléphone, date et lieu de naissance, genre et localisation ;
+- vérification de l'adresse e-mail par code à usage unique via Brevo ;
+- connexion par adresse e-mail et mot de passe ;
 - contrôle de majorité (18 ans minimum) dans le navigateur **et côté serveur** ;
 - stockage du compte et du profil dans PostgreSQL ;
-- envoi d'un code à usage unique par e-mail ou SMS selon la méthode choisie ;
-- confirmation du code avant activation du compte ;
 - session client distincte des sessions ADMIN, avec jeton conservé uniquement en mémoire ;
 - déconnexion avec révocation de la session en base.
 
+Le téléphone est conservé comme coordonnée de contact ; la connexion par téléphone et la vérification SMS ne sont pas activées dans ce parcours.
+
 L'origine du backend est préconfigurée dans « Mon compte ». Le bouton « Vérifier la connexion » contrôle l'état du serveur et de PostgreSQL.
 
-**Cette intégration n'est pas encore publiée sur la version publique GitHub Pages.** Le parcours SMS exige que la branche backend contenant Textbee soit déployée, qu'une clé API Textbee et un appareil Android actif soient configurés côté serveur. Le mode test n'envoie qu'aux numéros explicitement autorisés. Le téléphone iPhone du Super Administrateur ne remplace pas cette passerelle Android. Elle se trouve dans la branche de travail. Le site public sur `main` ne doit pas encore être présenté comme acceptant les inscriptions réelles.
+**L'intégration est en cours de validation et n'est pas encore publiée sur la version publique GitHub Pages.** La branche backend `customer-registration-integration` doit d'abord réussir ses tests et être revue ; les variables privées Brevo, HMAC et CORS doivent ensuite être contrôlées sur l'environnement serveur avant déploiement. Ne pas présenter le site public comme acceptant des inscriptions réelles avant ces validations.
 
 ## Installation PWA
 

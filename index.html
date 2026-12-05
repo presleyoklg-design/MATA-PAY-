@@ -874,16 +874,36 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <button type="button" id="gate-mode-login">Se connecter</button>
     </div>
     <div id="gate-register-fields">
-      <label for="gate-fullname">Nom et prénom(s)</label>
-      <input id="gate-fullname" type="text" autocomplete="name" placeholder="Votre nom complet">
-      <label for="gate-email">Adresse e-mail</label>
-      <input id="gate-email" type="email" autocomplete="email" placeholder="vous@exemple.com">
-      <label for="gate-phone">Téléphone</label>
-      <input id="gate-phone" type="tel" autocomplete="tel" placeholder="+242 06 ...">
-      <label for="gate-birthdate">Date de naissance</label>
-      <input id="gate-birthdate" type="date">
-      <label for="gate-password">Créer un mot de passe</label>
-      <input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum">
+      <section class="account-form-section">
+        <h3>Informations personnelles</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-surname">Nom(s)</label><input id="gate-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required></div>
+          <div class="field"><label for="gate-firstnames">Prénom(s)</label><input id="gate-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required></div>
+          <div class="field"><label for="gate-gender">Type de profil</label><select id="gate-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+          <div class="field"><label for="gate-birthdate">Date de naissance</label><input id="gate-birthdate" type="date" required></div>
+          <div class="field"><label for="gate-birthplace">Lieu de naissance</label><input id="gate-birthplace" type="text" placeholder="Ville de naissance" required></div>
+        </div>
+      </section>
+      <section class="account-form-section">
+        <h3>Coordonnées</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-email">Adresse e-mail</label><input id="gate-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
+          <div class="field"><label for="gate-phone">Téléphone</label><input id="gate-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required></div>
+        </div>
+      </section>
+      <section class="account-form-section">
+        <h3>Adresse et localisation</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-country">Pays</label><input id="gate-country" type="text" autocomplete="country-name" placeholder="Pays de résidence" required></div>
+          <div class="field"><label for="gate-city">Ville</label><input id="gate-city" type="text" placeholder="Ville" required></div>
+          <div class="field"><label for="gate-district">Arrondissement</label><input id="gate-district" type="text" placeholder="Arrondissement"></div>
+          <div class="field"><label for="gate-neighborhood">Quartier</label><input id="gate-neighborhood" type="text" placeholder="Quartier"></div>
+        </div>
+      </section>
+      <section class="account-form-section">
+        <h3>Sécurité du compte</h3>
+        <div class="field"><label for="gate-password">Créer un mot de passe</label><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
+      </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
       <div class="customer-auth-verification">
         <label for="gate-code">Code reçu par e-mail</label>
@@ -1983,13 +2003,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }));
 
   function copyGateRegistrationFields(){
-    const fullName=document.getElementById("gate-fullname").value.trim().replace(/\\s+/g," ");
-    const parts=fullName.split(" ");
-    document.getElementById("profile-surname").value=parts.shift()||"";
-    document.getElementById("profile-firstnames").value=parts.join(" ");
-    document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
-    document.getElementById("profile-phone").value=document.getElementById("gate-phone").value.trim();
-    document.getElementById("profile-birthdate").value=document.getElementById("gate-birthdate").value;
+    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",birthplace:"birthplace",email:"email",phone:"phone",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
+    Object.entries(mappings).forEach(([target,source])=>{
+      const from=document.getElementById("gate-"+source),to=document.getElementById("profile-"+target);
+      if(from&&to)to.value=from.value.trim();
+    });
     document.getElementById("customer-api-password").value=document.getElementById("gate-password").value;
     document.getElementById("customer-verification-method").value="email";
   }

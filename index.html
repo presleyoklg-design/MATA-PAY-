@@ -773,7 +773,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     .customer-auth-heading{margin:28px 0 20px}.customer-auth-heading h1{font-size:25px;line-height:1.2;margin:0 0 8px}.customer-auth-heading p{margin:0;color:#718078;line-height:1.55}
     .customer-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#f1f5f2;border-radius:14px;margin-bottom:20px}.customer-auth-tabs button{border:0;border-radius:10px;padding:12px 8px;background:transparent;color:#587064;font-weight:700}.customer-auth-tabs button.active{background:#fff;color:#124b35;box-shadow:0 2px 8px rgba(0,0,0,.06)}
     .customer-auth-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#344f42}.customer-auth-card input{width:100%;min-height:50px;border:1px solid #dce5df;border-radius:12px;padding:12px 14px;background:#fff;color:#203a2d;font:inherit;box-sizing:border-box}.customer-auth-card input:focus{outline:2px solid #c6dfd0;border-color:#438264}
-    .customer-auth-primary{width:100%;border:0;border-radius:12px;padding:15px;background:#124b35;color:#fff;font-weight:800;font-size:15px;margin-top:20px}.customer-auth-verification{border-top:1px solid #edf1ee;margin-top:22px;padding-top:8px}.customer-auth-verification button{border:1px solid #dce7df;border-radius:10px;padding:11px 13px;margin:10px 8px 0 0;background:#f7faf8;color:#124b35;font-weight:700}.customer-auth-note,.customer-auth-status{font-size:12px;line-height:1.55;color:#748279;margin:16px 0 0}.customer-auth-status{padding:12px;background:#f4f8f5;border-radius:10px;color:#365c47}
+    .customer-auth-primary{width:100%;border:0;border-radius:12px;padding:15px;background:#124b35;color:#fff;font-weight:800;font-size:15px;margin-top:20px}.customer-auth-verification{display:none;border-top:1px solid #edf1ee;margin-top:22px;padding-top:8px}.customer-auth-gate.verification-step .customer-auth-tabs,.customer-auth-gate.verification-step #gate-register-fields{display:none!important}.customer-auth-gate.verification-step .customer-auth-verification{display:block}.customer-auth-gate.verification-step #gate-login-fields{display:none!important}.customer-auth-verification button{border:1px solid #dce7df;border-radius:10px;padding:11px 13px;margin:10px 8px 0 0;background:#f7faf8;color:#124b35;font-weight:700}.customer-auth-note,.customer-auth-status{font-size:12px;line-height:1.55;color:#748279;margin:16px 0 0}.customer-auth-status{padding:12px;background:#f4f8f5;border-radius:10px;color:#365c47}
     @media(max-width:480px){.customer-auth-card{padding:22px 18px;border-radius:18px}.customer-auth-heading h1{font-size:23px}}
 
   
@@ -1958,6 +1958,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     customerApiStatus.textContent=smsMode
       ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."
       :"Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre adresse.";
+    if(!smsMode){
+      const gate=document.getElementById("customer-auth-gate");
+      gate.classList.add("verification-step");
+      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Saisissez le code à 6 chiffres envoyé à "+data.email+".";
+      document.getElementById("gate-code").value="";
+      document.getElementById("gate-code").focus();
+    }
   }));
   document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
@@ -1969,6 +1977,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."
       :"Adresse e-mail confirmée. Votre compte est activé ; vous pouvez maintenant vous connecter.";
     verificationCodeField.value="";
+    if(!smsMode){
+      document.getElementById("gate-login-email").value=data.email;
+      document.getElementById("gate-login-password").value="";
+      document.getElementById("customer-auth-gate").classList.remove("verification-step");
+      setGateMode("login");
+      document.getElementById("customer-auth-title").textContent="Adresse e-mail confirmée";
+      document.getElementById("customer-auth-subtitle").textContent="Votre compte est activé. Vous pouvez maintenant vous connecter.";
+    }
   }));
   document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
@@ -2046,6 +2062,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
   document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
   document.getElementById("gate-register").addEventListener("click",()=>{
+    const registrationFields=document.getElementById("gate-register-fields");
+    const requiredFields=[...registrationFields.querySelectorAll("input[required],select[required]")];
+    const invalidField=requiredFields.find(field=>!field.checkValidity());
+    if(invalidField){invalidField.reportValidity();return;}
     const password=document.getElementById("gate-password").value;
     const confirmation=document.getElementById("gate-confirm-password").value;
     if(password!==confirmation){

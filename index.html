@@ -2180,21 +2180,38 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
   document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
   document.getElementById("gate-register").addEventListener("click",()=>{
+    const status=document.getElementById("gate-status");
     const registrationFields=document.getElementById("gate-register-fields");
     const requiredFields=[...registrationFields.querySelectorAll("input[required],select[required]")];
     const invalidField=requiredFields.find(field=>!field.checkValidity());
-    if(invalidField){invalidField.reportValidity();return;}
+    if(invalidField){
+      status.textContent="Il manque une information ou un champ contient une valeur invalide. Vérifiez le champ : "+(registrationFields.querySelector('label[for="'+invalidField.id+'"]')?.textContent||"champ obligatoire")+".";
+      invalidField.focus();
+      invalidField.reportValidity();
+      return;
+    }
     const password=document.getElementById("gate-password").value;
     const confirmation=document.getElementById("gate-confirm-password").value;
+    if(password.length<7){
+      status.textContent="Le mot de passe doit contenir au moins 7 caractères.";
+      document.getElementById("gate-password").focus();
+      return;
+    }
     if(password!==confirmation){
-      document.getElementById("gate-status").textContent="Les deux mots de passe ne correspondent pas.";
+      status.textContent="Les deux mots de passe ne correspondent pas.";
       document.getElementById("gate-confirm-password").setCustomValidity("Les mots de passe doivent être identiques.");
+      document.getElementById("gate-confirm-password").focus();
       document.getElementById("gate-confirm-password").reportValidity();
       return;
     }
     document.getElementById("gate-confirm-password").setCustomValidity("");
-    copyGateRegistrationFields();
-    document.getElementById("customer-api-register").click();
+    status.textContent="Vérification de vos informations et connexion au serveur MATA-PAY…";
+    try{
+      copyGateRegistrationFields();
+      document.getElementById("customer-api-register").click();
+    }catch(error){
+      status.textContent="Impossible de lancer l’inscription : "+(error instanceof Error?error.message:"erreur technique.");
+    }
   });
   document.getElementById("gate-verify").addEventListener("click",()=>{
     document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();

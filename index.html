@@ -811,6 +811,22 @@ body.dark-mode .status{color:#a9dfba}
 body.dark-mode .receipt{background:#14221b;color:#e5eee8}
 @media(prefers-reduced-motion:reduce){body.dark-mode *{transition:none!important}}
 
+
+/* Navigation épurée : icônes sans libellés ni halo jaune */
+.mobile-nav .mobile-label{display:none!important}
+.mobile-nav button.active:before{display:none!important}
+.mobile-nav button.active [data-icon],
+.mobile-nav button:focus-visible [data-icon],
+.nav-btn:hover .nav-icon,
+.nav-btn:focus-visible .nav-icon,
+.nav-btn.active .nav-icon{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:inherit!important;
+}
+.mobile-nav button.active{color:var(--green)!important}
+
 </style>
 
   <style id="mata-pay-topbar-centering-fix">

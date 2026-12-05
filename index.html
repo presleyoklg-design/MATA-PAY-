@@ -948,8 +948,8 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
         <div class="form-grid">
-          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
-          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="Saisissez à nouveau le mot de passe" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="7" placeholder="7 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="7" placeholder="Saisissez à nouveau le mot de passe" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
         </div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
@@ -1299,7 +1299,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
             <div class="field full" hidden><label for="client-api-origin">Adresse du serveur</label><input id="client-api-origin" type="url" inputmode="url" autocomplete="url"></div>
             <div class="field full" hidden><label for="customer-verification-method">Vérification</label><select id="customer-verification-method"><option value="email" selected>E-mail</option><option value="sms" disabled>SMS</option></select></div>
             <div class="field" hidden><button class="btn btn-light" type="button" id="client-api-check" tabindex="-1">Vérifier</button></div>
-            <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" placeholder="12 caractères minimum"></div>
+            <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" minlength="7" placeholder="7 caractères minimum"></div>
             <div class="field full"><label for="customer-api-code-email">Code reçu par e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Saisissez le code à 6 chiffres"></div>
           </div>
           <div class="account-security-actions">
@@ -2009,7 +2009,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     let age=new Date().getFullYear()-birth.getFullYear();const now=new Date();
     if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
     if(!Number.isFinite(age)||age<18||age>120)throw new Error("La création d’un compte est réservée aux personnes majeures.");
-    if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
+    if(data.password.length<7)throw new Error("Le mot de passe doit contenir au moins 7 caractères.");
     const payload=smsMode
       ?{phone:data.phone,fullName:data.fullName,birthDate:data.birthDate,password:data.password}
       :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password,birthDate:data.birthDate,gender:data.gender,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood};

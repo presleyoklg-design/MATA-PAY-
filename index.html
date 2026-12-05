@@ -1456,13 +1456,17 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     settings:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.7"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.07 5.07l1.56 1.56M17.37 17.37l1.56 1.56M18.93 5.07l-1.56 1.56M6.63 17.37l-1.56 1.56"/></g>'
   };
-  document.querySelectorAll("[data-icon]").forEach(node=>{
-    const path=iconPaths[node.dataset.icon];if(!path)return;
-    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
-    svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
-    svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
-  });
+  function renderAppIcons(){
+    document.querySelectorAll("[data-icon]").forEach(node=>{
+      const path=iconPaths[node.dataset.icon];if(!path)return;
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","24");svg.setAttribute("height","24");
+      svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
+      svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+      svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
+    });
+  }
+  renderAppIcons();
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", "my-account":"Mon compte", account:"Paramètres" };
 
   function navigate(page) {
@@ -2031,6 +2035,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   function activateCustomerApp(){
     document.body.classList.add("customer-authenticated");
+    renderAppIcons();
     document.getElementById("customer-api-register").hidden=true;
     document.getElementById("customer-api-verify").hidden=true;
     document.getElementById("customer-api-resend").hidden=true;

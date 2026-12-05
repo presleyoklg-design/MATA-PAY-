@@ -2117,6 +2117,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
         const photo=canvas.toDataURL("image/jpeg",.78);
         try{
           localStorage.setItem(GATE_PROFILE_PHOTO_KEY,photo);
+          if(typeof applyProfilePhoto==="function")applyProfilePhoto(photo);
           document.getElementById("gate-photo-preview").innerHTML='<img src="'+photo+'" alt="Aperçu de la photo de profil">';
           document.getElementById("gate-photo-continue").disabled=false;
           document.getElementById("gate-status").textContent="Photo ajoutée. Vous pouvez continuer.";

@@ -1466,7 +1466,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
     });
   }
-  renderAppIcons();
+  // Les icônes de l’espace client sont créées uniquement après authentification.
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", "my-account":"Mon compte", account:"Paramètres" };
 
   function navigate(page) {

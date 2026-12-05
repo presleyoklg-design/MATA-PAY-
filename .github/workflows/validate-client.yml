@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - stabilisation-pwa-client-2026-12-04
+      - feature/registration-api-alignment
   pull_request:
     branches:
       - main
+      - stabilisation-pwa-client-2026-12-04
 
 jobs:
   syntax:

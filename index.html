@@ -2030,7 +2030,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
     }catch(error){
       const message=error instanceof Error?error.message:"";
-      const mailSendFailure=!smsMode&&/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message);
+      const mailSendFailure=!smsMode&&(/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message)||/impossible de créer ce compte avec cette adresse e-mail|adresse e-mail.*déjà utilisée|email.*already exists|email.*already registered/i.test(message));
       if(!mailSendFailure)throw error;
       // Le serveur peut avoir créé le compte avant l'échec du fournisseur e-mail.
       // On conserve l'adresse et on dirige vers la vérification/renvoi sans recréer le compte.

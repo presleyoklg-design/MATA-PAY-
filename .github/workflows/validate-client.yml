@@ -20,12 +20,12 @@ jobs:
           node-version: 20
       - name: Check external JavaScript
         run: node --check assets/js/app.js
-      - name: Check inline JavaScript and SMS routes
+      - name: Check inline JavaScript and customer API contract
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
             .map(match => match[1])
             .filter(source => source.trim());
           if (!scripts.length) throw new Error('No inline JavaScript blocks found');
@@ -33,8 +33,12 @@ jobs:
             try { new Function(source); }
             catch (error) { throw new Error('Inline script ' + (index + 1) + ': ' + error.message); }
           });
-          for (const route of ['/customers/register-phone', '/customers/verify-phone', '/customers/resend-phone-verification']) {
-            if (!html.includes(route)) throw new Error('Missing client route: ' + route);
+          for (const route of ['/customers/register', '/customers/verify-email', '/customers/resend-verification', '/customers/login', '/customers/me', '/customers/logout']) {
+            if (!html.includes(route)) throw new Error('Missing customer API route: ' + route);
           }
-          console.log('Inline JavaScript syntax and SMS route references are valid.');
+          for (const field of ['birthDate:data.birthDate', 'birthPlace:data.birthPlace', 'gender:data.gender', 'country:data.country', 'city:data.city']) {
+            if (!html.includes(field)) throw new Error('Missing registration payload field: ' + field);
+          }
+          if (!html.includes('minlength="12"')) throw new Error('Client password minimum must match the 12-character API rule');
+          console.log('Inline JavaScript syntax, customer routes and registration payload are valid.');
           NODE

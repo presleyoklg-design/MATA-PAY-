@@ -2025,7 +2025,26 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const payload=smsMode
       ?{phone:data.phone,fullName:data.fullName,password:data.password}
       :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password};
-    const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
+    let result;
+    try{
+      result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
+    }catch(error){
+      const message=error instanceof Error?error.message:"";
+      const mailSendFailure=!smsMode&&/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message);
+      if(!mailSendFailure)throw error;
+      // Le serveur peut avoir créé le compte avant l'échec du fournisseur e-mail.
+      // On conserve l'adresse et on dirige vers la vérification/renvoi sans recréer le compte.
+      customerApiProfile.textContent="Compte créé : "+data.fullName+" · "+data.email+" · En attente de vérification.";
+      document.getElementById("customer-api-password").value="";
+      const gate=document.getElementById("customer-auth-gate");
+      gate.classList.add("verification-step");
+      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Votre compte est créé. Le premier envoi du code a échoué. Utilisez « Renvoyer le code » pour réessayer à "+data.email+".";
+      document.getElementById("gate-code").value="";
+      customerApiStatus.textContent="Compte créé, mais le code n’a pas pu être envoyé. Ne recommencez pas l’inscription : appuyez sur « Renvoyer le code » ou contactez l’assistance si le problème persiste.";
+      document.getElementById("gate-code").focus();
+      return;
+    }
     customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+(smsMode?data.phone:data.email)+" · En attente de vérification.";
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent=smsMode

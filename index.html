@@ -1935,7 +1935,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const response=await fetch(customerApiOrigin()+"/api/v1"+path,{...options,headers,credentials:"omit",cache:"no-store"});
     if(response.status===204)return null;
     const payload=await response.json().catch(()=>({message:"Réponse du serveur illisible."}));
-    if(!response.ok)throw new Error(typeof payload.message==="string"?payload.message:"La requête a échoué (HTTP "+response.status+").");
+    if(!response.ok){
+      const details=Array.isArray(payload.message)?payload.message.filter(Boolean).join(" · "):typeof payload.message==="string"?payload.message:typeof payload.error==="string"?payload.error:"";
+      throw new Error(details||"La requête a échoué (HTTP "+response.status+").");
+    }
     return payload;
   }
   function customerApiFields(){

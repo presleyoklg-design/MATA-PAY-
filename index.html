@@ -877,11 +877,10 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <section class="account-form-section">
         <h3>Informations personnelles</h3>
         <div class="form-grid">
-          <div class="field"><label for="gate-surname">Nom(s)</label><input id="gate-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required></div>
-          <div class="field"><label for="gate-firstnames">Prénom(s)</label><input id="gate-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required></div>
+          <div class="field"><label for="gate-surname">Nom (s)</label><input id="gate-surname" type="text" autocomplete="family-name" placeholder="Ex. OKOULONGUIA-MAN" required></div>
+          <div class="field"><label for="gate-firstnames">Prénom (s)</label><input id="gate-firstnames" type="text" autocomplete="given-name" placeholder="Ex. Presley Dielphy De Pathéo" required></div>
+          <div class="field"><label for="gate-birthdate">Date de naissance</label><input id="gate-birthdate" type="date" autocomplete="bday" required></div>
           <div class="field"><label for="gate-gender">Type de profil</label><select id="gate-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-          <div class="field"><label for="gate-birthdate">Date de naissance</label><input id="gate-birthdate" type="date" required></div>
-          <div class="field"><label for="gate-birthplace">Lieu de naissance</label><input id="gate-birthplace" type="text" placeholder="Ville de naissance" required></div>
         </div>
       </section>
       <section class="account-form-section">
@@ -894,15 +893,18 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <section class="account-form-section">
         <h3>Adresse et localisation</h3>
         <div class="form-grid">
-          <div class="field"><label for="gate-country">Pays</label><input id="gate-country" type="text" autocomplete="country-name" placeholder="Pays de résidence" required></div>
-          <div class="field"><label for="gate-city">Ville</label><input id="gate-city" type="text" placeholder="Ville" required></div>
-          <div class="field"><label for="gate-district">Arrondissement</label><input id="gate-district" type="text" placeholder="Arrondissement"></div>
-          <div class="field"><label for="gate-neighborhood">Quartier</label><input id="gate-neighborhood" type="text" placeholder="Quartier"></div>
+          <div class="field"><label for="gate-country">Pays</label><input id="gate-country" type="text" autocomplete="country-name" placeholder="Ex. République du Congo" required></div>
+          <div class="field"><label for="gate-city">Ville</label><input id="gate-city" type="text" placeholder="Ex. Brazzaville" required></div>
+          <div class="field"><label for="gate-district">Arrondissement</label><input id="gate-district" type="text" placeholder="Ex. Talangaï" required></div>
+          <div class="field"><label for="gate-neighborhood">Quartier</label><input id="gate-neighborhood" type="text" placeholder="Ex. Ngamakosso" required></div>
         </div>
       </section>
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
-        <div class="field"><label for="gate-password">Créer un mot de passe</label><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
+        <div class="form-grid">
+          <div class="field"><label for="gate-password">Création du mot de passe</label><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
+          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="Saisissez à nouveau le mot de passe" required></div>
+        </div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
       <div class="customer-auth-verification">
@@ -1949,7 +1951,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
     const payload=smsMode
       ?{phone:data.phone,fullName:data.fullName,birthDate:data.birthDate,password:data.password}
-      :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password,birthDate:data.birthDate,birthPlace:data.birthPlace,gender:data.gender,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood};
+      :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password,birthDate:data.birthDate,gender:data.gender,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood};
     const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
     customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+(smsMode?data.phone:data.email)+" · En attente de vérification.";
     document.getElementById("customer-api-password").value="";
@@ -2003,7 +2005,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }));
 
   function copyGateRegistrationFields(){
-    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",birthplace:"birthplace",email:"email",phone:"phone",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
+    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",email:"email",phone:"phone",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
     Object.entries(mappings).forEach(([target,source])=>{
       const from=document.getElementById("gate-"+source),to=document.getElementById("profile-"+target);
       if(from&&to)to.value=from.value.trim();
@@ -2044,6 +2046,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
   document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
   document.getElementById("gate-register").addEventListener("click",()=>{
+    const password=document.getElementById("gate-password").value;
+    const confirmation=document.getElementById("gate-confirm-password").value;
+    if(password!==confirmation){
+      document.getElementById("gate-status").textContent="Les deux mots de passe ne correspondent pas.";
+      document.getElementById("gate-confirm-password").setCustomValidity("Les mots de passe doivent être identiques.");
+      document.getElementById("gate-confirm-password").reportValidity();
+      return;
+    }
+    document.getElementById("gate-confirm-password").setCustomValidity("");
     copyGateRegistrationFields();
     document.getElementById("customer-api-register").click();
   });

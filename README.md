@@ -5,7 +5,7 @@ Prototype web mobile-first de présentation de l'expérience client MATA-PAY.
 ## Accès
 
 - Version actuellement publiée : https://presleyoklg-design.github.io/MATA-PAY-/
-- Branche de travail : `stabilisation-pwa-client-2026-12-04`
+- Branche de travail de l'intégration : `feature/registration-api-alignment`
 - API centrale déjà hébergée : `https://mata-pay-admin-api-33bj.onrender.com`
 
 ## Parcours présentés
@@ -33,7 +33,7 @@ Le téléphone est conservé comme coordonnée de contact ; la connexion par té
 
 L'origine du backend est préconfigurée dans « Mon compte ». Le bouton « Vérifier la connexion » contrôle l'état du serveur et de PostgreSQL.
 
-**L'intégration est en cours de validation et n'est pas encore publiée sur la version publique GitHub Pages.** La branche backend `customer-registration-integration` doit d'abord réussir ses tests et être revue ; les variables privées Brevo, HMAC et CORS doivent ensuite être contrôlées sur l'environnement serveur avant déploiement. Ne pas présenter le site public comme acceptant des inscriptions réelles avant ces validations.
+**L'intégration est en cours de validation et n'est pas encore publiée sur la version publique GitHub Pages.** La branche backend `customer-registration-stabilisation` (PR #11) doit d'abord être revue ; les variables privées Brevo, HMAC et CORS doivent ensuite être contrôlées sur l'environnement serveur avant déploiement. Ne pas présenter le site public comme acceptant des inscriptions réelles avant ces validations.
 
 ## Installation PWA
 

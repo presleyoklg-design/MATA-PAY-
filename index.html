@@ -935,6 +935,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
           <div class="field"><label for="gate-surname">Nom (s)</label><input id="gate-surname" type="text" autocomplete="family-name" placeholder="Ex. OKOULONGUIA-MAN" required></div>
           <div class="field"><label for="gate-firstnames">Prénom (s)</label><input id="gate-firstnames" type="text" autocomplete="given-name" placeholder="Ex. Presley Dielphy De Pathéo" required></div>
           <div class="field"><label for="gate-birthdate">Date de naissance</label><input id="gate-birthdate" type="date" autocomplete="bday" required></div>
+          <div class="field"><label for="gate-birthplace">Lieu de naissance</label><input id="gate-birthplace" type="text" autocomplete="off" placeholder="Ville de naissance" required></div>
           <div class="field"><label for="gate-gender">Type de profil</label><select id="gate-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
         </div>
       </section>
@@ -957,8 +958,8 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
         <div class="form-grid">
-          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="7" placeholder="7 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
-          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="7" placeholder="Saisissez à nouveau le mot de passe" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
         </div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
@@ -967,6 +968,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
         <button type="button" id="gate-verify">Confirmer mon e-mail</button>
         <button type="button" id="gate-resend">Renvoyer le code</button>
+        <button type="button" id="gate-return-login">Se connecter</button>
       </div>
       <div id="gate-photo-step" class="gate-photo-step" hidden>
         <div class="gate-photo-symbol" aria-hidden="true">◎</div>
@@ -1308,7 +1310,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
             <div class="field full" hidden><label for="client-api-origin">Adresse du serveur</label><input id="client-api-origin" type="url" inputmode="url" autocomplete="url"></div>
             <div class="field full" hidden><label for="customer-verification-method">Vérification</label><select id="customer-verification-method"><option value="email" selected>E-mail</option><option value="sms" disabled>SMS</option></select></div>
             <div class="field" hidden><button class="btn btn-light" type="button" id="client-api-check" tabindex="-1">Vérifier</button></div>
-            <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" minlength="7" placeholder="7 caractères minimum"></div>
+            <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum"></div>
             <div class="field full"><label for="customer-api-code-email">Code reçu par e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Saisissez le code à 6 chiffres"></div>
           </div>
           <div class="account-security-actions">
@@ -2021,40 +2023,18 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     let age=new Date().getFullYear()-birth.getFullYear();const now=new Date();
     if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
     if(!Number.isFinite(age)||age<18||age>120)throw new Error("La création d’un compte est réservée aux personnes majeures.");
-    if(data.password.length<7)throw new Error("Le mot de passe doit contenir au moins 7 caractères.");
-    const payload=smsMode
-      ?{phone:data.phone,fullName:data.fullName,password:data.password}
-      :{email:data.email,phone:data.phone,fullName:data.fullName,password:data.password};
-    let result;
-    try{
-      result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
-    }catch(error){
-      const message=error instanceof Error?error.message:"";
-      const mailSendFailure=!smsMode&&(/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message)||/impossible de créer ce compte avec cette adresse e-mail|adresse e-mail.*déjà utilisée|email.*already exists|email.*already registered/i.test(message));
-      if(!mailSendFailure)throw error;
-      // Le serveur peut avoir créé le compte avant l'échec du fournisseur e-mail.
-      // On conserve l'adresse et on dirige vers la vérification/renvoi sans recréer le compte.
-      customerApiProfile.textContent="Compte créé : "+data.fullName+" · "+data.email+" · En attente de vérification.";
-      document.getElementById("customer-api-password").value="";
-      const gate=document.getElementById("customer-auth-gate");
-      gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre compte est créé. Le premier envoi du code a échoué. Utilisez « Renvoyer le code » pour réessayer à "+data.email+".";
-      document.getElementById("gate-code").value="";
-      customerApiStatus.textContent="Compte créé, mais le code n’a pas pu être envoyé. Ne recommencez pas l’inscription : appuyez sur « Renvoyer le code » ou contactez l’assistance si le problème persiste.";
-      document.getElementById("gate-code").focus();
-      return;
-    }
-    customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+(smsMode?data.phone:data.email)+" · En attente de vérification.";
+    if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
+    if(!data.email||!data.birthPlace||!data.gender||!data.country||!data.city)throw new Error("Complétez l’e-mail, le lieu de naissance, le genre, le pays et la ville.");
+    const payload={email:data.email,phone:data.phone,fullName:data.fullName,password:data.password,birthDate:data.birthDate,birthPlace:data.birthPlace,gender:data.gender,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood};
+    const result=await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify(payload)});
     document.getElementById("customer-api-password").value="";
-    customerApiStatus.textContent=smsMode
-      ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."
-      :"Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre adresse.";
+    customerApiProfile.textContent="Demande d’inscription traitée.";
+    customerApiStatus.textContent=result.message||"Si cette adresse peut recevoir un code, les instructions nécessaires seront envoyées. Si vous avez déjà un compte, utilisez « Se connecter ».";
     if(!smsMode){
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Saisissez le code à 6 chiffres envoyé à "+data.email+".";
+      document.getElementById("customer-auth-title").textContent="Vérification de votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Si cette adresse correspond à une inscription en attente, vous pouvez saisir le code reçu ou demander un nouvel envoi. Si vous avez déjà un compte, choisissez « Se connecter ».";
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
     }
@@ -2088,7 +2068,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     }else{
       if(!data.email)throw new Error("Saisissez l’adresse e-mail utilisée lors de l’inscription.");
       await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
-      customerApiStatus.textContent="Si un compte est en attente pour cette adresse, un nouveau code a été envoyé. Vérifiez votre boîte e-mail.";
+      customerApiStatus.textContent="Si un compte est en attente pour cette adresse, un nouvel envoi a été demandé. Vérifiez votre boîte e-mail et réessayez plus tard si nécessaire.";
     }
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
@@ -2119,7 +2099,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }));
 
   function copyGateRegistrationFields(){
-    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",email:"email",phone:"phone",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
+    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",birthplace:"birthplace",email:"email",phone:"phone",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
     Object.entries(mappings).forEach(([target,source])=>{
       const from=document.getElementById("gate-"+source),to=document.getElementById("profile-"+target);
       if(from&&to)to.value=from.value.trim();
@@ -2223,8 +2203,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     }
     const password=document.getElementById("gate-password").value;
     const confirmation=document.getElementById("gate-confirm-password").value;
-    if(password.length<7){
-      status.textContent="Le mot de passe doit contenir au moins 7 caractères.";
+    if(password.length<12){
+      status.textContent="Le mot de passe doit contenir au moins 12 caractères."; 
       document.getElementById("gate-password").focus();
       return;
     }
@@ -2252,6 +2232,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   document.getElementById("gate-resend").addEventListener("click",()=>{
     document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
     document.getElementById("customer-api-resend").click();
+  });
+  document.getElementById("gate-return-login").addEventListener("click",()=>{
+    document.getElementById("gate-login-email").value=document.getElementById("gate-email").value.trim();
+    document.getElementById("customer-auth-gate").classList.remove("verification-step");
+    setGateMode("login");
   });
   document.getElementById("gate-login").addEventListener("click",()=>{
     document.getElementById("profile-email").value=document.getElementById("gate-login-email").value.trim();

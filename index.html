@@ -2025,36 +2025,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
     if(!data.email||!data.birthPlace||!data.gender||!data.country||!data.city)throw new Error("Complétez l’e-mail, le lieu de naissance, le genre, le pays et la ville.");
     const payload={email:data.email,phone:data.phone,fullName:data.fullName,password:data.password,birthDate:data.birthDate,birthPlace:data.birthPlace,gender:data.gender,country:data.country,city:data.city,district:data.district,neighborhood:data.neighborhood};
-    let result;
-    try{
-      result=await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify(payload)});
-    }catch(error){
-      const message=error instanceof Error?error.message:"";
-      const mailSendFailure=!smsMode&&(/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message)||/impossible de créer ce compte avec cette adresse e-mail|adresse e-mail.*déjà utilisée|email.*already exists|email.*already registered/i.test(message));
-      if(!mailSendFailure)throw error;
-      // Le serveur peut avoir créé le compte avant l'échec du fournisseur e-mail.
-      // On conserve l'adresse et on dirige vers la vérification/renvoi sans recréer le compte.
-      customerApiProfile.textContent="Compte créé : "+data.fullName+" · "+data.email+" · En attente de vérification.";
-      document.getElementById("customer-api-password").value="";
-      const gate=document.getElementById("customer-auth-gate");
-      gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre compte est créé. Le premier envoi du code a échoué. Utilisez « Renvoyer le code » pour réessayer à "+data.email+".";
-      document.getElementById("gate-code").value="";
-      customerApiStatus.textContent="Compte créé, mais le code n’a pas pu être envoyé. Ne recommencez pas l’inscription : appuyez sur « Renvoyer le code » ou contactez l’assistance si le problème persiste.";
-      document.getElementById("gate-code").focus();
-      return;
-    }
-    customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+(smsMode?data.phone:data.email)+" · En attente de vérification.";
+    const result=await customerApiRequest("/customers/register",{method:"POST",body:JSON.stringify(payload)});
     document.getElementById("customer-api-password").value="";
-    customerApiStatus.textContent=smsMode
-      ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."
-      :"Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre adresse.";
+    customerApiProfile.textContent="Demande d’inscription traitée.";
+    customerApiStatus.textContent=result.message||"Si cette adresse peut recevoir un code, les instructions nécessaires seront envoyées. Si vous avez déjà un compte, utilisez « Se connecter ».";
     if(!smsMode){
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Saisissez le code à 6 chiffres envoyé à "+data.email+".";
+      document.getElementById("customer-auth-title").textContent="Vérification de votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Si cette adresse correspond à une inscription en attente, vous pouvez saisir le code reçu ou demander un nouvel envoi. Si vous avez déjà un compte, choisissez « Se connecter ».";
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
     }

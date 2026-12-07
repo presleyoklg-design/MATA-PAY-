@@ -139,6 +139,24 @@
 
     .topbar h2 {
       font-size: 18px;
+      flex: 1;
+    }
+
+    .demo-mode-button {
+      border: 1px solid var(--gold);
+      background: var(--gold-light);
+      color: var(--green);
+      border-radius: 20px;
+      padding: 8px 12px;
+      margin-right: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      white-space: nowrap;
+    }
+
+    .demo-mode-button:hover {
+      background: var(--gold);
     }
 
     .user {
@@ -844,6 +862,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   <main class="main">
     <header class="topbar">
       <h2 id="page-title">Tableau de bord</h2>
+      <button class="demo-mode-button" type="button" id="demo-mode-button" aria-label="Accéder au mode démonstration">MODE DÉMO</button>
       <button class="topbar-profile-button" type="button" data-profile-view="true" aria-label="Afficher la photo de profil" title="Afficher la photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span></button>
       <div class="user settings-corner">
         <button class="settings-icon-button" type="button" data-page="account" aria-label="Paramètres" title="Paramètres">
@@ -1356,6 +1375,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   }
   document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.go)));
+  document.getElementById("demo-mode-button").addEventListener("click",()=>navigate("dashboard"));
 
   // Préférences locales de l'application.
   const SETTINGS_KEY="matapay-app-settings-v1";

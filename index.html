@@ -1829,12 +1829,30 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   const STORAGE_KEY="matapay-demo-v1";
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn("Sauvegarde locale indisponible :",error);alert("La sauvegarde locale n'est pas disponible sur cet appareil.");}}
   function loadState(){
-    // Nettoyage des anciennes données de démonstration : aucune opération fictive n'est reprise.
-    state.operations=[];
-    state.dailyChecks=[];
-    state.withdrawalRequests=[];
-    state.balance=0;
-    try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn("Nettoyage local indisponible :",error);}
+    // Mode démonstration local : restaurer uniquement les données simulées de cet appareil.
+    // Aucune opération n'est envoyée au backend et aucun fonds réel n'est manipulé.
+    try{
+      const saved=localStorage.getItem(STORAGE_KEY);
+      if(!saved)return;
+      const parsed=JSON.parse(saved);
+      if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return;
+      state.operations=Array.isArray(parsed.operations)?parsed.operations.filter(item=>
+        item&&typeof item==="object"&&Number.isFinite(Number(item.amount))&&Number(item.amount)>0
+      ):[];
+      state.dailyChecks=Array.isArray(parsed.dailyChecks)?parsed.dailyChecks.filter(item=>
+        item&&typeof item==="object"&&typeof item.dayKey==="string"
+      ):[];
+      state.withdrawalRequests=Array.isArray(parsed.withdrawalRequests)?parsed.withdrawalRequests.filter(item=>
+        item&&typeof item==="object"&&typeof item.monthKey==="string"
+      ):[];
+      state.balance=state.operations.reduce((total,item)=>total+Number(item.amount),0);
+    }catch(error){
+      console.warn("Données de démonstration locales illisibles ; démarrage avec un espace vide.",error);
+      state.operations=[];
+      state.dailyChecks=[];
+      state.withdrawalRequests=[];
+      state.balance=0;
+    }
   }
   loadState();updateDepositRule();updateInterface();refreshSavingsTracking();renderMobikisiCalendar();showMobikisiCalendarDetail(selectedMobikisiDate);
 

@@ -1113,7 +1113,15 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
               <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required readonly></div>
               <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required readonly></div>
               <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required disabled><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-              <div class="field"><label for="profile-birthdate">Date de naissance</label><input id="profile-birthdate" type="date" readonly></div>
+              <div class="field">
+                <label>Date de naissance</label>
+                <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+                  <select id="profile-birth-day" aria-label="Jour de naissance"><option value="">Jour</option></select>
+                  <select id="profile-birth-month" aria-label="Mois de naissance"><option value="">Mois</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select>
+                  <select id="profile-birth-year" aria-label="Année de naissance"><option value="">Année</option></select>
+                </div>
+                <input id="profile-birthdate" type="hidden" value="">
+              </div>
             </div>
           </div>
           <div class="account-form-section">
@@ -1394,6 +1402,24 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   // PROFIL DE DEMONSTRATION — stockage local uniquement
   const PROFILE_DATA_KEY="matapay-profile-data-v1";
   const profileFields=["surname","firstnames","gender","birthdate","email","phone","country","city","district","neighborhood"];
+  const birthDay=document.getElementById("profile-birth-day");
+  const birthMonth=document.getElementById("profile-birth-month");
+  const birthYear=document.getElementById("profile-birth-year");
+  const birthDateValue=document.getElementById("profile-birthdate");
+  if(birthDay&&birthMonth&&birthYear&&birthDateValue){
+    for(let day=1;day<=31;day++){const option=document.createElement("option");option.value=String(day).padStart(2,"0");option.textContent=String(day);birthDay.appendChild(option);}
+    const currentYear=new Date().getFullYear();
+    for(let year=currentYear;year>=1900;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);birthYear.appendChild(option);}
+    const syncBirthDate=()=>{
+      const day=Number(birthDay.value),month=Number(birthMonth.value),year=Number(birthYear.value);
+      if(!day||!month||!year){birthDateValue.value="";return;}
+      const date=new Date(year,month-1,day);
+      if(date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day){birthDateValue.value="";return;}
+      birthDateValue.value=year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+    };
+    [birthDay,birthMonth,birthYear].forEach(select=>select.addEventListener("change",syncBirthDate));
+    birthDateValue.dataset.sync="ready";
+  }
   function loadProfileData(){
     try{
       const saved=JSON.parse(localStorage.getItem(PROFILE_DATA_KEY)||"{}");
@@ -1404,6 +1430,10 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
         saved.firstnames=parts.join(" ");
       }
       profileFields.forEach(key=>{const field=document.getElementById("profile-"+key);if(field&&typeof saved[key]==="string")field.value=saved[key];});
+      if(typeof saved.birthdate==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(saved.birthdate)){
+        const [year,month,day]=saved.birthdate.split("-");
+        if(birthYear&&birthMonth&&birthDay){birthYear.value=year;birthMonth.value=month;birthDay.value=day;}
+      }
     }catch(error){console.warn("Profil local indisponible :",error);}
   }
   loadProfileData();

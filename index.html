@@ -953,7 +953,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
             <input id="gate-birthdate" type="hidden" value="">
           </div>
           <div class="field"><label for="gate-gender">Type de profil</label><select id="gate-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-          <div class="field full"><label for="gate-birthplace">Lieu de naissance</label><input id="gate-birthplace" type="text" minlength="2" autocomplete="off" placeholder="Ville ou localité de naissance" required></div>
         </div>
       </section>
       <section class="account-form-section">
@@ -1307,7 +1306,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
                 </div>
                 <input id="profile-birthdate" type="hidden" value="">
               </div>
-              <div class="field"><label for="profile-birthplace">Lieu de naissance</label><input id="profile-birthplace" type="text" placeholder="Ville de naissance" required></div>
             </div>
           </div>
           <div class="account-form-section">
@@ -1599,7 +1597,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
 
   // PROFIL DE DEMONSTRATION — stockage local uniquement
   const PROFILE_DATA_KEY="matapay-profile-data-v1";
-  const profileFields=["surname","firstnames","gender","birthdate","birthplace","email","phone","country","city","district","neighborhood"];
+  const profileFields=["surname","firstnames","gender","birthdate","email","phone","country","city","district","neighborhood"];
   const birthDay=document.getElementById("profile-birth-day");
   const birthMonth=document.getElementById("profile-birth-month");
   const birthYear=document.getElementById("profile-birth-year");
@@ -2012,7 +2010,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       fullName:[document.getElementById("profile-surname").value.trim(),document.getElementById("profile-firstnames").value.trim()].filter(Boolean).join(" "),
       phone,
       birthDate:document.getElementById("profile-birthdate").value,
-      birthPlace:document.getElementById("profile-birthplace").value.trim(),
       gender:document.getElementById("profile-gender").value,
       country:document.getElementById("profile-country").value.trim(),
       city:locationFieldValue("profile-city"),
@@ -2026,7 +2023,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const fields={
       surname,firstnames:parts.join(" "),email:profile.email||"",phone:profile.phone||"",
       birthdate:profile.birthDate?String(profile.birthDate).slice(0,10):"",
-      birthplace:profile.birthPlace||"",gender:profile.gender||"",country:profile.country||"",
+      gender:profile.gender||"",country:profile.country||"",
       city:profile.city||"",district:profile.district||"",neighborhood:profile.neighborhood||""
     };
     Object.entries(fields).forEach(([key,value])=>{
@@ -2088,7 +2085,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const payload={
       ...(smsMode?{phone:data.phone}:{email:data.email,phone:data.phone}),
       fullName:data.fullName,password:data.password,
-      birthDate:data.birthDate,birthPlace:data.birthPlace,
+      birthDate:data.birthDate,
       gender:data.gender,country:data.country,city:data.city,
       district:data.district,neighborhood:data.neighborhood
     };
@@ -2385,7 +2382,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   connectNeighborhoodField("profile-district","profile-neighborhood");
   ["gate","profile"].forEach(prefix=>["city","district","neighborhood"].forEach(key=>connectOtherDetail(prefix+"-"+key,prefix+"-"+key+"-other")));
   function copyGateRegistrationFields(){
-    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",birthplace:"birthplace",email:"email",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
+    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",email:"email",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
     Object.entries(mappings).forEach(([target,source])=>{
       const from=document.getElementById("gate-"+source),to=document.getElementById("profile-"+target);
       if(from&&to){

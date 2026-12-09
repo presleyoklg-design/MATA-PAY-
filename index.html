@@ -2178,10 +2178,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     for(let year=currentYear;year>=1900;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);gateBirthYear.appendChild(option);}
     const syncGateBirthDate=()=>{
       const day=Number(gateBirthDay.value),month=Number(gateBirthMonth.value),year=Number(gateBirthYear.value);
-      if(!day||!month||!year){gateBirthDate.value="";return;}
+      if(!day||!month||!year){gateBirthDate.value="";gateBirthDay.setCustomValidity("");return;}
       const date=new Date(year,month-1,day);
-      gateBirthDate.value=date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day
-        ?year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0"):"";
+      const valid=date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day;
+      gateBirthDate.value=valid?year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0"):"";
+      gateBirthDay.setCustomValidity(valid?"":"Choisissez une date de naissance valide.");
     };
     [gateBirthDay,gateBirthMonth,gateBirthYear].forEach(select=>select.addEventListener("change",syncGateBirthDate));
   }

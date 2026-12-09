@@ -939,7 +939,15 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <div class="form-grid">
           <div class="field"><label for="gate-surname">Nom (s)</label><input id="gate-surname" type="text" autocomplete="family-name" placeholder="Ex. OKOULONGUIA-MAN" required></div>
           <div class="field"><label for="gate-firstnames">Prénom (s)</label><input id="gate-firstnames" type="text" autocomplete="given-name" placeholder="Ex. Presley Dielphy De Pathéo" required></div>
-          <div class="field"><label for="gate-birthdate">Date de naissance</label><input id="gate-birthdate" type="date" autocomplete="bday" required></div>
+          <div class="field full">
+            <label>Date de naissance</label>
+            <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <select id="gate-birth-day" aria-label="Jour de naissance" required><option value="">Jour</option></select>
+              <select id="gate-birth-month" aria-label="Mois de naissance" required><option value="">Mois</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select>
+              <select id="gate-birth-year" aria-label="Année de naissance" required><option value="">Année</option></select>
+            </div>
+            <input id="gate-birthdate" type="hidden" value="">
+          </div>
           <div class="field"><label for="gate-gender">Type de profil</label><select id="gate-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
         </div>
       </section>
@@ -2159,6 +2167,24 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     customerApiStatus.textContent="Session fermée.";deactivateCustomerApp();
   }));
 
+  // Date de naissance du formulaire initial : choix séparé du jour, du mois et de l'année.
+  const gateBirthDay=document.getElementById("gate-birth-day");
+  const gateBirthMonth=document.getElementById("gate-birth-month");
+  const gateBirthYear=document.getElementById("gate-birth-year");
+  const gateBirthDate=document.getElementById("gate-birthdate");
+  if(gateBirthDay&&gateBirthMonth&&gateBirthYear&&gateBirthDate){
+    for(let day=1;day<=31;day++){const option=document.createElement("option");option.value=String(day).padStart(2,"0");option.textContent=String(day);gateBirthDay.appendChild(option);}
+    const currentYear=new Date().getFullYear();
+    for(let year=currentYear;year>=1900;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);gateBirthYear.appendChild(option);}
+    const syncGateBirthDate=()=>{
+      const day=Number(gateBirthDay.value),month=Number(gateBirthMonth.value),year=Number(gateBirthYear.value);
+      if(!day||!month||!year){gateBirthDate.value="";return;}
+      const date=new Date(year,month-1,day);
+      gateBirthDate.value=date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day
+        ?year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0"):"";
+    };
+    [gateBirthDay,gateBirthMonth,gateBirthYear].forEach(select=>select.addEventListener("change",syncGateBirthDate));
+  }
   function copyGateRegistrationFields(){
     const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",email:"email",phone:"phone",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
     Object.entries(mappings).forEach(([target,source])=>{

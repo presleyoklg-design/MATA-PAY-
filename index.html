@@ -2193,7 +2193,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   function setupPhoneField(prefix){
     const code=document.getElementById(prefix+"-phone-code"),local=document.getElementById(prefix+"-phone-local"),full=document.getElementById(prefix+"-phone");
     if(!code||!local||!full)return null;
-    const sync=()=>{const digits=local.value.replace(/[^0-9]/g,"").replace(/^0+(?=\\d)/,"");full.value=digits?code.value+digits:"";};
+    const sync=()=>{const digits=local.value.replace(/[^0-9]/g,"").replace(/^0+/,"");full.value=digits?code.value+digits:"";};
     code.addEventListener("change",sync);local.addEventListener("input",sync);sync();
     return {code,local,sync};
   }

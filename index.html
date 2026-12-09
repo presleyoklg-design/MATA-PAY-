@@ -979,12 +979,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         </div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
-      <div class="customer-auth-verification">
-        <label for="gate-code">Code reçu par e-mail</label>
-        <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
-        <button type="button" id="gate-verify">Confirmer mon e-mail</button>
-        <button type="button" id="gate-resend">Renvoyer le code</button>
-      </div>
       <div id="gate-photo-step" class="gate-photo-step" hidden>
         <div class="gate-photo-symbol" aria-hidden="true">◎</div>
         <h2>Ajoutez votre photo de profil</h2>
@@ -996,6 +990,12 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
       </div>
       <p class="customer-auth-note">La confirmation de l'adresse e-mail est nécessaire avant la connexion. La création de compte est réservée aux personnes majeures.</p>
+    </div>
+    <div class="customer-auth-verification">
+      <label for="gate-code">Code reçu par e-mail</label>
+      <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
+      <button type="button" id="gate-verify">Confirmer mon e-mail</button>
+      <button type="button" id="gate-resend">Renvoyer le code</button>
     </div>
     <div id="gate-login-fields" hidden>
       <label for="gate-login-email">Adresse e-mail</label>

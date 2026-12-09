@@ -2395,7 +2395,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       }
     });
     if(gatePhone&&profilePhone){profilePhone.code.value=gatePhone.code.value;profilePhone.local.value=gatePhone.local.value;profilePhone.sync();}
-    document.getElementById("customer-api-password").value=document.getElementById("gate-password").value;
+    const gatePassword=document.getElementById("gate-password").value;
+    const gatePasswordConfirmation=document.getElementById("gate-confirm-password").value;
+    document.getElementById("customer-api-password").value=gatePassword;
+    document.getElementById("customer-api-password-confirm").value=gatePasswordConfirmation;
     document.getElementById("customer-verification-method").value="email";
   }
   const GATE_PROFILE_PHOTO_KEY="matapay-profile-photo-v1";

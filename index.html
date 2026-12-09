@@ -2110,7 +2110,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       document.getElementById("gate-code").focus();
       return;
     }
-    customerApiProfile.textContent="Compte créé : "+result.customer.fullName+" · "+(smsMode?data.phone:data.email)+" · En attente de vérification.";
+    customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent=smsMode
       ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."

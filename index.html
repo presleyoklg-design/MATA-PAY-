@@ -1048,8 +1048,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <button class="customer-auth-primary" type="button" id="gate-login">Se connecter</button>
     </div>
     <p class="customer-auth-status" id="gate-status" role="status" aria-live="polite">Vos informations restent privées. Connectez-vous pour accéder aux services.</p>
-    <button class="customer-demo-entry" type="button" id="gate-demo">Explorer MATA-PAY en mode démo</button>
-    <p class="customer-demo-note">Accès immédiat, sans inscription. Toutes les opérations sont fictives et restent sur cet appareil.</p>
   </div>
 </section>
 
@@ -2515,7 +2513,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(status)status.textContent="Mode démo actif : vous explorez les fonctionnalités avec des données fictives. Aucune opération réelle n'est effectuée.";
     navigate("dashboard");
   }
-  document.getElementById("gate-demo").addEventListener("click",activateDemoApp);
+  // L’entrée Démo est volontairement absente de la version publique.
   function activateCustomerApp(){
     document.body.classList.add("customer-authenticated");
     renderAppIcons();

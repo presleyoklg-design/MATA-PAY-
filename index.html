@@ -964,9 +964,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         flex-basis: 88px !important;
       }
     }
-    /* La démonstration reste masquée sur le site public. */
-    #gate-demo,
-    .customer-demo-note{display:none!important}
   </style>
 
 </head>
@@ -1116,10 +1113,10 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
           <div class="reference-slideshow matapay-slideshow" id="matapay-home-slideshow" role="group" aria-roledescription="diaporama" aria-label="Diaporama de présentation MATA-PAY" tabindex="0">
             <div class="reference-slides">
               <figure class="reference-slide is-active" aria-hidden="false">
-                <img src="assets/images/matapay-point-depart-pret.jpg" alt="Un homme et une femme portant des gilets jaunes" loading="lazy">
+                <img src="assets/images/matapay-point-depart-pret.jpg" alt="Un homme et une femme portant des gilets jaunes" loading="eager" decoding="async">
               </figure>
               <figure class="reference-slide" aria-hidden="true" inert>
-                <img src="assets/images/matapay-point-depart-pret(1).jpg" alt="Un homme sur une ligne de course" loading="lazy">
+                <img src="assets/images/matapay-point-depart-pret(1).jpg" alt="Un homme sur une ligne de course" loading="eager" decoding="async">
               </figure>
             </div>
           </div>
@@ -2113,6 +2110,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   updateVerificationMode();
 
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    // La porte d’inscription publique est la source de vérité : recopier les deux
+    // champs immédiatement avant la validation API évite toute désynchronisation
+    // entre les champs visibles et les champs techniques cachés.
+    const gate=document.getElementById("customer-auth-gate");
+    const gateRegistrationFields=document.getElementById("gate-register-fields");
+    if(gate&&gateRegistrationFields&&!gate.classList.contains("photo-step")&&!gate.classList.contains("verification-step")&&!gateRegistrationFields.hidden){
+      document.getElementById("customer-api-password").value=document.getElementById("gate-password").value;
+      document.getElementById("customer-api-password-confirm").value=document.getElementById("gate-confirm-password").value;
+    }
     const data=customerApiFields();
     const smsMode=verificationMethod.value==="sms";
     if(!data.fullName||!data.phone||!data.birthDate)throw new Error("Complétez votre nom, votre téléphone et votre date de naissance.");
@@ -2614,7 +2620,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const slides = Array.from(slideshow.querySelectorAll(".reference-slide"));
     if (slides.length < 2) return;
     let current = 0, timer = null, startX = 0, startY = 0, pointerActive = false;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function showSlide(index) {
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
@@ -2628,7 +2633,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     function stopAuto() { if (timer) window.clearInterval(timer); timer = null; }
     function startAuto() {
       stopAuto();
-      if (!reducedMotion && !document.hidden) timer = window.setInterval(() => showSlide(current + 1), 15000);
+      if (!document.hidden) timer = window.setInterval(() => showSlide(current + 1), 7000);
     }
     slideshow.addEventListener("pointerdown", event => {
       if (event.pointerType === "mouse") return;
@@ -2658,10 +2663,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       if (event.key === "ArrowRight") { event.preventDefault(); showSlide(current + 1); startAuto(); }
       if (event.key === "ArrowLeft") { event.preventDefault(); showSlide(current - 1); startAuto(); }
     });
-    slideshow.addEventListener("mouseenter", stopAuto);
-    slideshow.addEventListener("mouseleave", startAuto);
-    slideshow.addEventListener("focusin", stopAuto);
-    slideshow.addEventListener("focusout", event => { if (!slideshow.contains(event.relatedTarget)) startAuto(); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopAuto(); else startAuto(); });
     showSlide(0); startAuto();
   });

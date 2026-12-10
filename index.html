@@ -139,24 +139,6 @@
 
     .topbar h2 {
       font-size: 18px;
-      flex: 1;
-    }
-
-    .demo-mode-button {
-      border: 1px solid var(--gold);
-      background: var(--gold-light);
-      color: var(--green);
-      border-radius: 20px;
-      padding: 8px 12px;
-      margin-right: 12px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .4px;
-      white-space: nowrap;
-    }
-
-    .demo-mode-button:hover {
-      background: var(--gold);
     }
 
     .user {
@@ -527,12 +509,11 @@
 .mobikisi-card-empty h2{margin:0 0 10px;color:#183B2A;font-size:1.25rem}
 .mobikisi-card-empty p{margin:0;color:#64736A;line-height:1.6}
 
-/* MON COMPTE — affichage des seules informations personnelles en lecture seule */
-#my-account .account-cover-card,#my-account .account-tabs,#my-account .account-content-grid,#my-account #customer-account-api-card{display:none!important}
+/* MON COMPTE — inscription et accès au compte client */
+#my-account .account-cover-card,#my-account .account-tabs,#my-account .account-content-grid{display:none!important}
 #my-account .account-profile-information{max-width:900px;margin:8px auto 24px;padding:clamp(20px,4vw,32px)}
 #my-account .account-section-heading{margin-bottom:26px}
-#my-account .account-profile-information .field input[readonly],#my-account .account-profile-information .field select:disabled{background:#F5F8F5;border:1px solid #E1E9E2;color:#263B2E;box-shadow:none;opacity:1;cursor:default}
-#my-account .account-profile-information .field input[readonly]:focus{outline:none;box-shadow:none}
+
 #my-account .account-profile-information .account-private-note{margin-top:22px;padding:14px 16px;background:#F5F8F5;border-radius:12px}
 
 /* MATA-PAY CLIENT — REFONTE VISUELLE */
@@ -783,21 +764,113 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 @media(max-width:480px){.account-cover-art{height:125px}.account-profile-row{gap:10px;min-height:94px;padding:0 12px}.account-profile-row .profile-photo-panel{flex-basis:86px;margin-top:-43px}.account-profile-row .profile-avatar-centered{width:86px;height:86px;border-width:4px}.account-identity h1{font-size:17px}.account-identity p{font-size:10px}.account-type-pill{font-size:9px;padding:4px 8px}.account-cover-footer{font-size:10px}.account-cover-footer .btn{padding:8px 10px;font-size:10px}.account-details{grid-template-columns:1fr}.account-tabs span{font-size:11px;padding:13px 2px}}
 @media(max-width:360px){.mobile-nav button{font-size:8px}.mobile-nav button>span:first-child{width:19px;height:19px}}
 
-  </style>
+  
+    body:not(.customer-authenticated) .app{display:none!important}
+    .customer-auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:#f3f7f4;color:#183d2e;font-family:inherit}
+    body.customer-authenticated #customer-auth-gate{display:none}
+    .customer-auth-card{width:min(100%,470px);background:#fff;border:1px solid #e1e9e3;border-radius:24px;padding:36px 28px 28px;box-shadow:0 16px 45px rgba(18,75,53,.09)}
+    .customer-auth-brand{display:flex;align-items:center;gap:14px;font-weight:900;letter-spacing:.06em;color:#124b35;font-size:21px}.customer-auth-logo{display:block;width:64px;height:64px;flex:0 0 64px;object-fit:contain;border-radius:12px;transform:translateY(10px)}.customer-auth-brand-copy{min-width:0}.customer-auth-brand-copy span{display:block;font-size:10px;letter-spacing:.14em;color:#8b9b90;margin-top:4px}@media(max-width:480px){.customer-auth-card{padding:30px 18px 21px}.customer-auth-logo{width:54px;height:54px;flex-basis:54px}.customer-auth-brand{gap:11px;font-size:19px}}
+    .customer-auth-heading{margin:28px 0 20px}.customer-auth-heading h1{font-size:25px;line-height:1.2;margin:0 0 8px}.customer-auth-heading p{margin:0;color:#718078;line-height:1.55}
+    .customer-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#f1f5f2;border-radius:14px;margin-bottom:20px}.customer-auth-tabs button{border:0;border-radius:10px;padding:12px 8px;background:transparent;color:#587064;font-weight:700}.customer-auth-tabs button.active{background:#fff;color:#124b35;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .customer-auth-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px;color:#344f42}.customer-auth-card input{width:100%;min-height:50px;border:1px solid #dce5df;border-radius:12px;padding:12px 14px;background:#fff;color:#203a2d;font:inherit;box-sizing:border-box}.customer-auth-card input:focus{outline:2px solid #c6dfd0;border-color:#438264}
+    .customer-auth-primary{width:100%;border:0;border-radius:12px;padding:15px;background:#124b35;color:#fff;font-weight:800;font-size:15px;margin-top:20px}
+    .customer-demo-entry{width:100%;border:1px solid #d9ad45;border-radius:12px;padding:14px;background:#fff;color:#124b35;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer}
+    .customer-demo-note{font-size:11px;line-height:1.5;color:#718078;text-align:center;margin:7px 0 0}
+    .demo-mode-label{display:none!important}
+    body.demo-mode-active .demo-mode-label{display:block!important;color:#d9ad45;font-size:10px;letter-spacing:.08em;margin-top:5px}
+    body.demo-mode-active #customer-account-api-card{display:none!important}
+     .gate-photo-step{border-top:1px solid #edf1ee;margin-top:22px;padding-top:22px;text-align:center}
+     .gate-photo-step h2{font-size:20px;margin:8px 0;color:#183d2e}
+     .gate-photo-step>p{font-size:13px;line-height:1.55;color:#718078;margin:8px 0 14px}
+     .gate-photo-symbol{font-size:30px;color:#D9AD45}
+     .gate-photo-preview{width:112px;height:112px;border-radius:50%;margin:18px auto 8px;border:4px solid #EAD9A8;background:#F4F7F3;color:#124B35;display:grid;place-items:center;font-size:34px;font-weight:800;overflow:hidden}
+     .gate-photo-preview img{width:100%;height:100%;object-fit:cover}
+     .gate-photo-step button:disabled{opacity:.45;cursor:not-allowed}
+     .customer-auth-gate.photo-step .customer-auth-tabs,.customer-auth-gate.photo-step #gate-register-fields,.customer-auth-gate.photo-step .customer-auth-verification,.customer-auth-gate.photo-step #gate-login-fields{display:none!important}
+     .customer-auth-gate.photo-step #gate-photo-step{display:block!important}
+     body.dark-mode .gate-photo-step{border-color:#2a3b31}
+     body.dark-mode .gate-photo-step h2{color:#e5eee8}
+.customer-auth-verification{display:none;border-top:1px solid #edf1ee;margin-top:22px;padding-top:8px}.customer-auth-gate.verification-step .customer-auth-tabs,.customer-auth-gate.verification-step #gate-register-fields{display:none!important}.customer-auth-gate.verification-step .customer-auth-verification{display:block}.customer-auth-gate.verification-step #gate-login-fields{display:none!important}.customer-auth-verification button{border:1px solid #dce7df;border-radius:10px;padding:11px 13px;margin:10px 8px 0 0;background:#f7faf8;color:#124b35;font-weight:700}.customer-auth-note,.customer-auth-status{font-size:12px;line-height:1.55;color:#748279;margin:16px 0 0}.customer-auth-status{padding:12px;background:#f4f8f5;border-radius:10px;color:#365c47}
+    .phone-input-group{display:flex;gap:6px;width:100%;align-items:stretch}
+    .phone-input-group select{flex:0 0 88px;width:88px;max-width:40%;padding:0 4px;font-size:12px;border:1px solid #dce7df;border-radius:10px;background:#fff;color:#183b2a}
+    .phone-input-group input{flex:1;min-width:0}
+    body.dark-mode .phone-input-group select{background:#17251d;color:#e5eee8;border-color:#35483c}
+    @media(max-width:480px){.customer-auth-card{padding:30px 18px 22px;border-radius:18px}.customer-auth-heading h1{font-size:23px}}
+
+  
+/* MATA-PAY CLIENT — mode sombre cohérent avec MATA-PAY ADMIN */
+body.dark-mode{color-scheme:dark;--bg:#0b1511;--white:#14221b;--text:#e5eee8;--muted:#a2b3a8;--border:#2a3b31;--green-light:#1d3528;--gold-light:#382f1d;--shadow:0 8px 26px rgba(0,0,0,.28);background:#0b1511!important;color:#e5eee8!important}
+body.dark-mode .main,body.dark-mode .content,body.dark-mode .page,body.dark-mode .page.active{background:#0b1511;color:#e5eee8}
+body.dark-mode .topbar,body.dark-mode .card,body.dark-mode .settings-group,body.dark-mode .settings-row,body.dark-mode .account-about-card,body.dark-mode .account-profile-information,body.dark-mode .account-cover,body.dark-mode .history-card,body.dark-mode .operation-card,body.dark-mode .form-card,body.dark-mode .savings-card,body.dark-mode .mobikisi-card,body.dark-mode .credit-card,body.dark-mode .stat-card{background:#14221b!important;color:#e5eee8!important;border-color:#2a3b31!important;box-shadow:0 5px 20px rgba(0,0,0,.18)}
+body.dark-mode .topbar{border-bottom:1px solid #2a3b31}
+body.dark-mode h1,body.dark-mode h2,body.dark-mode h3,body.dark-mode h4,body.dark-mode strong,body.dark-mode .section-title,body.dark-mode .account-section-heading h2,body.dark-mode .account-form-section h3,body.dark-mode .settings-row-copy strong,body.dark-mode .settings-group>h2,body.dark-mode .page-title{color:#e5eee8!important}
+body.dark-mode p,body.dark-mode small,body.dark-mode label,body.dark-mode .muted,body.dark-mode .account-section-heading p,body.dark-mode .settings-row-copy small,body.dark-mode .note,body.dark-mode .stat-note,body.dark-mode .account-intro{color:#a2b3a8}
+body.dark-mode input,body.dark-mode select,body.dark-mode textarea,body.dark-mode .field input,body.dark-mode .field select,body.dark-mode .field textarea{background:#0d1912!important;color:#e5eee8!important;border-color:#34483b!important}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#82968a}
+body.dark-mode .settings-row,body.dark-mode .account-form-section,body.dark-mode .account-tabs,body.dark-mode .account-content-grid,body.dark-mode .history-row,body.dark-mode .operation-row{border-color:#2a3b31!important}
+body.dark-mode .settings-row-value,body.dark-mode .account-section-tag{background:#203b2b;color:#d2e7d8}
+body.dark-mode .btn-light,body.dark-mode .settings-row-button,body.dark-mode .secondary-button{background:#1c3024!important;color:#e5eee8!important;border-color:#34483b!important}
+body.dark-mode .btn-light:hover,body.dark-mode .settings-row-button:hover{background:#25402f!important}
+body.dark-mode .welcome,body.dark-mode .settings-welcome{color:#e5eee8}
+body.dark-mode .welcome p{color:#c0cec4}
+body.dark-mode .customer-auth-gate,body.dark-mode #customer-auth-gate{background:#0b1511!important;color:#e5eee8}
+body.dark-mode .customer-auth-card{background:#14221b!important;color:#e5eee8;border:1px solid #2a3b31;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+body.dark-mode .customer-auth-card h1,body.dark-mode .customer-auth-card label{color:#e5eee8}
+body.dark-mode .customer-auth-card input{background:#0d1912;color:#e5eee8;border-color:#34483b}
+body.dark-mode .customer-auth-tabs{background:#0d1912}
+body.dark-mode .customer-auth-tabs button{color:#b5c5ba}
+body.dark-mode .customer-auth-tabs button.active{background:#203b2b;color:#e5eee8;box-shadow:none}
+body.dark-mode .customer-auth-verification{border-color:#2a3b31}
+body.dark-mode .customer-auth-verification button{background:#1c3024;color:#d7e7dc;border-color:#34483b}
+body.dark-mode .customer-auth-note,body.dark-mode .customer-auth-status{color:#a2b3a8}
+body.dark-mode .customer-auth-status{background:#1c3024}
+body.dark-mode .account-cover-footer{background:#14221b;color:#e5eee8}
+body.dark-mode .account-tabs span{color:#a2b3a8}
+body.dark-mode .account-tabs span.is-active{color:#d9ad45;border-color:#d9ad45}
+body.dark-mode .account-type-pill{background:#203b2b;color:#d2e7d8}
+body.dark-mode .status{color:#a9dfba}
+body.dark-mode .receipt{background:#14221b;color:#e5eee8}
+@media(prefers-reduced-motion:reduce){body.dark-mode *{transition:none!important}}
+
+
+/* Navigation épurée : icônes sans libellés ni halo jaune */
+.mobile-nav .mobile-label{display:none!important}
+.mobile-nav button.active:before{display:none!important}
+.mobile-nav button.active [data-icon],
+.mobile-nav button:focus-visible [data-icon],
+.nav-btn:hover .nav-icon,
+.nav-btn:focus-visible .nav-icon,
+.nav-btn.active .nav-icon{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:inherit!important;
+}
+.mobile-nav button.active{color:var(--green)!important}
+
+
+/* Logo MATA-PAY dans l'en-tête supérieur */
+.topbar{display:flex;align-items:center;gap:14px}
+.topbar-brand-logo{width:44px;height:44px;flex:0 0 44px;display:block;object-fit:contain;border-radius:10px}
+.topbar #page-title{min-width:0;flex:1}
+@media(max-width:480px){
+  .topbar{gap:9px}
+  .topbar-brand-logo{width:38px;height:38px;flex-basis:38px}
+}
+
+</style>
 
   <style id="mata-pay-topbar-centering-fix">
     .topbar {
       display: grid !important;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+      grid-template-columns: auto minmax(0, 1fr) auto auto !important;
       align-items: center;
     }
-    .topbar > #page-title { justify-self: start; min-width: 0; }
-    .topbar > .topbar-profile-button { justify-self: center; }
-    .topbar > .settings-corner {
-      justify-self: end;
-      margin-left: 0;
-      width: auto;
-    }
+    .topbar > .topbar-brand-logo { grid-column: 1; grid-row: 1; visibility: visible !important; opacity: 1 !important; }
+    .topbar > #page-title { grid-column: 2; grid-row: 1; justify-self: start; min-width: 0; }
+    .topbar > .topbar-profile-button { grid-column: 3; grid-row: 1; justify-self: center; }
+    .topbar > .settings-corner { grid-column: 4; grid-row: 1; justify-self: end; margin-left: 0; width: auto; }
+
 
 /* Organisation des informations personnelles dans Mon compte */
 .account-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
@@ -832,79 +905,164 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   </style>
 
 
-  <style id="mata-pay-logo-sans-cadre">
-    /* Logo posé sur l'interface : aucun cadre, fond ajouté ou ombre. */
-    .mata-pay-clean-logo{
-      display:block;
-      width:104px;
-      height:104px;
-      max-width:100%;
-      object-fit:contain;
-      border:0!important;
-      border-radius:0!important;
-      background:transparent!important;
-      box-shadow:none!important;
-      outline:0!important;
-      padding:0!important;
-      mix-blend-mode:normal!important;
+<style id="mata-password-visibility-styles">
+.password-visibility-wrap{position:relative;display:flex;align-items:center;width:100%}
+.password-visibility-wrap input{width:100%;padding-right:3.1rem}
+.password-visibility-toggle{position:absolute;right:.55rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.25rem;height:2.25rem;border:0;border-radius:.6rem;background:transparent;color:#52645b;cursor:pointer}
+.password-visibility-toggle:hover{background:rgba(18,75,53,.08)}
+.password-visibility-toggle:focus-visible{outline:2px solid #D9AD45;outline-offset:2px}
+.password-visibility-toggle svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+  <style id="mata-pay-auth-navigation-visibility">
+    /* La navigation avec icônes est réservée à l’espace client connecté. */
+    body:not(.customer-authenticated) .mobile-nav {
+      display: none !important;
     }
-    .welcome-home{
-      background:#FFFFFF!important;
-      border:0!important;
-      border-radius:0!important;
-      box-shadow:none!important;
-      padding:20px 24px!important;
+    body:not(.customer-authenticated) .main {
+      padding-bottom: 0 !important;
     }
-    .welcome-home-copy{
-      background:#FFFFFF!important;
-      border:0!important;
-      box-shadow:none!important;
+  </style>
+
+  <style id="mata-pay-logo-clean-style">
+    /* Logo visible sans cadre ni fond ajouté par l'interface */
+    .welcome-home-logo { display:block; width:112px; height:112px; object-fit:contain; object-position:left center; border:0; border-radius:0; background:transparent; box-shadow:none; padding:0; margin:0 0 14px; }
+    @media (max-width: 620px) { .welcome-home-logo { width:88px; height:88px; margin-bottom:10px; } }
+    .customer-auth-brand {
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 8px !important;
+      text-align: center !important;
     }
-    .mata-pay-home-logo{margin:0 auto 12px}
-    .mata-pay-register-logo{
-      width:84px;
-      height:84px;
-      margin:0 auto 14px;
+    .customer-auth-brand .customer-auth-logo {
+      width: 104px !important;
+      height: 104px !important;
+      flex: 0 0 104px !important;
+      object-fit: contain !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      transform: none !important;
     }
-    #page-title{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      min-width:0;
+    .customer-auth-brand-copy {
+      text-align: center !important;
     }
-    #page-title:before{
-      content:"";
-      display:inline-block;
-      flex:0 0 38px;
-      width:38px;
-      height:38px;
-      background-color:transparent;
-      background-image:url("./matapay-logo.png");
-      background-position:center;
-      background-repeat:no-repeat;
-      background-size:contain;
-      border:0!important;
-      border-radius:0!important;
-      box-shadow:none!important;
-      padding:0!important;
-      mix-blend-mode:normal!important;
+    .topbar > .topbar-brand-logo {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
     }
-    @media(max-width:620px){
-      .mata-pay-home-logo{width:88px;height:88px}
-      .mata-pay-register-logo{width:72px;height:72px}
-      #page-title:before{flex-basis:30px;width:30px;height:30px}
+    @media (max-width: 480px) {
+      .customer-auth-brand .customer-auth-logo {
+        width: 88px !important;
+        height: 88px !important;
+        flex-basis: 88px !important;
+      }
     }
+    /* La démonstration reste masquée sur le site public. */
+    #gate-demo,
+    .customer-demo-note{display:none!important}
   </style>
 
 </head>
 
 <body>
+<section id="customer-auth-gate" class="customer-auth-gate" aria-labelledby="customer-auth-title">
+  <div class="customer-auth-card">
+    <div class="customer-auth-brand"><img class="customer-auth-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="64" height="64"><div class="customer-auth-brand-copy">MATA-PAY <span>ÉPARGNE &amp; MICROFINANCE</span></div></div>
+    <div class="customer-auth-heading">
+      <h1 id="customer-auth-title">Bienvenue chez MATA-PAY</h1>
+      <p id="customer-auth-subtitle">Créez votre compte pour accéder à votre espace personnel.</p>
+    </div>
+    <div class="customer-auth-tabs" role="group" aria-label="Type d'accès">
+      <button type="button" class="active" id="gate-mode-register">Créer un compte</button>
+      <button type="button" id="gate-mode-login">Se connecter</button>
+    </div>
+    <div id="gate-register-fields">
+      <section class="account-form-section">
+        <h3>Informations personnelles</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-surname">Nom (s)</label><input id="gate-surname" type="text" autocomplete="family-name" placeholder="Ex. OKOULONGUIA-MAN" required></div>
+          <div class="field"><label for="gate-firstnames">Prénom (s)</label><input id="gate-firstnames" type="text" autocomplete="given-name" placeholder="Ex. Presley Dielphy De Pathéo" required></div>
+          <div class="field full">
+            <label>Date de naissance</label>
+            <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <select id="gate-birth-day" aria-label="Jour de naissance" required><option value="">Jour</option></select>
+              <select id="gate-birth-month" aria-label="Mois de naissance" required><option value="">Mois</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select>
+              <select id="gate-birth-year" aria-label="Année de naissance" required><option value="">Année</option></select>
+            </div>
+            <input id="gate-birthdate" type="hidden" value="">
+          </div>
+          <div class="field"><label for="gate-gender">Type de profil</label><select id="gate-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+        </div>
+      </section>
+      <section class="account-form-section">
+        <h3>Coordonnées</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-email">Adresse e-mail</label><input id="gate-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required></div>
+          <div class="field"><label for="gate-phone-local">Téléphone</label><div class="phone-input-group"><select id="gate-phone-code" aria-label="Indicatif téléphonique du pays"><option value="+242" selected>🇨🇬 +242</option><option value="+243">🇨🇩 +243</option><option value="+237">🇨🇲 +237</option><option value="+241">🇬🇦 +241</option><option value="+236">🇨🇫 +236</option><option value="+235">🇹🇩 +235</option><option value="+221">🇸🇳 +221</option><option value="+225">🇨🇮 +225</option><option value="+226">🇧🇫 +226</option><option value="+223">🇲🇱 +223</option><option value="+229">🇧🇯 +229</option><option value="+228">🇹🇬 +228</option><option value="+224">🇬🇳 +224</option><option value="+233">🇬🇭 +233</option><option value="+234">🇳🇬 +234</option><option value="+27">🇿🇦 +27</option><option value="+254">🇰🇪 +254</option><option value="+256">🇺🇬 +256</option><option value="+255">🇹🇿 +255</option><option value="+250">🇷🇼 +250</option><option value="+1">🇺🇸 +1</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+41">🇨🇭 +41</option><option value="+44">🇬🇧 +44</option><option value="+49">🇩🇪 +49</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option><option value="+351">🇵🇹 +351</option></select><input id="gate-phone-local" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="06 000 00 00" required></div><input id="gate-phone" type="hidden"></div>
+        </div>
+      </section>
+      <section class="account-form-section">
+        <h3>Adresse et localisation</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-country">Pays</label><select id="gate-country" autocomplete="country-name" required><option value="" disabled>Choisissez votre pays</option><option value="République du Congo" selected>République du Congo</option><option value="Afghanistan">Afghanistan</option><option value="Afrique du Sud">Afrique du Sud</option><option value="Albanie">Albanie</option><option value="Algérie">Algérie</option><option value="Allemagne">Allemagne</option><option value="Andorre">Andorre</option><option value="Angola">Angola</option><option value="Antigua-et-Barbuda">Antigua-et-Barbuda</option><option value="Arabie saoudite">Arabie saoudite</option><option value="Argentine">Argentine</option><option value="Arménie">Arménie</option><option value="Australie">Australie</option><option value="Autriche">Autriche</option><option value="Azerbaïdjan">Azerbaïdjan</option><option value="Bahamas">Bahamas</option><option value="Bahreïn">Bahreïn</option><option value="Bangladesh">Bangladesh</option><option value="Barbade">Barbade</option><option value="Belgique">Belgique</option><option value="Belize">Belize</option><option value="Bénin">Bénin</option><option value="Bhoutan">Bhoutan</option><option value="Biélorussie">Biélorussie</option><option value="Birmanie (Myanmar)">Birmanie (Myanmar)</option><option value="Bolivie">Bolivie</option><option value="Bosnie-Herzégovine">Bosnie-Herzégovine</option><option value="Botswana">Botswana</option><option value="Brésil">Brésil</option><option value="Brunei">Brunei</option><option value="Bulgarie">Bulgarie</option><option value="Burkina Faso">Burkina Faso</option><option value="Burundi">Burundi</option><option value="Cambodge">Cambodge</option><option value="Cameroun">Cameroun</option><option value="Canada">Canada</option><option value="Cap-Vert">Cap-Vert</option><option value="Chili">Chili</option><option value="Chine">Chine</option><option value="Chypre">Chypre</option><option value="Colombie">Colombie</option><option value="Comores">Comores</option><option value="Corée du Nord">Corée du Nord</option><option value="Corée du Sud">Corée du Sud</option><option value="Costa Rica">Costa Rica</option><option value="Côte d’Ivoire">Côte d’Ivoire</option><option value="Croatie">Croatie</option><option value="Cuba">Cuba</option><option value="Danemark">Danemark</option><option value="Djibouti">Djibouti</option><option value="Dominique">Dominique</option><option value="Égypte">Égypte</option><option value="Émirats arabes unis">Émirats arabes unis</option><option value="Équateur">Équateur</option><option value="Érythrée">Érythrée</option><option value="Espagne">Espagne</option><option value="Estonie">Estonie</option><option value="Eswatini">Eswatini</option><option value="États-Unis">États-Unis</option><option value="Éthiopie">Éthiopie</option><option value="Fidji">Fidji</option><option value="Finlande">Finlande</option><option value="France">France</option><option value="Gabon">Gabon</option><option value="Gambie">Gambie</option><option value="Géorgie">Géorgie</option><option value="Ghana">Ghana</option><option value="Grèce">Grèce</option><option value="Grenade">Grenade</option><option value="Guatemala">Guatemala</option><option value="Guinée">Guinée</option><option value="Guinée-Bissau">Guinée-Bissau</option><option value="Guinée équatoriale">Guinée équatoriale</option><option value="Guyana">Guyana</option><option value="Haïti">Haïti</option><option value="Honduras">Honduras</option><option value="Hongrie">Hongrie</option><option value="Inde">Inde</option><option value="Indonésie">Indonésie</option><option value="Irak">Irak</option><option value="Iran">Iran</option><option value="Irlande">Irlande</option><option value="Islande">Islande</option><option value="Israël">Israël</option><option value="Italie">Italie</option><option value="Jamaïque">Jamaïque</option><option value="Japon">Japon</option><option value="Jordanie">Jordanie</option><option value="Kazakhstan">Kazakhstan</option><option value="Kenya">Kenya</option><option value="Kirghizistan">Kirghizistan</option><option value="Kiribati">Kiribati</option><option value="Koweït">Koweït</option><option value="Laos">Laos</option><option value="Lesotho">Lesotho</option><option value="Lettonie">Lettonie</option><option value="Liban">Liban</option><option value="Liberia">Liberia</option><option value="Libye">Libye</option><option value="Liechtenstein">Liechtenstein</option><option value="Lituanie">Lituanie</option><option value="Luxembourg">Luxembourg</option><option value="Macédoine du Nord">Macédoine du Nord</option><option value="Madagascar">Madagascar</option><option value="Malaisie">Malaisie</option><option value="Malawi">Malawi</option><option value="Maldives">Maldives</option><option value="Mali">Mali</option><option value="Malte">Malte</option><option value="Maroc">Maroc</option><option value="Îles Marshall">Îles Marshall</option><option value="Maurice">Maurice</option><option value="Mauritanie">Mauritanie</option><option value="Mexique">Mexique</option><option value="Micronésie">Micronésie</option><option value="Moldavie">Moldavie</option><option value="Monaco">Monaco</option><option value="Mongolie">Mongolie</option><option value="Monténégro">Monténégro</option><option value="Mozambique">Mozambique</option><option value="Namibie">Namibie</option><option value="Nauru">Nauru</option><option value="Népal">Népal</option><option value="Nicaragua">Nicaragua</option><option value="Niger">Niger</option><option value="Nigeria">Nigeria</option><option value="Norvège">Norvège</option><option value="Nouvelle-Zélande">Nouvelle-Zélande</option><option value="Oman">Oman</option><option value="Ouganda">Ouganda</option><option value="Ouzbékistan">Ouzbékistan</option><option value="Pakistan">Pakistan</option><option value="Palaos">Palaos</option><option value="Panama">Panama</option><option value="Papouasie-Nouvelle-Guinée">Papouasie-Nouvelle-Guinée</option><option value="Paraguay">Paraguay</option><option value="Pays-Bas">Pays-Bas</option><option value="Pérou">Pérou</option><option value="Philippines">Philippines</option><option value="Pologne">Pologne</option><option value="Portugal">Portugal</option><option value="Qatar">Qatar</option><option value="République centrafricaine">République centrafricaine</option><option value="République démocratique du Congo">République démocratique du Congo</option><option value="République dominicaine">République dominicaine</option><option value="Roumanie">Roumanie</option><option value="Royaume-Uni">Royaume-Uni</option><option value="Russie">Russie</option><option value="Rwanda">Rwanda</option><option value="Saint-Kitts-et-Nevis">Saint-Kitts-et-Nevis</option><option value="Sainte-Lucie">Sainte-Lucie</option><option value="Saint-Marin">Saint-Marin</option><option value="Saint-Vincent-et-les-Grenadines">Saint-Vincent-et-les-Grenadines</option><option value="Salomon">Salomon</option><option value="Salvador">Salvador</option><option value="Samoa">Samoa</option><option value="Sao Tomé-et-Principe">Sao Tomé-et-Principe</option><option value="Sénégal">Sénégal</option><option value="Serbie">Serbie</option><option value="Seychelles">Seychelles</option><option value="Sierra Leone">Sierra Leone</option><option value="Singapour">Singapour</option><option value="Slovaquie">Slovaquie</option><option value="Slovénie">Slovénie</option><option value="Somalie">Somalie</option><option value="Soudan">Soudan</option><option value="Soudan du Sud">Soudan du Sud</option><option value="Sri Lanka">Sri Lanka</option><option value="Suède">Suède</option><option value="Suisse">Suisse</option><option value="Suriname">Suriname</option><option value="Syrie">Syrie</option><option value="Tadjikistan">Tadjikistan</option><option value="Tanzanie">Tanzanie</option><option value="Tchad">Tchad</option><option value="Tchéquie">Tchéquie</option><option value="Thaïlande">Thaïlande</option><option value="Timor oriental">Timor oriental</option><option value="Togo">Togo</option><option value="Tonga">Tonga</option><option value="Trinité-et-Tobago">Trinité-et-Tobago</option><option value="Tunisie">Tunisie</option><option value="Turkménistan">Turkménistan</option><option value="Turquie">Turquie</option><option value="Tuvalu">Tuvalu</option><option value="Ukraine">Ukraine</option><option value="Uruguay">Uruguay</option><option value="Vanuatu">Vanuatu</option><option value="Vatican">Vatican</option><option value="Venezuela">Venezuela</option><option value="Viêt Nam">Viêt Nam</option><option value="Yémen">Yémen</option><option value="Zambie">Zambie</option><option value="Zimbabwe">Zimbabwe</option></select></div>
+          <div class="field"><label for="gate-city">Ville</label><select id="gate-city" autocomplete="address-level2" required disabled><option value="">Choisissez d’abord un pays</option></select></div><div class="field" hidden><label for="gate-city-other">Précisez la ville</label><input id="gate-city-other" type="text" placeholder="Saisissez le nom de la ville"></div>
+          <div class="field"><label for="gate-district">Arrondissement</label><select id="gate-district" required disabled><option value="">Choisissez d’abord une ville</option></select></div><div class="field" hidden><label for="gate-district-other">Précisez l’arrondissement</label><input id="gate-district-other" type="text" placeholder="Saisissez l’arrondissement"></div>
+          <div class="field"><label for="gate-neighborhood">Quartier</label><select id="gate-neighborhood" required disabled><option value="">Choisissez d’abord un arrondissement</option></select></div><div class="field" hidden><label for="gate-neighborhood-other">Précisez le quartier</label><input id="gate-neighborhood-other" type="text" placeholder="Saisissez le nom du quartier"></div>
+        </div>
+      </section>
+      <section class="account-form-section">
+        <h3>Sécurité du compte</h3>
+        <div class="form-grid">
+          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="Répétez les 12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
+        </div>
+      </section>
+      <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
+      <div id="gate-photo-step" class="gate-photo-step" hidden>
+        <div class="gate-photo-symbol" aria-hidden="true">◎</div>
+        <h2>Ajoutez votre photo de profil</h2>
+        <p>Cette étape est obligatoire pour terminer votre inscription et accéder à MATA-PAY.</p>
+        <div class="gate-photo-preview" id="gate-photo-preview">M</div>
+        <input id="gate-photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button type="button" class="customer-auth-primary" id="gate-photo-choose">Choisir une photo</button>
+        <button type="button" class="customer-auth-primary" id="gate-photo-continue" disabled>Continuer</button>
+        <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
+      </div>
+      <p class="customer-auth-note">La confirmation de l'adresse e-mail est nécessaire avant la connexion. La création de compte est réservée aux personnes majeures.</p>
+    </div>
+    <div class="customer-auth-verification">
+      <label for="gate-code">Code reçu par e-mail</label>
+      <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
+      <button type="button" id="gate-verify">Confirmer mon e-mail</button>
+      <button type="button" id="gate-resend">Renvoyer le code</button>
+    </div>
+    <div id="gate-login-fields" hidden>
+      <label for="gate-login-email">Adresse e-mail</label>
+      <input id="gate-login-email" type="email" autocomplete="username" placeholder="Votre adresse e-mail">
+      <label for="gate-login-password">Mot de passe</label>
+      <input id="gate-login-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+      <button class="customer-auth-primary" type="button" id="gate-login">Se connecter</button>
+    </div>
+    <p class="customer-auth-status" id="gate-status" role="status" aria-live="polite">Vos informations restent privées. Connectez-vous pour accéder aux services.</p>
+    <button class="customer-demo-entry" type="button" id="gate-demo">Explorer MATA-PAY en mode démo</button>
+    <p class="customer-demo-note">Accès immédiat, sans inscription. Toutes les opérations sont fictives et restent sur cet appareil.</p>
+  </div>
+</section>
+
 <div class="app">
 
   <aside class="sidebar">
     <div class="brand">
       MATA-PAY
       <small>ÉPARGNE & MICROFINANCE</small>
+      <small class="demo-mode-label">MODE DÉMO · OPÉRATIONS SIMULÉES</small>
     </div>
 
     <div class="menu-label">MENU PRINCIPAL</div>
@@ -926,8 +1084,8 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
   <main class="main">
     <header class="topbar">
+      <img class="topbar-brand-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="44" height="44">
       <h2 id="page-title">Tableau de bord</h2>
-      <button class="demo-mode-button" type="button" id="demo-mode-button" aria-label="Accéder au mode démonstration">MODE DÉMO</button>
       <button class="topbar-profile-button" type="button" data-profile-view="true" aria-label="Afficher la photo de profil" title="Afficher la photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span></button>
       <div class="user settings-corner">
         <button class="settings-icon-button" type="button" data-page="account" aria-label="Paramètres" title="Paramètres">
@@ -942,7 +1100,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
       <section class="page active" id="dashboard">
         <div class="welcome welcome-home">
           <div class="welcome-home-copy">
-            <img class="mata-pay-clean-logo mata-pay-home-logo" src="./matapay-logo.png" alt="Logo MATA-PAY">
+            <img class="welcome-home-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="112" height="112">
             <h1>Bienvenue chez MATA-PAY</h1>
           </div>
           <div class="welcome-home-media">
@@ -1089,12 +1247,19 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 
       <!-- CREDIT -->
       <section class="page" id="credit">
-        <div class="welcome">
-          <h1>Services de crédit</h1>
-          <p>Les informations et conditions de financement seront présentées ici après validation du service.</p>
-        </div>
-        <div class="notice">
-          Aucun calcul fictif ni aucune demande de crédit ne sont enregistrés dans cette version. Pour connaître les conditions réelles, rapprochez-vous directement de l'établissement.
+        <div class="card">
+          <h3 class="section-title">Simulation de crédit</h3>
+          <div class="field">
+            <label for="credit-amount">Montant souhaité (FCFA)</label>
+            <input type="number" id="credit-amount" min="50000" max="200000" step="1" inputmode="numeric" placeholder="Exemple : 100000" aria-describedby="credit-help">
+            <small class="stat-note" id="credit-help">Montant compris entre 50 000 et 200 000 FCFA.</small>
+          </div>
+          <div class="field">
+            <label for="credit-duration">Durée (mois)</label>
+            <input type="number" id="credit-duration" min="1" max="60" step="1" value="12" inputmode="numeric">
+          </div>
+          <button class="btn" type="button" id="credit-button"><span class="button-icon" data-icon="calculator" aria-hidden="true"></span><span>Calculer ma simulation</span></button>
+          <div class="result" id="credit-result" role="status" aria-live="polite"></div>
         </div>
       </section>
 
@@ -1176,15 +1341,15 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <div class="account-form-section">
             <h3>Identité</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required readonly></div>
-              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required readonly></div>
-              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required disabled><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
-              <div class="field">
+              <div class="field"><label for="profile-surname">Nom(s)</label><input id="profile-surname" type="text" autocomplete="family-name" placeholder="Vos nom(s)" required></div>
+              <div class="field"><label for="profile-firstnames">Prénom(s)</label><input id="profile-firstnames" type="text" autocomplete="given-name" placeholder="Vos prénom(s)" required></div>
+              <div class="field"><label for="profile-gender">Type de profil</label><select id="profile-gender" required><option value="">Sélectionner</option><option value="MAN">Homme</option><option value="WOMAN">Femme</option><option value="BUSINESS">Entreprise</option></select></div>
+              <div class="field full">
                 <label>Date de naissance</label>
                 <div class="form-grid" style="grid-template-columns:minmax(0,1fr);gap:10px">
-                  <select id="profile-birth-day" aria-label="Jour de naissance"><option value="">Jour</option></select>
-                  <select id="profile-birth-month" aria-label="Mois de naissance"><option value="">Mois</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select>
-                  <select id="profile-birth-year" aria-label="Année de naissance"><option value="">Année</option></select>
+                  <select id="profile-birth-day" aria-label="Jour de naissance" required><option value="">Jour</option></select>
+                  <select id="profile-birth-month" aria-label="Mois de naissance" required><option value="">Mois</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select>
+                  <select id="profile-birth-year" aria-label="Année de naissance" required><option value="">Année</option></select>
                 </div>
                 <input id="profile-birthdate" type="hidden" value="">
               </div>
@@ -1193,43 +1358,46 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <div class="account-form-section">
             <h3>Coordonnées</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-email">Adresse e-mail</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com" required readonly></div>
-              <div class="field"><label for="profile-phone">Téléphone</label><input id="profile-phone" type="tel" autocomplete="tel" placeholder="+242 06 ..." required readonly></div>
+              <div class="field"><label for="profile-email">Adresse e-mail (facultative si vérification SMS)</label><input id="profile-email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
+              <div class="field"><label for="profile-phone-local">Téléphone</label><div class="phone-input-group"><select id="profile-phone-code" aria-label="Indicatif téléphonique du pays"><option value="+242" selected>🇨🇬 +242</option><option value="+243">🇨🇩 +243</option><option value="+237">🇨🇲 +237</option><option value="+241">🇬🇦 +241</option><option value="+236">🇨🇫 +236</option><option value="+235">🇹🇩 +235</option><option value="+221">🇸🇳 +221</option><option value="+225">🇨🇮 +225</option><option value="+226">🇧🇫 +226</option><option value="+223">🇲🇱 +223</option><option value="+229">🇧🇯 +229</option><option value="+228">🇹🇬 +228</option><option value="+224">🇬🇳 +224</option><option value="+233">🇬🇭 +233</option><option value="+234">🇳🇬 +234</option><option value="+27">🇿🇦 +27</option><option value="+254">🇰🇪 +254</option><option value="+256">🇺🇬 +256</option><option value="+255">🇹🇿 +255</option><option value="+250">🇷🇼 +250</option><option value="+1">🇺🇸 +1</option><option value="+33">🇫🇷 +33</option><option value="+32">🇧🇪 +32</option><option value="+41">🇨🇭 +41</option><option value="+44">🇬🇧 +44</option><option value="+49">🇩🇪 +49</option><option value="+34">🇪🇸 +34</option><option value="+39">🇮🇹 +39</option><option value="+351">🇵🇹 +351</option></select><input id="profile-phone-local" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="06 000 00 00" required></div><input id="profile-phone" type="hidden"></div>
             </div>
           </div>
           <div class="account-form-section">
             <h3>Adresse et localisation</h3>
             <div class="form-grid">
-              <div class="field"><label for="profile-country">Pays</label><input id="profile-country" type="text" placeholder="Pays de résidence" required readonly></div>
-              <div class="field"><label for="profile-city">Ville</label><input id="profile-city" type="text" placeholder="Ville" required readonly></div>
-              <div class="field"><label for="profile-district">Arrondissement</label><input id="profile-district" type="text" placeholder="Arrondissement" readonly></div>
-              <div class="field"><label for="profile-neighborhood">Quartier</label><input id="profile-neighborhood" type="text" placeholder="Quartier" readonly></div>
+              <div class="field"><label for="profile-country">Pays</label><select id="profile-country" autocomplete="country-name" required><option value="" disabled>Choisissez votre pays</option><option value="République du Congo" selected>République du Congo</option><option value="Afghanistan">Afghanistan</option><option value="Afrique du Sud">Afrique du Sud</option><option value="Albanie">Albanie</option><option value="Algérie">Algérie</option><option value="Allemagne">Allemagne</option><option value="Andorre">Andorre</option><option value="Angola">Angola</option><option value="Antigua-et-Barbuda">Antigua-et-Barbuda</option><option value="Arabie saoudite">Arabie saoudite</option><option value="Argentine">Argentine</option><option value="Arménie">Arménie</option><option value="Australie">Australie</option><option value="Autriche">Autriche</option><option value="Azerbaïdjan">Azerbaïdjan</option><option value="Bahamas">Bahamas</option><option value="Bahreïn">Bahreïn</option><option value="Bangladesh">Bangladesh</option><option value="Barbade">Barbade</option><option value="Belgique">Belgique</option><option value="Belize">Belize</option><option value="Bénin">Bénin</option><option value="Bhoutan">Bhoutan</option><option value="Biélorussie">Biélorussie</option><option value="Birmanie (Myanmar)">Birmanie (Myanmar)</option><option value="Bolivie">Bolivie</option><option value="Bosnie-Herzégovine">Bosnie-Herzégovine</option><option value="Botswana">Botswana</option><option value="Brésil">Brésil</option><option value="Brunei">Brunei</option><option value="Bulgarie">Bulgarie</option><option value="Burkina Faso">Burkina Faso</option><option value="Burundi">Burundi</option><option value="Cambodge">Cambodge</option><option value="Cameroun">Cameroun</option><option value="Canada">Canada</option><option value="Cap-Vert">Cap-Vert</option><option value="Chili">Chili</option><option value="Chine">Chine</option><option value="Chypre">Chypre</option><option value="Colombie">Colombie</option><option value="Comores">Comores</option><option value="Corée du Nord">Corée du Nord</option><option value="Corée du Sud">Corée du Sud</option><option value="Costa Rica">Costa Rica</option><option value="Côte d’Ivoire">Côte d’Ivoire</option><option value="Croatie">Croatie</option><option value="Cuba">Cuba</option><option value="Danemark">Danemark</option><option value="Djibouti">Djibouti</option><option value="Dominique">Dominique</option><option value="Égypte">Égypte</option><option value="Émirats arabes unis">Émirats arabes unis</option><option value="Équateur">Équateur</option><option value="Érythrée">Érythrée</option><option value="Espagne">Espagne</option><option value="Estonie">Estonie</option><option value="Eswatini">Eswatini</option><option value="États-Unis">États-Unis</option><option value="Éthiopie">Éthiopie</option><option value="Fidji">Fidji</option><option value="Finlande">Finlande</option><option value="France">France</option><option value="Gabon">Gabon</option><option value="Gambie">Gambie</option><option value="Géorgie">Géorgie</option><option value="Ghana">Ghana</option><option value="Grèce">Grèce</option><option value="Grenade">Grenade</option><option value="Guatemala">Guatemala</option><option value="Guinée">Guinée</option><option value="Guinée-Bissau">Guinée-Bissau</option><option value="Guinée équatoriale">Guinée équatoriale</option><option value="Guyana">Guyana</option><option value="Haïti">Haïti</option><option value="Honduras">Honduras</option><option value="Hongrie">Hongrie</option><option value="Inde">Inde</option><option value="Indonésie">Indonésie</option><option value="Irak">Irak</option><option value="Iran">Iran</option><option value="Irlande">Irlande</option><option value="Islande">Islande</option><option value="Israël">Israël</option><option value="Italie">Italie</option><option value="Jamaïque">Jamaïque</option><option value="Japon">Japon</option><option value="Jordanie">Jordanie</option><option value="Kazakhstan">Kazakhstan</option><option value="Kenya">Kenya</option><option value="Kirghizistan">Kirghizistan</option><option value="Kiribati">Kiribati</option><option value="Koweït">Koweït</option><option value="Laos">Laos</option><option value="Lesotho">Lesotho</option><option value="Lettonie">Lettonie</option><option value="Liban">Liban</option><option value="Liberia">Liberia</option><option value="Libye">Libye</option><option value="Liechtenstein">Liechtenstein</option><option value="Lituanie">Lituanie</option><option value="Luxembourg">Luxembourg</option><option value="Macédoine du Nord">Macédoine du Nord</option><option value="Madagascar">Madagascar</option><option value="Malaisie">Malaisie</option><option value="Malawi">Malawi</option><option value="Maldives">Maldives</option><option value="Mali">Mali</option><option value="Malte">Malte</option><option value="Maroc">Maroc</option><option value="Îles Marshall">Îles Marshall</option><option value="Maurice">Maurice</option><option value="Mauritanie">Mauritanie</option><option value="Mexique">Mexique</option><option value="Micronésie">Micronésie</option><option value="Moldavie">Moldavie</option><option value="Monaco">Monaco</option><option value="Mongolie">Mongolie</option><option value="Monténégro">Monténégro</option><option value="Mozambique">Mozambique</option><option value="Namibie">Namibie</option><option value="Nauru">Nauru</option><option value="Népal">Népal</option><option value="Nicaragua">Nicaragua</option><option value="Niger">Niger</option><option value="Nigeria">Nigeria</option><option value="Norvège">Norvège</option><option value="Nouvelle-Zélande">Nouvelle-Zélande</option><option value="Oman">Oman</option><option value="Ouganda">Ouganda</option><option value="Ouzbékistan">Ouzbékistan</option><option value="Pakistan">Pakistan</option><option value="Palaos">Palaos</option><option value="Panama">Panama</option><option value="Papouasie-Nouvelle-Guinée">Papouasie-Nouvelle-Guinée</option><option value="Paraguay">Paraguay</option><option value="Pays-Bas">Pays-Bas</option><option value="Pérou">Pérou</option><option value="Philippines">Philippines</option><option value="Pologne">Pologne</option><option value="Portugal">Portugal</option><option value="Qatar">Qatar</option><option value="République centrafricaine">République centrafricaine</option><option value="République démocratique du Congo">République démocratique du Congo</option><option value="République dominicaine">République dominicaine</option><option value="Roumanie">Roumanie</option><option value="Royaume-Uni">Royaume-Uni</option><option value="Russie">Russie</option><option value="Rwanda">Rwanda</option><option value="Saint-Kitts-et-Nevis">Saint-Kitts-et-Nevis</option><option value="Sainte-Lucie">Sainte-Lucie</option><option value="Saint-Marin">Saint-Marin</option><option value="Saint-Vincent-et-les-Grenadines">Saint-Vincent-et-les-Grenadines</option><option value="Salomon">Salomon</option><option value="Salvador">Salvador</option><option value="Samoa">Samoa</option><option value="Sao Tomé-et-Principe">Sao Tomé-et-Principe</option><option value="Sénégal">Sénégal</option><option value="Serbie">Serbie</option><option value="Seychelles">Seychelles</option><option value="Sierra Leone">Sierra Leone</option><option value="Singapour">Singapour</option><option value="Slovaquie">Slovaquie</option><option value="Slovénie">Slovénie</option><option value="Somalie">Somalie</option><option value="Soudan">Soudan</option><option value="Soudan du Sud">Soudan du Sud</option><option value="Sri Lanka">Sri Lanka</option><option value="Suède">Suède</option><option value="Suisse">Suisse</option><option value="Suriname">Suriname</option><option value="Syrie">Syrie</option><option value="Tadjikistan">Tadjikistan</option><option value="Tanzanie">Tanzanie</option><option value="Tchad">Tchad</option><option value="Tchéquie">Tchéquie</option><option value="Thaïlande">Thaïlande</option><option value="Timor oriental">Timor oriental</option><option value="Togo">Togo</option><option value="Tonga">Tonga</option><option value="Trinité-et-Tobago">Trinité-et-Tobago</option><option value="Tunisie">Tunisie</option><option value="Turkménistan">Turkménistan</option><option value="Turquie">Turquie</option><option value="Tuvalu">Tuvalu</option><option value="Ukraine">Ukraine</option><option value="Uruguay">Uruguay</option><option value="Vanuatu">Vanuatu</option><option value="Vatican">Vatican</option><option value="Venezuela">Venezuela</option><option value="Viêt Nam">Viêt Nam</option><option value="Yémen">Yémen</option><option value="Zambie">Zambie</option><option value="Zimbabwe">Zimbabwe</option></select></div>
+              <div class="field"><label for="profile-city">Ville</label><select id="profile-city" autocomplete="address-level2" required disabled><option value="">Choisissez d’abord un pays</option></select></div><div class="field" hidden><label for="profile-city-other">Précisez la ville</label><input id="profile-city-other" type="text" placeholder="Saisissez le nom de la ville"></div>
+              <div class="field"><label for="profile-district">Arrondissement</label><select id="profile-district" disabled><option value="">Choisissez d’abord une ville</option></select></div><div class="field" hidden><label for="profile-district-other">Précisez l’arrondissement</label><input id="profile-district-other" type="text" placeholder="Saisissez l’arrondissement"></div>
+              <div class="field"><label for="profile-neighborhood">Quartier</label><select id="profile-neighborhood" disabled><option value="">Choisissez d’abord un arrondissement</option></select></div><div class="field" hidden><label for="profile-neighborhood-other">Précisez le quartier</label><input id="profile-neighborhood-other" type="text" placeholder="Saisissez le nom du quartier"></div>
             </div>
           </div>
-          <p class="account-private-note">Ces informations sont personnelles. Dans cette version de démonstration, elles sont conservées localement sur cet appareil et sont renseignées lors de la création du compte.</p>
+          <p class="account-private-note">Vos informations sont envoyées au serveur MATA-PAY uniquement lors de la création du compte. Ne créez pas de compte avec des données qui ne vous appartiennent pas.</p>
         </section>
 
         <section class="card account-security-section" id="customer-account-api-card">
-          <img class="mata-pay-clean-logo mata-pay-register-logo" src="./matapay-logo.png" alt="Logo MATA-PAY">
           <div class="account-section-heading">
-            <div><h2>Sécurité et accès au compte</h2><p>Création, vérification et connexion au compte client.</p></div>
-            <span class="account-section-tag">Sécurité</span>
+            <div><h2>Accès à mon compte</h2><p>Créez votre compte ou connectez-vous en toute simplicité.</p></div>
           </div>
-          <p class="stat-note" style="margin-bottom:14px">La création du compte se fait une seule fois. Pour les connexions suivantes, utilisez vos identifiants.</p>
-          <div class="form-grid">
-            <div class="field"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" minlength="7" maxlength="128" autocomplete="new-password" placeholder="7 caractères minimum" required></div>
-            <div class="field"><label for="customer-api-password-confirm">Confirmer le mot de passe</label><input id="customer-api-password-confirm" type="password" minlength="7" maxlength="128" autocomplete="new-password" placeholder="Répétez le mot de passe" required></div>
-            <div class="field"><label for="customer-api-code-email">Code e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par e-mail"></div>
-            <div class="field"><label for="customer-api-code-phone">Code téléphone</label><input id="customer-api-code-phone" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code reçu par SMS"></div>
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="field full" hidden><label for="client-api-origin">Adresse du serveur</label><input id="client-api-origin" type="url" inputmode="url" autocomplete="url"></div>
+            <div class="field full" hidden><label for="customer-verification-method">Vérification</label><select id="customer-verification-method"><option value="email" selected>E-mail</option><option value="sms" disabled>SMS</option></select></div>
+            <div class="field" hidden><button class="btn btn-light" type="button" id="client-api-check" tabindex="-1">Vérifier</button></div>
+            <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
+            <div class="field full"><label for="customer-api-password-confirm">Confirmer le mot de passe</label><input id="customer-api-password-confirm" type="password" maxlength="128" autocomplete="new-password" minlength="12" placeholder="Répétez le mot de passe" required></div>
+            <div class="field full"><label for="customer-api-code-email">Code reçu par e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Saisissez le code à 6 chiffres"></div>
           </div>
           <div class="account-security-actions">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
-            <button class="btn btn-light" type="button" id="customer-api-verify">Vérifier mes coordonnées</button>
+            <button class="btn btn-light" type="button" id="customer-api-verify">Confirmer mon e-mail</button>
+            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
+            <button class="btn btn-light" type="button" id="customer-api-switch" hidden>Se connecter à un autre compte</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
-          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte client connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Les comptes en attente doivent confirmer leurs coordonnées avant la connexion.</p>
+          <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte connecté.</div>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Inscription par e-mail disponible. Confirmez le code reçu pour activer votre compte.</p>
+          <p class="stat-note" id="client-api-status" role="status" aria-live="polite" hidden>Serveur non configuré.</p>
+          <p class="stat-note" id="client-api-details" hidden>L’adresse du serveur est gérée par MATA-PAY.</p>
         </section>
 
       </section>
@@ -1245,6 +1413,7 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
           <div class="settings-list">
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🔔</span><span class="settings-row-copy"><strong>Notifications</strong><small>Préférence pour les alertes dans l’application</small></span><label class="settings-switch" aria-label="Activer les notifications dans l’application"><input type="checkbox" id="setting-notifications" checked><span></span></label></div>
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🔊</span><span class="settings-row-copy"><strong>Effets sonores</strong><small>Préférence pour les sons de l’application</small></span><label class="settings-switch" aria-label="Activer les effets sonores"><input type="checkbox" id="setting-sounds"><span></span></label></div>
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🌙</span><span class="settings-row-copy"><strong>Mode sombre</strong><small>Activer une apparence sombre dans MATA-PAY</small></span><label class="settings-switch" aria-label="Activer le mode sombre"><input type="checkbox" id="setting-dark-mode"><span></span></label></div>
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🌐</span><span class="settings-row-copy"><strong>Langue</strong><small>Langue d’affichage de l’application</small></span><span class="settings-row-value">Français</span></div>
           </div>
         </section>
@@ -1428,13 +1597,17 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
     save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     settings:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.7"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.07 5.07l1.56 1.56M17.37 17.37l1.56 1.56M18.93 5.07l-1.56 1.56M6.63 17.37l-1.56 1.56"/></g>'
   };
-  document.querySelectorAll("[data-icon]").forEach(node=>{
-    const path=iconPaths[node.dataset.icon];if(!path)return;
-    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
-    svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
-    svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
-  });
+  function renderAppIcons(){
+    document.querySelectorAll("[data-icon]").forEach(node=>{
+      const path=iconPaths[node.dataset.icon];if(!path)return;
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","24");svg.setAttribute("height","24");
+      svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");
+      svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+      svg.setAttribute("aria-hidden","true");svg.innerHTML=path;node.replaceChildren(svg);
+    });
+  }
+  // Les icônes de l’espace client sont créées uniquement après authentification.
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", "my-account":"Mon compte", account:"Paramètres" };
 
   function navigate(page) {
@@ -1451,14 +1624,17 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   }
   document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
   document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.go)));
-  document.getElementById("demo-mode-button").addEventListener("click",()=>navigate("dashboard"));
 
   // Préférences locales de l'application.
   const SETTINGS_KEY="matapay-app-settings-v1";
-  const settingsDefaults={notifications:true,sounds:false};
+  const settingsDefaults={notifications:true,sounds:false,darkMode:false};
   let appSettings={...settingsDefaults};
   try{appSettings={...settingsDefaults,...JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}")};}catch(error){console.warn("Préférences locales indisponibles :",error);}
   function saveAppSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(appSettings));}catch(error){console.warn("Préférences non enregistrées :",error);}}
+  const darkModeControl=document.getElementById("setting-dark-mode");
+  function applyCustomerTheme(enabled){document.body.classList.toggle("dark-mode",Boolean(enabled));}
+  applyCustomerTheme(Boolean(appSettings.darkMode));
+  if(darkModeControl){darkModeControl.checked=Boolean(appSettings.darkMode);darkModeControl.addEventListener("change",()=>{appSettings.darkMode=darkModeControl.checked;applyCustomerTheme(appSettings.darkMode);saveAppSettings();});}
   ["notifications","sounds"].forEach(key=>{
     const control=document.getElementById("setting-"+key);
     if(!control)return;
@@ -1473,19 +1649,17 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
   const birthMonth=document.getElementById("profile-birth-month");
   const birthYear=document.getElementById("profile-birth-year");
   const birthDateValue=document.getElementById("profile-birthdate");
+  function syncBirthDate(){
+    const day=Number(birthDay?.value),month=Number(birthMonth?.value),year=Number(birthYear?.value);
+    if(!day||!month||!year){birthDateValue.value="";return;}
+    const date=new Date(year,month-1,day);
+    birthDateValue.value=date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day
+      ?year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0"):"";
+  }
   if(birthDay&&birthMonth&&birthYear&&birthDateValue){
     for(let day=1;day<=31;day++){const option=document.createElement("option");option.value=String(day).padStart(2,"0");option.textContent=String(day);birthDay.appendChild(option);}
-    const currentYear=new Date().getFullYear();
-    for(let year=currentYear;year>=1900;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);birthYear.appendChild(option);}
-    const syncBirthDate=()=>{
-      const day=Number(birthDay.value),month=Number(birthMonth.value),year=Number(birthYear.value);
-      if(!day||!month||!year){birthDateValue.value="";return;}
-      const date=new Date(year,month-1,day);
-      if(date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day){birthDateValue.value="";return;}
-      birthDateValue.value=year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
-    };
+    for(let year=new Date().getFullYear();year>=1900;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);birthYear.appendChild(option);}
     [birthDay,birthMonth,birthYear].forEach(select=>select.addEventListener("change",syncBirthDate));
-    birthDateValue.dataset.sync="ready";
   }
   function loadProfileData(){
     try{
@@ -1568,7 +1742,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 <div class="row"><span>Solde total simulé après dépôt</span><strong>${safe(money(operation.balanceAfter))}</strong></div><div class="row"><span>Description</span><strong>${safe(operation.note)}</strong></div>
 <p class="note">Ce document atteste uniquement d'une opération fictive dans le prototype MATA-PAY. Il ne constitue pas une preuve de dépôt de fonds réels. Pour enregistrer ce reçu en PDF, choisissez « Enregistrer au format PDF » dans les options d'impression de votre navigateur.</p>
 <button onclick="window.print()">Imprimer / Enregistrer en PDF</button></main>
-</body></html>`);
+<\/body><\/html>`);
     receiptWindow.document.close();
   }
 
@@ -1753,7 +1927,28 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("simple-withdrawal-result").style.display="block";
   });
 
-  // Aucun calcul de crédit fictif dans cette version.
+  // Simulation indicative de crédit — sans intérêts ni frais réels.
+  const creditButton=document.getElementById("credit-button");
+  if(creditButton) creditButton.addEventListener("click",()=>{
+    const amount=Number(document.getElementById("credit-amount").value);
+    const duration=Number(document.getElementById("credit-duration").value);
+    const output=document.getElementById("credit-result");
+    output.replaceChildren();
+    output.style.display="block";
+    if(!Number.isSafeInteger(amount)||amount<50000||amount>200000||!Number.isInteger(duration)||duration<1||duration>60){
+      output.textContent="Saisissez un montant entier compris entre 50 000 et 200 000 FCFA et une durée comprise entre 1 et 60 mois.";
+      return;
+    }
+    const monthly=amount/duration;
+    const heading=document.createElement("strong");
+    heading.textContent="Résultat indicatif";
+    output.appendChild(heading);
+    [["Montant demandé",money(amount)],["Durée",duration+" mois"],["Mensualité estimée hors intérêts et frais",money(monthly)]].forEach(([label,value])=>{
+      const row=document.createElement("p");
+      row.textContent=label+" : "+value;
+      output.appendChild(row);
+    });
+  });
 
   function renderOperations(containerId,limit,productFilter) {
     const container=document.getElementById(containerId);
@@ -1805,187 +2000,612 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     updateAccountProfile();
   }
 
-  // Liaison de disponibilité avec le backend central MATA-PAY.
-  // Aucun jeton client ni aucune donnée financière ne sont transmis à ce stade.
+  // Connexion au backend central MATA-PAY — domaine client distinct de l'ADMIN.
   const CLIENT_API_ORIGIN_KEY="matapay-api-origin-v1";
   const apiOriginInput=document.getElementById("client-api-origin");
   const apiCheckButton=document.getElementById("client-api-check");
   const apiStatus=document.getElementById("client-api-status");
   const apiDetails=document.getElementById("client-api-details");
-  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"";}catch(error){console.warn("Adresse API locale indisponible.",error);}
-  function setClientApiStatus(label,detail){
-    apiStatus.textContent=label;
-    apiDetails.textContent=detail;
+  try{apiOriginInput.value=localStorage.getItem(CLIENT_API_ORIGIN_KEY)||"https://mata-pay-admin-api-33bj.onrender.com";}catch(error){console.warn("Adresse API locale indisponible.",error);}
+  function setClientApiStatus(label,detail){apiStatus.textContent=label;apiDetails.textContent=detail;}
+  function customerApiOrigin(){
+    const raw=apiOriginInput.value.trim();
+    const parsed=new URL(raw);
+    if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1")throw new Error("Une adresse HTTPS est obligatoire hors environnement local.");
+    if(parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/")throw new Error("Saisissez uniquement l’origine du serveur, sans chemin ni identifiants.");
+    return parsed.origin;
   }
-  apiCheckButton.addEventListener("click",async()=>{
-    let origin;
+  if(apiCheckButton)apiCheckButton.addEventListener("click",async()=>{
+    apiCheckButton.disabled=true;setClientApiStatus("Vérification…","Test de la connexion au serveur et à PostgreSQL.");
     try{
-      const raw=apiOriginInput.value.trim();
-      const parsed=new URL(raw);
-      if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/"){
-        throw new Error("Saisissez uniquement l’adresse HTTPS du backend, sans chemin ni identifiants.");
-      }
-      if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1"){
-        throw new Error("Une adresse HTTPS est obligatoire hors environnement local.");
-      }
-      origin=parsed.origin;
-    }catch(error){
-      setClientApiStatus("Adresse invalide",error instanceof Error?error.message:"Vérifiez l’adresse du backend.");
-      return;
-    }
-    apiCheckButton.disabled=true;
-    setClientApiStatus("Vérification…","Connexion au point de contrôle du backend.");
-    try{
-      const controller=new AbortController();
-      const timeout=setTimeout(()=>controller.abort(),10000);
-      let response;
-      try{response=await fetch(origin+"/api/v1/health",{method:"GET",headers:{Accept:"application/json"},credentials:"omit",cache:"no-store",signal:controller.signal});}
-      finally{clearTimeout(timeout);}
-      if(!response.ok)throw new Error("Le backend a répondu avec le code HTTP "+response.status+".");
+      const origin=customerApiOrigin();
+      const response=await fetch(origin+"/api/v1/health",{headers:{Accept:"application/json"},credentials:"omit",cache:"no-store"});
       const health=await response.json();
-      if(health.service!=="MATA-PAY ADMIN API"||health.financialMode!=="simulation-only"){
-        throw new Error("Le service détecté ne correspond pas au backend MATA-PAY attendu.");
-      }
-      try{localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);}catch(error){console.warn("Adresse API non mémorisée.",error);}
-      if(health.readiness!=="ready"||health.database!=="connected"){
-        setClientApiStatus("Backend joignable · base indisponible","Le serveur répond, mais PostgreSQL n’est pas prêt. Aucune donnée client n’a été envoyée.");
-      }else{
-        setClientApiStatus("Backend connecté · base disponible","Connexion vérifiée. Les espaces clients et les opérations financières restent en mode démonstration.");
-      }
-    }catch(error){
-      const message=error instanceof Error?(error.name==="AbortError"?"Délai dépassé : le backend n’a pas répondu en 10 secondes.":error.message):"Connexion impossible.";
-      setClientApiStatus("Connexion non établie",message+" Vérifiez l’adresse, le serveur et la configuration CORS.");
-    }finally{apiCheckButton.disabled=false;}
+      if(!response.ok||health.service!=="MATA-PAY ADMIN API")throw new Error("Le serveur MATA-PAY n’a pas répondu correctement.");
+      if(health.database!=="connected")throw new Error("Le serveur répond, mais la base PostgreSQL n’est pas disponible.");
+      localStorage.setItem(CLIENT_API_ORIGIN_KEY,origin);
+      setClientApiStatus("Serveur et base connectés","Le domaine client est disponible. Les opérations financières restent simulées.");
+    }catch(error){setClientApiStatus("Connexion non établie",error instanceof Error?error.message:"Vérifiez l’adresse du serveur.");}
+    finally{apiCheckButton.disabled=false;}
   });
 
-  // Authentification client séparée ; le jeton n'est jamais persisté dans le navigateur.
   let customerSessionToken=null;
   const customerApiStatus=document.getElementById("customer-api-status");
   const customerApiProfile=document.getElementById("customer-api-profile");
   const customerApiLogout=document.getElementById("customer-api-logout");
-  function customerApiOrigin(){
-    const raw=apiOriginInput.value.trim();
-    const parsed=new URL(raw);
-    if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"&&parsed.hostname!=="127.0.0.1")throw new Error("Configurez d’abord une adresse HTTPS valide du backend.");
-    if(parsed.username||parsed.password||parsed.search||parsed.hash||parsed.pathname!=="/")throw new Error("L’adresse doit contenir uniquement l’origine du backend.");
-    return parsed.origin;
-  }
   async function customerApiRequest(path,options={}){
     const headers={Accept:"application/json","Content-Type":"application/json",...(options.headers||{})};
     if(customerSessionToken)headers.Authorization="Bearer "+customerSessionToken;
     const response=await fetch(customerApiOrigin()+"/api/v1"+path,{...options,headers,credentials:"omit",cache:"no-store"});
     if(response.status===204)return null;
     const payload=await response.json().catch(()=>({message:"Réponse du serveur illisible."}));
-    if(!response.ok)throw new Error(typeof payload.message==="string"?payload.message:"La requête a échoué (HTTP "+response.status+").");
+    if(!response.ok){
+      const details=Array.isArray(payload.message)?payload.message.filter(Boolean).join(" · "):typeof payload.message==="string"?payload.message:typeof payload.error==="string"?payload.error:"";
+      throw new Error(details||"La requête a échoué (HTTP "+response.status+").");
+    }
     return payload;
   }
-  function customerApiMessage(message){customerApiStatus.textContent=message;}
-  const customerPasswordInput=document.getElementById("customer-api-password");
-  const customerPasswordConfirmInput=document.getElementById("customer-api-password-confirm");
-  function validateCustomerPasswordConfirmation(){
-    const password=customerPasswordInput.value;
-    const confirmation=customerPasswordConfirmInput.value;
-    const mismatch=confirmation.length>0 && password!==confirmation;
-    customerPasswordConfirmInput.setCustomValidity(mismatch?"Les deux mots de passe ne sont pas identiques.":"");
-    customerPasswordConfirmInput.setAttribute("aria-invalid",mismatch?"true":"false");
-    return !mismatch;
-  }
-  customerPasswordInput.addEventListener("input",validateCustomerPasswordConfirmation);
-  customerPasswordConfirmInput.addEventListener("input",validateCustomerPasswordConfirmation);
   function customerApiFields(){
+    const phoneRaw=document.getElementById("profile-phone").value.trim();
+    let phone=phoneRaw.replace(/[\s().-]/g,"");
+    if(phone.startsWith("00"))phone="+"+phone.slice(2);
+    else if(!phone.startsWith("+")&&phone.startsWith("242"))phone="+"+phone;
+    else if(!phone.startsWith("+")&&phone.startsWith("0"))phone="+242"+phone;
     return {
       email:document.getElementById("profile-email").value.trim(),
       password:document.getElementById("customer-api-password").value,
       fullName:[document.getElementById("profile-surname").value.trim(),document.getElementById("profile-firstnames").value.trim()].filter(Boolean).join(" "),
-      phone:document.getElementById("profile-phone").value.trim(),
-      surname:document.getElementById("profile-surname").value.trim(),
-      firstNames:document.getElementById("profile-firstnames").value.trim(),
-      profileType:document.getElementById("profile-gender").value,
+      phone,
       birthDate:document.getElementById("profile-birthdate").value,
+      gender:document.getElementById("profile-gender").value,
       country:document.getElementById("profile-country").value.trim(),
-      city:document.getElementById("profile-city").value.trim(),
-      district:document.getElementById("profile-district").value.trim(),
-      neighborhood:document.getElementById("profile-neighborhood").value.trim(),
-      emailCode:document.getElementById("customer-api-code-email").value.trim(),
-       phoneCode:document.getElementById("customer-api-code-phone").value.trim()
+      city:locationFieldValue("profile-city"),
+      district:locationFieldValue("profile-district"),
+      neighborhood:locationFieldValue("profile-neighborhood")
     };
   }
-  let customerVerificationChallenges=[];
-  async function withCustomerApiAction(action){
-    const buttons=["customer-api-register","customer-api-verify","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id));
-    buttons.forEach(button=>button.disabled=true);
-    try{await action();}catch(error){customerApiMessage(error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.");}
-    finally{buttons.forEach(button=>button.disabled=false);}
+  function applyCustomerProfile(profile){
+    const parts=String(profile.fullName||"").trim().split(/\s+/);
+    const surname=parts.shift()||"";
+    const fields={
+      surname,firstnames:parts.join(" "),email:profile.email||"",phone:profile.phone||"",
+      birthdate:profile.birthDate?String(profile.birthDate).slice(0,10):"",
+      gender:profile.gender||"",country:profile.country||"",
+      city:profile.city||"",district:profile.district||"",neighborhood:profile.neighborhood||""
+    };
+    Object.entries(fields).forEach(([key,value])=>{
+      const field=document.getElementById("profile-"+key);if(!field)return;
+      if(["city","district","neighborhood"].includes(key)){
+        const options=[...field.options].map(option=>option.value);
+        const other="Autre "+(key==="district"?"arrondissement":key==="neighborhood"?"quartier":"ville");
+        field.value=options.includes(value)?value:other;
+        const detail=document.getElementById("profile-"+key+"-other");
+        if(detail)detail.value=options.includes(value)?"":value;
+        field.dispatchEvent(new Event("change",{bubbles:true}));
+      }else field.value=value;
+    });
+    if(fields.birthdate){const [year,month,day]=fields.birthdate.split("-");if(birthYear&&birthMonth&&birthDay){birthYear.value=year;birthMonth.value=month;birthDay.value=day;}}
+    const name=document.getElementById("account-display-name");
+    const contact=document.getElementById("account-display-contact");
+    if(name)name.textContent=profile.fullName||"Mon compte";
+    if(contact)contact.textContent=[profile.email,profile.phone].filter(Boolean).join(" · ");
   }
+  async function withCustomerApiAction(action){
+    const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id)).filter(Boolean);
+    buttons.forEach(button=>button.disabled=true);
+    try{await action();}catch(error){customerApiStatus.textContent=error instanceof Error?error.message:"Opération impossible. Vérifiez la connexion.";}
+    finally{buttons.forEach(button=>button.disabled=false);const gateStatus=document.getElementById("gate-status");if(gateStatus&&customerApiStatus)gateStatus.textContent=customerApiStatus.textContent;}
+  }
+  const verificationMethod=document.getElementById("customer-verification-method");
+  const verificationCodeField=document.getElementById("customer-api-code-email");
+  const emailField=document.getElementById("profile-email");
+  function updateVerificationMode(){
+    const smsMode=verificationMethod.value==="sms";
+    emailField.required=!smsMode;
+    emailField.closest(".field").querySelector("label").textContent=smsMode?"Adresse e-mail (facultative)":"Adresse e-mail";
+    verificationCodeField.closest(".field").querySelector("label").textContent=smsMode?"Code reçu par SMS":"Code reçu par e-mail";
+    verificationCodeField.placeholder="Code à 6 chiffres";
+    customerApiStatus.textContent=smsMode
+      ?"Le numéro de téléphone sera vérifié par le service SMS centralisé de MATA-PAY. Son fournisseur doit être configuré par l’administrateur avant l’envoi des codes."
+      :"L’adresse e-mail sera vérifiée avant l’activation du compte.";
+  }
+  verificationMethod.addEventListener("change",updateVerificationMode);
+  updateVerificationMode();
+
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    if(!data.surname||!data.firstNames||!data.profileType||!data.email||!data.phone||!data.country||!data.city)throw new Error("Complétez les informations personnelles obligatoires avant l'inscription.");
-    if(data.password.length<7)throw new Error("Le mot de passe doit contenir au moins 7 caractères.");
-    const passwordConfirmation=customerPasswordConfirmInput.value;
-    if(!validateCustomerPasswordConfirmation())throw new Error("Les deux mots de passe ne sont pas identiques.");
-    if(!document.getElementById("profile-email").checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
-    const result=await customerApiRequest("/customer/register",{method:"POST",body:JSON.stringify({email:data.email,phoneNumber:data.phone,password:data.password,surname:data.surname,firstNames:data.firstNames,profileType:data.profileType,birthDate:data.birthDate||undefined,country:data.country,city:data.city,district:data.district||undefined,neighborhood:data.neighborhood||undefined})});
-    saveSignupProfile();
-    customerVerificationChallenges=Array.isArray(result.verification)?result.verification:[];
-    document.getElementById("customer-api-password").value="";document.getElementById("customer-api-password-confirm").value="";
-    const devCodes=customerVerificationChallenges.filter(item=>item.code).map(item=>item.channel+": "+item.code).join(" · ");
-    customerApiMessage("Compte créé. Vérifiez votre téléphone et votre e-mail."+ (devCodes?" Codes de développement : "+devCodes:""));
+    const smsMode=verificationMethod.value==="sms";
+    if(!data.fullName||!data.phone||!data.birthDate)throw new Error("Complétez votre nom, votre téléphone et votre date de naissance.");
+    if(smsMode){
+      if(!/^\+[1-9]\d{7,14}$/.test(data.phone))throw new Error("Saisissez un numéro au format international, par exemple +24206XXXXXXX.");
+    }else{
+      if(!data.email)throw new Error("Saisissez votre adresse e-mail ou choisissez la vérification par SMS.");
+      if(!emailField.checkValidity())throw new Error("Vérifiez le format de l’adresse e-mail.");
+    }
+    const birth=new Date(data.birthDate+"T00:00:00");
+    let age=new Date().getFullYear()-birth.getFullYear();const now=new Date();
+    if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
+    if(!Number.isFinite(age)||age<18||age>120)throw new Error("La création d’un compte est réservée aux personnes majeures.");
+    if(data.password.length<12)throw new Error("Le mot de passe doit contenir au moins 12 caractères, conformément aux règles du serveur.");
+    const passwordConfirmation=document.getElementById("customer-api-password-confirm").value;
+    if(data.password!==passwordConfirmation)throw new Error("Les deux mots de passe ne sont pas identiques.");
+    const payload={
+      ...(smsMode?{phone:data.phone}:{email:data.email,phone:data.phone}),
+      fullName:data.fullName,password:data.password,
+      birthDate:data.birthDate,
+      gender:data.gender,country:data.country,city:data.city,
+      district:data.district,neighborhood:data.neighborhood
+    };
+    let result;
+    try{
+      result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
+    }catch(error){
+      const message=error instanceof Error?error.message:"";
+      const mailSendFailure=!smsMode&&(/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message)||/impossible de créer ce compte avec cette adresse e-mail|adresse e-mail.*déjà utilisée|email.*already exists|email.*already registered/i.test(message));
+      if(!mailSendFailure)throw error;
+      // Le serveur peut avoir créé le compte avant l'échec du fournisseur e-mail.
+      // On conserve l'adresse et on dirige vers la vérification/renvoi sans recréer le compte.
+      customerApiProfile.textContent="Compte créé : "+data.fullName+" · "+data.email+" · En attente de vérification.";
+      document.getElementById("customer-api-password").value="";
+      document.getElementById("customer-api-password-confirm").value="";
+      const gate=document.getElementById("customer-auth-gate");
+      gate.classList.add("verification-step");
+      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Votre compte est créé. Le premier envoi du code a échoué. Utilisez « Renvoyer le code » pour réessayer à "+data.email+".";
+      document.getElementById("gate-code").value="";
+      customerApiStatus.textContent="Compte créé, mais le code n’a pas pu être envoyé. Ne recommencez pas l’inscription : appuyez sur « Renvoyer le code » ou contactez l’assistance si le problème persiste.";
+      document.getElementById("gate-code").focus();
+      return;
+    }
+    customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
+    document.getElementById("customer-api-password").value="";
+    customerApiStatus.textContent=smsMode
+      ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."
+      :"Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre adresse.";
+    if(!smsMode){
+      const gate=document.getElementById("customer-auth-gate");
+      gate.classList.add("verification-step");
+      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Saisissez le code à 6 chiffres envoyé à "+data.email+".";
+      document.getElementById("gate-code").value="";
+      document.getElementById("gate-code").focus();
+    }
   }));
   document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    if(customerVerificationChallenges.length!==2)throw new Error("Recommencez l'inscription ou rechargez les informations de vérification avant de confirmer les codes.");
-    for(const challenge of customerVerificationChallenges){
-      const code=challenge.channel==="EMAIL"?data.emailCode:data.phoneCode;
-      if(!/^\d{6}$/.test(code))throw new Error("Saisissez les deux codes de vérification à 6 chiffres.");
-      await customerApiRequest("/customer/verify",{method:"POST",body:JSON.stringify({verificationId:challenge.verificationId,channel:challenge.channel,code})});
+    const code=verificationCodeField.value.trim();
+    const smsMode=verificationMethod.value==="sms";
+    if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le numéro ou l’e-mail utilisé et le code à 6 chiffres reçu.");
+    await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
+    customerApiStatus.textContent=smsMode
+      ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."
+      :"Adresse e-mail confirmée. Votre compte est activé ; vous pouvez maintenant vous connecter.";
+    verificationCodeField.value="";
+    if(!smsMode){
+      document.getElementById("gate-login-email").value=data.email;
+      document.getElementById("gate-login-password").value="";
+      document.getElementById("customer-auth-gate").classList.remove("verification-step");
+      showGatePhotoStep(false);
+      document.getElementById("customer-auth-title").textContent="Adresse e-mail confirmée";
+      document.getElementById("customer-auth-subtitle").textContent="Votre adresse est confirmée. Ajoutez maintenant votre photo de profil pour terminer votre inscription.";
     }
-    customerApiMessage("Téléphone et adresse e-mail vérifiés. Vous pouvez maintenant vous connecter.");
+  }));
+  document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const data=customerApiFields();
+    const smsMode=verificationMethod.value==="sms";
+    if(smsMode){
+      if(!data.phone)throw new Error("Saisissez le numéro utilisé lors de l’inscription.");
+      await customerApiRequest("/customers/resend-phone-verification",{method:"POST",body:JSON.stringify({phone:data.phone})});
+      customerApiStatus.textContent="Si un compte est en attente pour ce numéro, un nouveau code a été demandé. Vérifiez vos SMS.";
+    }else{
+      if(!data.email)throw new Error("Saisissez l’adresse e-mail utilisée lors de l’inscription.");
+      await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
+      customerApiStatus.textContent="Si un compte est en attente pour cette adresse, un nouveau code a été envoyé. Vérifiez votre boîte e-mail.";
+    }
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
-    const session=await customerApiRequest("/customer/login",{method:"POST",body:JSON.stringify({identifier:data.email,password:data.password})});
+    const smsMode=verificationMethod.value==="sms";
+    const identifier=smsMode?data.phone:data.email;
+    if(!identifier||!data.password)throw new Error(smsMode?"Saisissez votre numéro et votre mot de passe.":"Saisissez votre adresse e-mail et votre mot de passe.");
+    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify(smsMode?{phone:identifier,password:data.password}:{email:identifier,password:data.password})});
     customerSessionToken=session.accessToken;
-    const profile=await customerApiRequest("/customer/me",{method:"GET"});
-    customerApiProfile.textContent="Connecté : "+[profile.surname,profile.firstNames].filter(Boolean).join(" ")+" · "+profile.email+" · "+profile.status;
+    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    applyCustomerProfile(profile);
+    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"") +" · "+profile.status;
     customerApiLogout.hidden=false;
-        document.getElementById("customer-api-password").value="";
-    customerApiMessage("Session client ouverte. Le jeton n’est conservé qu’en mémoire jusqu’au rechargement de cette page.");
+    document.getElementById("customer-api-password").value="";
+    customerApiStatus.textContent="Session ouverte. Le jeton reste uniquement en mémoire jusqu’au rechargement de la page.";
+    if(!hasLocalProfilePhoto()){
+      showGatePhotoStep(true);
+      document.getElementById("customer-auth-title").textContent="Une dernière étape";
+      document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";
+      return;
+    }
+    activateCustomerApp();
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
-    await customerApiRequest("/customer/logout",{method:"POST"});
-    customerSessionToken=null;
-    customerApiProfile.textContent="Aucun compte client connecté.";
-    customerApiLogout.hidden=true;
-    customerApiMessage("Session client fermée.");
+    await customerApiRequest("/customers/logout",{method:"POST"});
+    customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
+    customerApiStatus.textContent="Session fermée.";deactivateCustomerApp();
+  }));
+
+  // Date de naissance du formulaire initial : choix séparé du jour, du mois et de l'année.
+  const gateBirthDay=document.getElementById("gate-birth-day");
+  const gateBirthMonth=document.getElementById("gate-birth-month");
+  const gateBirthYear=document.getElementById("gate-birth-year");
+  const gateBirthDate=document.getElementById("gate-birthdate");
+  if(gateBirthDay&&gateBirthMonth&&gateBirthYear&&gateBirthDate){
+    for(let day=1;day<=31;day++){const option=document.createElement("option");option.value=String(day).padStart(2,"0");option.textContent=String(day);gateBirthDay.appendChild(option);}
+    const currentYear=new Date().getFullYear();
+    for(let year=currentYear;year>=1900;year--){const option=document.createElement("option");option.value=String(year);option.textContent=String(year);gateBirthYear.appendChild(option);}
+    const syncGateBirthDate=()=>{
+      const day=Number(gateBirthDay.value),month=Number(gateBirthMonth.value),year=Number(gateBirthYear.value);
+      if(!day||!month||!year){gateBirthDate.value="";gateBirthDay.setCustomValidity("");return;}
+      const date=new Date(year,month-1,day);
+      const valid=date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day;
+      gateBirthDate.value=valid?year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0"):"";
+      gateBirthDay.setCustomValidity(valid?"":"Choisissez une date de naissance valide.");
+    };
+    [gateBirthDay,gateBirthMonth,gateBirthYear].forEach(select=>select.addEventListener("change",syncGateBirthDate));
+  }
+  function setupPhoneField(prefix){
+    const code=document.getElementById(prefix+"-phone-code"),local=document.getElementById(prefix+"-phone-local"),full=document.getElementById(prefix+"-phone");
+    if(!code||!local||!full)return null;
+    const sync=()=>{const digits=local.value.replace(/[^0-9]/g,"").replace(/^0+/,"");full.value=digits?code.value+digits:"";};
+    code.addEventListener("change",sync);local.addEventListener("input",sync);sync();
+    return {code,local,sync};
+  }
+  const gatePhone=setupPhoneField("gate"),profilePhone=setupPhoneField("profile");
+  // Le pays choisi synchronise l'indicatif et les suggestions de villes.
+  const countryDialCodes={
+    "République du Congo":"+242","République démocratique du Congo":"+243","Cameroun":"+237","Gabon":"+241","République centrafricaine":"+236","Tchad":"+235","Sénégal":"+221","Côte d’Ivoire":"+225","Burkina Faso":"+226","Mali":"+223","Bénin":"+229","Togo":"+228","Guinée":"+224","Ghana":"+233","Nigeria":"+234","Afrique du Sud":"+27","Kenya":"+254","Ouganda":"+256","Tanzanie":"+255","Rwanda":"+250","Burundi":"+257","Angola":"+244","Algérie":"+213","Maroc":"+212","Tunisie":"+216","Égypte":"+20","Éthiopie":"+251","Somalie":"+252","Soudan":"+249","Soudan du Sud":"+211","Mauritanie":"+222","Niger":"+227","Guinée équatoriale":"+240","Guinée-Bissau":"+245","Cap-Vert":"+238","Gambie":"+220","Liberia":"+231","Sierra Leone":"+232","Zimbabwe":"+263","Zambie":"+260","Mozambique":"+258","Namibie":"+264","Botswana":"+267","Lesotho":"+266","Eswatini":"+268","Madagascar":"+261","Maurice":"+230","Seychelles":"+248","Comores":"+269","France":"+33","Belgique":"+32","Suisse":"+41","Allemagne":"+49","Espagne":"+34","Italie":"+39","Portugal":"+351","Royaume-Uni":"+44","Irlande":"+353","Pays-Bas":"+31","Luxembourg":"+352","Autriche":"+43","Grèce":"+30","Suède":"+46","Norvège":"+47","Danemark":"+45","Finlande":"+358","Pologne":"+48","Ukraine":"+380","Russie":"+7","Turquie":"+90","États-Unis":"+1","Canada":"+1","Mexique":"+52","Brésil":"+55","Argentine":"+54","Chili":"+56","Colombie":"+57","Pérou":"+51","Venezuela":"+58","Chine":"+86","Japon":"+81","Inde":"+91","Pakistan":"+92","Bangladesh":"+880","Indonésie":"+62","Malaisie":"+60","Singapour":"+65","Thaïlande":"+66","Viêt Nam":"+84","Philippines":"+63","Australie":"+61","Nouvelle-Zélande":"+64","Arabie saoudite":"+966","Émirats arabes unis":"+971","Qatar":"+974","Israël":"+972","Jordanie":"+962","Liban":"+961","Irak":"+964","Iran":"+98","Afghanistan":"+93","Népal":"+977","Sri Lanka":"+94","Corée du Sud":"+82","Hong Kong":"+852","Taïwan":"+886"
+  };
+  const countryCities={
+    "République du Congo":["Brazzaville","Pointe-Noire","Dolisie","Nkayi","Ouesso","Owando","Mossendjo","Impfondo","Madingou","Sibiti","Kinkala","Djambala"],
+    "République démocratique du Congo":["Kinshasa","Lubumbashi","Mbuji-Mayi","Kisangani","Goma","Bukavu","Matadi","Kananga","Kolwezi","Likasi"],
+    "Cameroun":["Yaoundé","Douala","Garoua","Bamenda","Maroua","Bafoussam","Ngaoundéré","Bertoua","Ebolowa","Kribi"],
+    "Gabon":["Libreville","Port-Gentil","Franceville","Oyem","Moanda","Lambaréné","Mouila","Tchibanga"],
+    "République centrafricaine":["Bangui","Bimbo","Berbérati","Bambari","Bossangoa","Bouar"],
+    "Tchad":["N'Djamena","Moundou","Sarh","Abéché","Kélo","Koumra"],
+    "Sénégal":["Dakar","Thiès","Touba","Saint-Louis","Kaolack","Ziguinchor","Diourbel","Tambacounda"],
+    "Côte d’Ivoire":["Abidjan","Bouaké","Yamoussoukro","Daloa","Korhogo","San-Pédro","Man","Gagnoa"],
+    "Burkina Faso":["Ouagadougou","Bobo-Dioulasso","Koudougou","Banfora","Ouahigouya","Kaya"],
+    "Mali":["Bamako","Sikasso","Mopti","Ségou","Kayes","Gao","Tombouctou"],
+    "Bénin":["Cotonou","Porto-Novo","Parakou","Abomey-Calavi","Djougou","Bohicon"],
+    "Togo":["Lomé","Sokodé","Kara","Kpalimé","Atakpamé","Dapaong"],
+    "Guinée":["Conakry","Nzérékoré","Kindia","Kankan","Labé","Boké"],
+    "Ghana":["Accra","Kumasi","Tamale","Takoradi","Cape Coast","Tema"],
+    "Nigeria":["Lagos","Abuja","Kano","Ibadan","Port Harcourt","Benin City","Enugu"],
+    "Afrique du Sud":["Johannesburg","Le Cap","Durban","Pretoria","Gqeberha","Bloemfontein"],
+    "Kenya":["Nairobi","Mombasa","Kisumu","Nakuru","Eldoret","Thika"],
+    "Ouganda":["Kampala","Entebbe","Jinja","Gulu","Mbale","Mbarara"],
+    "Tanzanie":["Dodoma","Dar es Salaam","Mwanza","Arusha","Zanzibar","Mbeya"],
+    "Rwanda":["Kigali","Huye","Musanze","Rubavu","Rusizi","Muhanga"],
+    "Angola":["Luanda","Huambo","Lobito","Benguela","Lubango","Malanje"],
+    "Algérie":["Alger","Oran","Constantine","Annaba","Blida","Sétif"],
+    "Maroc":["Rabat","Casablanca","Marrakech","Fès","Tanger","Agadir"],
+    "Tunisie":["Tunis","Sfax","Sousse","Kairouan","Bizerte","Gabès"],
+    "Égypte":["Le Caire","Alexandrie","Gizeh","Louxor","Assouan","Port-Saïd"],
+    "Éthiopie":["Addis-Abeba","Dire Dawa","Mekelle","Gondar","Hawassa","Bahir Dar"],
+    "France":["Paris","Marseille","Lyon","Toulouse","Nice","Nantes","Bordeaux","Lille","Strasbourg"],
+    "Belgique":["Bruxelles","Anvers","Gand","Liège","Charleroi","Namur"],
+    "Suisse":["Berne","Zurich","Genève","Lausanne","Bâle","Lugano"],
+    "Allemagne":["Berlin","Hambourg","Munich","Cologne","Francfort","Stuttgart"],
+    "Espagne":["Madrid","Barcelone","Valence","Séville","Saragosse","Malaga"],
+    "Italie":["Rome","Milan","Naples","Turin","Florence","Venise"],
+    "Portugal":["Lisbonne","Porto","Braga","Coimbra","Faro","Aveiro"],
+    "Royaume-Uni":["Londres","Manchester","Birmingham","Liverpool","Leeds","Glasgow","Édimbourg"],
+    "États-Unis":["New York","Los Angeles","Chicago","Houston","Phoenix","Miami","Washington"],
+    "Canada":["Toronto","Montréal","Vancouver","Ottawa","Calgary","Québec"],
+    "Brésil":["Brasília","São Paulo","Rio de Janeiro","Salvador","Fortaleza","Recife"],
+    "Chine":["Pékin","Shanghai","Canton","Shenzhen","Chengdu","Wuhan"],
+    "Japon":["Tokyo","Osaka","Kyoto","Yokohama","Nagoya","Sapporo"],
+    "Inde":["New Delhi","Mumbai","Bengaluru","Chennai","Hyderabad","Kolkata"],
+    "Australie":["Canberra","Sydney","Melbourne","Brisbane","Perth","Adélaïde"],
+    "Arabie saoudite":["Riyad","Djeddah","La Mecque","Médine","Dammam"]
+  };
+  const cityDistricts={
+    "Brazzaville":["Makélékélé","Bacongo","Poto-Poto","Moungali","Ouenzé","Talangaï","Mfilou","Madibou","Djiri"],
+    "Pointe-Noire":["Lumumba","Mvou-Mvou","Tié-Tié","Loandjili","Mongo-Mpoukou","Ngoyo"],
+    "Kinshasa":["Gombe","Kintambo","Ngaliema","Mont-Ngafula","Selembao","Bumbu","Makala","Ngiri-Ngiri","Kasa-Vubu","Bandalungwa","Lingwala","Barumbu","Kinshasa","Kalamu","Lemba","Matete","Limete","Ndjili","Masina","Kimbanseke","Nsele","Maluku","Kisenso","Mont-Ngafula"]
+  };
+  const districtNeighborhoods={
+    "Makélékélé":["Centre Sportif","Mayoma","Météo","Moukoudzi Ngouaka","Ngangouoni","Diata","Kingouari","Kinsoundi","Niania Sita dia tsiolo","Mamba","Ngoma"],
+    "Bacongo":["Bacongo-Moderne","Mpissa","Marché Total"],
+    "Poto-Poto":["Poto-Poto","Centre-ville","Marché Poto-Poto"],
+    "Moungali":["O.C.H","Marché Moungali","Plateau des 15 ans","Batignolles","Moukondo","La Poudrière"],
+    "Ouenzé":["Ouenzé","Mpila","Moukondo"],
+    "Talangaï":["Mikalou","Ngamakosso","Ma-Mboualé","Mpila","Petit chose","Maniaga","Marché Talangaï"],
+    "Mfilou":["Ngamaba","Ngambio"],
+    "Madibou":["Kombé","Mayanga"],
+    "Djiri":["Makabandilou","Itatolo"]
+  };
+  function connectDistrictField(cityId,districtId){
+    const city=document.getElementById(cityId),district=document.getElementById(districtId);
+    if(!city||!district)return;
+    const update=()=>{
+      const selected=city.value.trim();
+      const entries=cityDistricts[selected]||[];
+      district.replaceChildren();
+      const placeholder=document.createElement("option");
+      placeholder.value="";
+      placeholder.textContent=selected?"Choisissez un arrondissement":"Choisissez d’abord une ville";
+      district.appendChild(placeholder);
+      entries.forEach(name=>{
+        const option=document.createElement("option");
+        option.value=name;
+        option.textContent=name;
+        district.appendChild(option);
+      });
+      const otherDistrict=document.createElement("option");
+      otherDistrict.value="Autre arrondissement";otherDistrict.textContent="Autre arrondissement";district.appendChild(otherDistrict);
+      district.value="";
+      district.disabled=!selected;
+    };
+    city.addEventListener("change",update);
+    update();
+  }
+  function connectOtherDetail(selectId,inputId){
+    const select=document.getElementById(selectId),input=document.getElementById(inputId);
+    if(!select||!input)return;
+    const wrap=input.closest(".field");
+    const update=()=>{
+      const active=select.value.startsWith("Autre ");
+      if(wrap)wrap.hidden=!active;
+      input.required=active;
+      if(!active)input.value="";
+    };
+    select.addEventListener("change",update);update();
+  }
+  function locationFieldValue(id){
+    const select=document.getElementById(id);
+    if(!select)return "";
+    if(select.value.startsWith("Autre ")){
+      return document.getElementById(id+"-other")?.value.trim()||"";
+    }
+    return select.value.trim();
+  }
+  function connectNeighborhoodField(districtId,neighborhoodId){
+    const district=document.getElementById(districtId),neighborhood=document.getElementById(neighborhoodId);
+    if(!district||!neighborhood)return;
+    const update=()=>{
+      const previous=neighborhood.value.trim();
+      const entries=districtNeighborhoods[district.value.trim()]||[];
+      neighborhood.replaceChildren();
+      const placeholder=document.createElement("option");
+      placeholder.value="";
+      placeholder.textContent=district.value?"Choisissez un quartier":"Choisissez d’abord un arrondissement";
+      neighborhood.appendChild(placeholder);
+      entries.forEach(name=>{
+        const option=document.createElement("option");
+        option.value=name;
+        option.textContent=name;
+        neighborhood.appendChild(option);
+      });
+      const other=document.createElement("option");
+      other.value="Autre quartier";
+      other.textContent="Autre quartier";
+      neighborhood.appendChild(other);
+      if(previous&&[...neighborhood.options].some(option=>option.value===previous))neighborhood.value=previous;
+      neighborhood.disabled=!district.value;
+    };
+    district.addEventListener("change",update);
+    update();
+  }
+  function connectCountryFields(countryId,cityId,phone){
+    const country=document.getElementById(countryId),city=document.getElementById(cityId);
+    if(!country||!city)return;
+    const update=()=>{
+      const selected=country.value;
+      const dial=countryDialCodes[selected];
+      if(dial&&phone){phone.code.value=dial;phone.sync();}
+      const cities=countryCities[selected]||[];
+      city.replaceChildren();
+      const placeholder=document.createElement("option");
+      placeholder.value="";
+      placeholder.textContent=selected?"Choisissez une ville":"Choisissez d’abord un pays";
+      city.appendChild(placeholder);
+      cities.forEach(name=>{
+        const option=document.createElement("option");
+        option.value=name;
+        option.textContent=name;
+        city.appendChild(option);
+      });
+      const otherCity=document.createElement("option");
+      otherCity.value="Autre ville";otherCity.textContent="Autre ville";city.appendChild(otherCity);
+      city.value="";
+      city.disabled=!selected;
+      city.setAttribute("aria-label","Ville en "+selected);
+    };
+    country.addEventListener("change",update);
+    update();
+  }
+  connectCountryFields("gate-country","gate-city",gatePhone);
+  connectCountryFields("profile-country","profile-city",profilePhone);
+  connectDistrictField("gate-city","gate-district");
+  connectDistrictField("profile-city","profile-district");
+  connectNeighborhoodField("gate-district","gate-neighborhood");
+  connectNeighborhoodField("profile-district","profile-neighborhood");
+  ["gate","profile"].forEach(prefix=>["city","district","neighborhood"].forEach(key=>connectOtherDetail(prefix+"-"+key,prefix+"-"+key+"-other")));
+  function copyGateRegistrationFields(){
+    const mappings={surname:"surname",firstnames:"firstnames",gender:"gender",birthdate:"birthdate",email:"email",country:"country",city:"city",district:"district",neighborhood:"neighborhood"};
+    Object.entries(mappings).forEach(([target,source])=>{
+      const from=document.getElementById("gate-"+source),to=document.getElementById("profile-"+target);
+      if(from&&to){
+        if(["city","district","neighborhood"].includes(target)){
+          const value=locationFieldValue("gate-"+source),options=[...to.options].map(option=>option.value);
+          const other="Autre "+(target==="district"?"arrondissement":target==="neighborhood"?"quartier":"ville");
+          to.value=options.includes(value)?value:other;
+          const detail=document.getElementById("profile-"+target+"-other");
+          if(detail)detail.value=options.includes(value)?"":value;
+          to.dispatchEvent(new Event("change",{bubbles:true}));
+        }else to.value=from.value.trim();
+      }
+    });
+    if(gatePhone&&profilePhone){profilePhone.code.value=gatePhone.code.value;profilePhone.local.value=gatePhone.local.value;profilePhone.sync();}
+    const gatePassword=document.getElementById("gate-password").value;
+    const gatePasswordConfirmation=document.getElementById("gate-confirm-password").value;
+    document.getElementById("customer-api-password").value=gatePassword;
+    document.getElementById("customer-api-password-confirm").value=gatePasswordConfirmation;
+    document.getElementById("customer-verification-method").value="email";
+  }
+  const GATE_PROFILE_PHOTO_KEY="matapay-profile-photo-v1";
+  let pendingPhotoLogin=false;
+  function hasLocalProfilePhoto(){try{return Boolean(localStorage.getItem(GATE_PROFILE_PHOTO_KEY));}catch(_){return false;}}
+  function showGatePhotoStep(afterLogin){
+    pendingPhotoLogin=Boolean(afterLogin);
+    const gate=document.getElementById("customer-auth-gate");
+    gate.classList.add("photo-step");gate.classList.remove("verification-step");
+    document.getElementById("gate-photo-step").hidden=false;
+    document.getElementById("gate-photo-continue").disabled=!hasLocalProfilePhoto();
+    let saved=null;try{saved=localStorage.getItem(GATE_PROFILE_PHOTO_KEY);}catch(_){}
+    const preview=document.getElementById("gate-photo-preview");
+    if(saved)preview.innerHTML='<img src="'+saved+'" alt="Aperçu de la photo de profil">';else preview.textContent="M";
+  }
+  const gatePhotoFile=document.getElementById("gate-photo-file");
+  document.getElementById("gate-photo-choose").addEventListener("click",()=>gatePhotoFile.click());
+  gatePhotoFile.addEventListener("change",()=>{
+    const file=gatePhotoFile.files&&gatePhotoFile.files[0];if(!file)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Choisissez une image JPG, PNG ou WEBP.");gatePhotoFile.value="";return;}
+    if(file.size>5*1024*1024){alert("La photo doit peser 5 Mo maximum.");gatePhotoFile.value="";return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const canvas=document.createElement("canvas"),scale=Math.min(1,400/Math.max(img.width,img.height));
+        canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        const photo=canvas.toDataURL("image/jpeg",.78);
+        try{
+          localStorage.setItem(GATE_PROFILE_PHOTO_KEY,photo);
+          if(typeof applyProfilePhoto==="function")applyProfilePhoto(photo);
+          document.getElementById("gate-photo-preview").innerHTML='<img src="'+photo+'" alt="Aperçu de la photo de profil">';
+          document.getElementById("gate-photo-continue").disabled=false;
+          document.getElementById("gate-status").textContent="Photo ajoutée. Vous pouvez continuer.";
+        }catch(_){alert("Impossible d’enregistrer cette photo sur cet appareil. Essayez une image plus légère.");}
+        gatePhotoFile.value="";
+      };
+      img.onerror=()=>{alert("Cette image ne peut pas être ouverte.");gatePhotoFile.value="";};img.src=reader.result;
+    };
+    reader.onerror=()=>{alert("La lecture de la photo a échoué.");gatePhotoFile.value="";};reader.readAsDataURL(file);
+  });
+  document.getElementById("gate-photo-continue").addEventListener("click",()=>{
+    if(!hasLocalProfilePhoto()){document.getElementById("gate-status").textContent="Ajoutez une photo de profil pour continuer.";return;}
+    document.getElementById("customer-auth-gate").classList.remove("photo-step");
+    document.getElementById("gate-photo-step").hidden=true;
+    if(pendingPhotoLogin){activateCustomerApp();pendingPhotoLogin=false;return;}
+    setGateMode("login");
+    document.getElementById("customer-auth-title").textContent="Photo de profil enregistrée";
+    document.getElementById("customer-auth-subtitle").textContent="Votre inscription est terminée. Connectez-vous pour accéder à MATA-PAY.";
+    document.getElementById("gate-status").textContent="Votre photo est enregistrée sur cet appareil. Vous pouvez maintenant vous connecter.";
+  });
+  function activateDemoApp(){
+    document.body.classList.add("customer-authenticated","demo-mode-active");
+    renderAppIcons();
+    const apiCard=document.getElementById("customer-account-api-card");
+    if(apiCard)apiCard.hidden=true;
+    const status=document.getElementById("gate-status");
+    if(status)status.textContent="Mode démo actif : vous explorez les fonctionnalités avec des données fictives. Aucune opération réelle n'est effectuée.";
+    navigate("dashboard");
+  }
+  document.getElementById("gate-demo").addEventListener("click",activateDemoApp);
+  function activateCustomerApp(){
+    document.body.classList.add("customer-authenticated");
+    renderAppIcons();
+    document.getElementById("customer-api-register").hidden=true;
+    document.getElementById("customer-api-verify").hidden=true;
+    document.getElementById("customer-api-resend").hidden=true;
+    document.getElementById("customer-api-login").hidden=true;
+    document.getElementById("customer-api-logout").hidden=false;
+    const switchButton=document.getElementById("customer-api-switch");if(switchButton)switchButton.hidden=false;
+    navigate("dashboard");
+  }
+  function deactivateCustomerApp(){
+    document.body.classList.remove("customer-authenticated");
+    document.getElementById("customer-api-register").hidden=false;
+    document.getElementById("customer-api-verify").hidden=false;
+    document.getElementById("customer-api-resend").hidden=false;
+    document.getElementById("customer-api-login").hidden=false;
+    document.getElementById("customer-api-logout").hidden=true;
+    const switchButton=document.getElementById("customer-api-switch");if(switchButton)switchButton.hidden=true;
+    document.getElementById("gate-mode-login").click();
+    document.getElementById("gate-status").textContent="Vous êtes déconnecté. Connectez-vous pour accéder à MATA-PAY.";
+  }
+  function setGateMode(mode){
+    const registering=mode==="register";
+    document.getElementById("gate-register-fields").hidden=!registering;
+    document.getElementById("gate-login-fields").hidden=registering;
+    document.getElementById("gate-mode-register").classList.toggle("active",registering);
+    document.getElementById("gate-mode-login").classList.toggle("active",!registering);
+    document.getElementById("customer-auth-title").textContent=registering?"Bienvenue chez MATA-PAY":"Heureux de vous retrouver";
+    document.getElementById("customer-auth-subtitle").textContent=registering?"Créez votre compte pour accéder à votre espace personnel.":"Connectez-vous pour retrouver votre espace MATA-PAY.";
+  }
+  document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
+  document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
+  document.getElementById("gate-register").addEventListener("click",()=>{
+    const status=document.getElementById("gate-status");
+    const registrationFields=document.getElementById("gate-register-fields");
+    const requiredFields=[...registrationFields.querySelectorAll("input[required],select[required]")];
+    const invalidField=requiredFields.find(field=>!field.checkValidity());
+    if(invalidField){
+      status.textContent="Il manque une information ou un champ contient une valeur invalide. Vérifiez le champ : "+(registrationFields.querySelector('label[for="'+invalidField.id+'"]')?.textContent||"champ obligatoire")+".";
+      invalidField.focus();
+      invalidField.reportValidity();
+      return;
+    }
+    const password=document.getElementById("gate-password").value;
+    const confirmation=document.getElementById("gate-confirm-password").value;
+    if(password.length<12){
+      status.textContent="Le mot de passe doit contenir au moins 12 caractères.";
+      document.getElementById("gate-password").focus();
+      return;
+    }
+    if(password!==confirmation){
+      status.textContent="Les deux mots de passe ne correspondent pas.";
+      document.getElementById("gate-confirm-password").setCustomValidity("Les mots de passe doivent être identiques.");
+      document.getElementById("gate-confirm-password").focus();
+      document.getElementById("gate-confirm-password").reportValidity();
+      return;
+    }
+    document.getElementById("gate-confirm-password").setCustomValidity("");
+    status.textContent="Vérification de vos informations et connexion au serveur MATA-PAY…";
+    try{
+      copyGateRegistrationFields();
+      document.getElementById("customer-api-register").click();
+    }catch(error){
+      status.textContent="Impossible de lancer l’inscription : "+(error instanceof Error?error.message:"erreur technique.");
+    }
+  });
+  document.getElementById("gate-verify").addEventListener("click",()=>{
+    document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
+    document.getElementById("customer-api-code-email").value=document.getElementById("gate-code").value.trim();
+    document.getElementById("customer-api-verify").click();
+  });
+  document.getElementById("gate-resend").addEventListener("click",()=>{
+    document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
+    document.getElementById("customer-api-resend").click();
+  });
+  document.getElementById("gate-login").addEventListener("click",()=>{
+    document.getElementById("profile-email").value=document.getElementById("gate-login-email").value.trim();
+    document.getElementById("customer-api-password").value=document.getElementById("gate-login-password").value;
+    document.getElementById("customer-api-login").click();
+  });
+  document.getElementById("customer-api-switch").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    await customerApiRequest("/customers/logout",{method:"POST"});
+    customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";
+    customerApiLogout.hidden=true;deactivateCustomerApp();
   }));
 
   const STORAGE_KEY="matapay-demo-v1";
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(error){console.warn("Sauvegarde locale indisponible :",error);alert("La sauvegarde locale n'est pas disponible sur cet appareil.");}}
   function loadState(){
-    // Mode démonstration local : restaurer uniquement les données simulées de cet appareil.
-    // Aucune opération n'est envoyée au backend et aucun fonds réel n'est manipulé.
-    try{
-      const saved=localStorage.getItem(STORAGE_KEY);
-      if(!saved)return;
-      const parsed=JSON.parse(saved);
-      if(!parsed||typeof parsed!=="object"||Array.isArray(parsed))return;
-      state.operations=Array.isArray(parsed.operations)?parsed.operations.filter(item=>
-        item&&typeof item==="object"&&Number.isFinite(Number(item.amount))&&Number(item.amount)>0
-      ):[];
-      state.dailyChecks=Array.isArray(parsed.dailyChecks)?parsed.dailyChecks.filter(item=>
-        item&&typeof item==="object"&&typeof item.dayKey==="string"
-      ):[];
-      state.withdrawalRequests=Array.isArray(parsed.withdrawalRequests)?parsed.withdrawalRequests.filter(item=>
-        item&&typeof item==="object"&&typeof item.monthKey==="string"
-      ):[];
-      state.balance=state.operations.reduce((total,item)=>total+Number(item.amount),0);
-    }catch(error){
-      console.warn("Données de démonstration locales illisibles ; démarrage avec un espace vide.",error);
-      state.operations=[];
-      state.dailyChecks=[];
-      state.withdrawalRequests=[];
-      state.balance=0;
-    }
+    // Nettoyage des anciennes données de démonstration : aucune opération fictive n'est reprise.
+    state.operations=[];
+    state.dailyChecks=[];
+    state.withdrawalRequests=[];
+    state.balance=0;
+    try{localStorage.removeItem(STORAGE_KEY);}catch(error){console.warn("Nettoyage local indisponible :",error);}
   }
   loadState();updateDepositRule();updateInterface();refreshSavingsTracking();renderMobikisiCalendar();showMobikisiCalendarDetail(selectedMobikisiDate);
 
@@ -2058,6 +2678,25 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     });
   }
 </script>
+
+<script id="mata-password-visibility">
+(function(){
+  document.querySelectorAll('[data-password-toggle]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var input=document.getElementById(button.getAttribute('data-password-toggle'));
+      if(!input)return;
+      var visible=input.type==='password';
+      input.type=visible?'text':'password';
+      button.setAttribute('aria-pressed',visible?'true':'false');
+      button.setAttribute('aria-label',visible?'Masquer le mot de passe':'Afficher le mot de passe');
+      button.innerHTML=visible
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"></path><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 004-.8"></path></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
 

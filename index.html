@@ -923,6 +923,47 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       padding-bottom: 0 !important;
     }
   </style>
+
+  <style id="mata-pay-logo-clean-style">
+    /* Logo visible sans cadre ni fond ajouté par l'interface */
+    .customer-auth-brand {
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 8px !important;
+      text-align: center !important;
+    }
+    .customer-auth-brand .customer-auth-logo {
+      width: 104px !important;
+      height: 104px !important;
+      flex: 0 0 104px !important;
+      object-fit: contain !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
+    .customer-auth-brand-copy {
+      text-align: center !important;
+    }
+    .topbar > .topbar-brand-logo {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    @media (max-width: 480px) {
+      .customer-auth-brand .customer-auth-logo {
+        width: 88px !important;
+        height: 88px !important;
+        flex-basis: 88px !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body>

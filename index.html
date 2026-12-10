@@ -923,6 +923,49 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       padding-bottom: 0 !important;
     }
   </style>
+
+  <style id="mata-pay-logo-clean-style">
+    /* Logo visible sans cadre ni fond ajouté par l'interface */
+    .welcome-home-logo { display:block; width:112px; height:112px; object-fit:contain; object-position:left center; border:0; border-radius:0; background:transparent; box-shadow:none; padding:0; margin:0 0 14px; }
+    @media (max-width: 620px) { .welcome-home-logo { width:88px; height:88px; margin-bottom:10px; } }
+    .customer-auth-brand {
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 8px !important;
+      text-align: center !important;
+    }
+    .customer-auth-brand .customer-auth-logo {
+      width: 104px !important;
+      height: 104px !important;
+      flex: 0 0 104px !important;
+      object-fit: contain !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      transform: none !important;
+    }
+    .customer-auth-brand-copy {
+      text-align: center !important;
+    }
+    .topbar > .topbar-brand-logo {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    @media (max-width: 480px) {
+      .customer-auth-brand .customer-auth-logo {
+        width: 88px !important;
+        height: 88px !important;
+        flex-basis: 88px !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -1054,6 +1097,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <section class="page active" id="dashboard">
         <div class="welcome welcome-home">
           <div class="welcome-home-copy">
+            <img class="welcome-home-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="112" height="112">
             <h1>Bienvenue chez MATA-PAY</h1>
           </div>
           <div class="welcome-home-media">

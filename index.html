@@ -2110,6 +2110,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   updateVerificationMode();
 
   document.getElementById("customer-api-register").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    // La porte d’inscription publique est la source de vérité : recopier les deux
+    // champs immédiatement avant la validation API évite toute désynchronisation
+    // entre les champs visibles et les champs techniques cachés.
+    const gate=document.getElementById("customer-auth-gate");
+    const gateRegistrationFields=document.getElementById("gate-register-fields");
+    if(gate&&gateRegistrationFields&&!gate.classList.contains("photo-step")&&!gate.classList.contains("verification-step")&&!gateRegistrationFields.hidden){
+      document.getElementById("customer-api-password").value=document.getElementById("gate-password").value;
+      document.getElementById("customer-api-password-confirm").value=document.getElementById("gate-confirm-password").value;
+    }
     const data=customerApiFields();
     const smsMode=verificationMethod.value==="sms";
     if(!data.fullName||!data.phone||!data.birthDate)throw new Error("Complétez votre nom, votre téléphone et votre date de naissance.");

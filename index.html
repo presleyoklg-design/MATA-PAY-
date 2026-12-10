@@ -2620,7 +2620,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const slides = Array.from(slideshow.querySelectorAll(".reference-slide"));
     if (slides.length < 2) return;
     let current = 0, timer = null, startX = 0, startY = 0, pointerActive = false;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function showSlide(index) {
       current = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
@@ -2634,7 +2633,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     function stopAuto() { if (timer) window.clearInterval(timer); timer = null; }
     function startAuto() {
       stopAuto();
-      if (!reducedMotion && !document.hidden) timer = window.setInterval(() => showSlide(current + 1), 15000);
+      if (!document.hidden) timer = window.setInterval(() => showSlide(current + 1), 7000);
     }
     slideshow.addEventListener("pointerdown", event => {
       if (event.pointerType === "mouse") return;
@@ -2664,10 +2663,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       if (event.key === "ArrowRight") { event.preventDefault(); showSlide(current + 1); startAuto(); }
       if (event.key === "ArrowLeft") { event.preventDefault(); showSlide(current - 1); startAuto(); }
     });
-    slideshow.addEventListener("mouseenter", stopAuto);
-    slideshow.addEventListener("mouseleave", startAuto);
-    slideshow.addEventListener("focusin", stopAuto);
-    slideshow.addEventListener("focusout", event => { if (!slideshow.contains(event.relatedTarget)) startAuto(); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopAuto(); else startAuto(); });
     showSlide(0); startAuto();
   });

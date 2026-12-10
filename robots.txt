@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://presleyoklg-design.github.io/MATA-PAY-/sitemap.xml

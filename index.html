@@ -1038,13 +1038,13 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <button type="button" class="customer-auth-primary" id="gate-photo-continue" disabled>Continuer</button>
         <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
       </div>
-      <p class="customer-auth-note">La confirmation de l'adresse e-mail est nécessaire avant la connexion. La création de compte est réservée aux personnes majeures.</p>
+      <p class="customer-auth-note">Après votre inscription, un administrateur autorisé générera votre code dans MATA-PAY ADMIN et vous le communiquera. La création de compte est réservée aux personnes majeures.</p>
     </div>
     <div class="customer-auth-verification">
-      <label for="gate-code">Code reçu par e-mail</label>
+      <label for="gate-code">Code fourni par MATA-PAY ADMIN</label>
       <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
       <button type="button" id="gate-verify">Confirmer mon e-mail</button>
-      <button type="button" id="gate-resend">Renvoyer le code</button>
+      <button type="button" id="gate-resend">Demander un nouveau code à l’administrateur</button>
     </div>
     <div id="gate-login-fields" hidden>
       <label for="gate-login-email">Adresse e-mail</label>
@@ -1387,18 +1387,18 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
             <div class="field" hidden><button class="btn btn-light" type="button" id="client-api-check" tabindex="-1">Vérifier</button></div>
             <div class="field full"><label for="customer-api-password">Mot de passe</label><input id="customer-api-password" type="password" maxlength="128" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required></div>
             <div class="field full"><label for="customer-api-password-confirm">Confirmer le mot de passe</label><input id="customer-api-password-confirm" type="password" maxlength="128" autocomplete="new-password" minlength="12" placeholder="Répétez le mot de passe" required></div>
-            <div class="field full"><label for="customer-api-code-email">Code reçu par e-mail</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Saisissez le code à 6 chiffres"></div>
+            <div class="field full"><label for="customer-api-code-email">Code fourni par MATA-PAY ADMIN</label><input id="customer-api-code-email" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Saisissez le code à 6 chiffres"></div>
           </div>
           <div class="account-security-actions">
             <button class="btn" type="button" id="customer-api-register">Créer mon compte</button>
             <button class="btn btn-light" type="button" id="customer-api-verify">Confirmer mon e-mail</button>
-            <button class="btn btn-light" type="button" id="customer-api-resend">Renvoyer le code</button>
+            <button class="btn btn-light" type="button" id="customer-api-resend">Demander un nouveau code à l’administrateur</button>
             <button class="btn btn-light" type="button" id="customer-api-login">Se connecter</button>
             <button class="btn btn-light" type="button" id="customer-api-switch" hidden>Se connecter à un autre compte</button>
             <button class="btn btn-light" type="button" id="customer-api-logout" hidden>Se déconnecter</button>
           </div>
           <div class="notice" id="customer-api-profile" style="margin-top:16px" aria-live="polite">Aucun compte connecté.</div>
-          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Inscription par e-mail disponible. Confirmez le code reçu pour activer votre compte.</p>
+          <p class="stat-note" id="customer-api-status" role="status" aria-live="polite" style="margin-top:10px">Inscription disponible. Un administrateur autorisé génère le code de confirmation depuis MATA-PAY ADMIN.</p>
           <p class="stat-note" id="client-api-status" role="status" aria-live="polite" hidden>Serveur non configuré.</p>
           <p class="stat-note" id="client-api-details" hidden>L’adresse du serveur est gérée par MATA-PAY.</p>
         </section>
@@ -2109,11 +2109,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const smsMode=verificationMethod.value==="sms";
     emailField.required=!smsMode;
     emailField.closest(".field").querySelector("label").textContent=smsMode?"Adresse e-mail (facultative)":"Adresse e-mail";
-    verificationCodeField.closest(".field").querySelector("label").textContent=smsMode?"Code reçu par SMS":"Code reçu par e-mail";
+    verificationCodeField.closest(".field").querySelector("label").textContent=smsMode?"Code reçu par SMS":"Code fourni par MATA-PAY ADMIN";
     verificationCodeField.placeholder="Code à 6 chiffres";
     customerApiStatus.textContent=smsMode
-      ?"Le numéro de téléphone sera vérifié par le service SMS centralisé de MATA-PAY. Son fournisseur doit être configuré par l’administrateur avant l’envoi des codes."
-      :"L’adresse e-mail sera vérifiée avant l’activation du compte.";
+      ?"Le parcours SMS n’est pas activé."
+      :"Après votre inscription, un administrateur autorisé générera le code depuis MATA-PAY ADMIN et vous le communiquera.";
   }
   verificationMethod.addEventListener("change",updateVerificationMode);
   updateVerificationMode();
@@ -2151,37 +2151,18 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       gender:data.gender,country:data.country,city:data.city,
       district:data.district,neighborhood:data.neighborhood
     };
-    let result;
-    try{
-      result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
-    }catch(error){
-      const message=error instanceof Error?error.message:"";
-      const mailSendFailure=!smsMode&&(/code/i.test(message)&&/(envoy|envoi|send|mail)/i.test(message)||/impossible de créer ce compte avec cette adresse e-mail|adresse e-mail.*déjà utilisée|email.*already exists|email.*already registered/i.test(message));
-      if(!mailSendFailure)throw error;
-      // Le serveur peut avoir créé le compte avant l'échec du fournisseur e-mail.
-      // On conserve l'adresse et on dirige vers la vérification/renvoi sans recréer le compte.
-      customerApiProfile.textContent="Compte créé : "+data.fullName+" · "+data.email+" · En attente de vérification.";
-      document.getElementById("customer-api-password").value="";
-      document.getElementById("customer-api-password-confirm").value="";
-      const gate=document.getElementById("customer-auth-gate");
-      gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre compte est créé. Le premier envoi du code a échoué. Utilisez « Renvoyer le code » pour réessayer à "+data.email+".";
-      document.getElementById("gate-code").value="";
-      customerApiStatus.textContent="Compte créé, mais le code n’a pas pu être envoyé. Ne recommencez pas l’inscription : appuyez sur « Renvoyer le code » ou contactez l’assistance si le problème persiste.";
-      document.getElementById("gate-code").focus();
-      return;
-    }
+    const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
     customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
     document.getElementById("customer-api-password").value="";
+    document.getElementById("customer-api-password-confirm").value="";
     customerApiStatus.textContent=smsMode
-      ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."
-      :"Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre adresse.";
+      ?"Le parcours de vérification SMS n’est pas activé."
+      :"Votre compte est enregistré. Présentez votre adresse e-mail à un administrateur autorisé : il générera votre code dans MATA-PAY ADMIN et vous le communiquera.";
     if(!smsMode){
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Saisissez le code à 6 chiffres envoyé à "+data.email+".";
+      document.getElementById("customer-auth-title").textContent="Confirmation de votre adresse e-mail";
+      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Un administrateur autorisé doit générer votre code dans MATA-PAY ADMIN puis vous le communiquer. Le code expire après 10 minutes.";
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
     }
@@ -2215,7 +2196,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     }else{
       if(!data.email)throw new Error("Saisissez l’adresse e-mail utilisée lors de l’inscription.");
       await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
-      customerApiStatus.textContent="Si un compte est en attente pour cette adresse, un nouveau code a été envoyé. Vérifiez votre boîte e-mail.";
+      customerApiStatus.textContent="Si votre compte est en attente, demandez à un administrateur autorisé de générer un nouveau code dans MATA-PAY ADMIN puis de vous le communiquer.";
     }
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{

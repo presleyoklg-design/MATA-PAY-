@@ -2557,7 +2557,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
   document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
+  const gatePasswordConfirmationField=document.getElementById("gate-confirm-password");
+  gatePasswordConfirmationField.addEventListener("input",()=>gatePasswordConfirmationField.setCustomValidity(""));
   document.getElementById("gate-register").addEventListener("click",()=>{
+    gatePasswordConfirmationField.setCustomValidity("");
     const status=document.getElementById("gate-status");
     const registrationFields=document.getElementById("gate-register-fields");
     const requiredFields=[...registrationFields.querySelectorAll("input[required],select[required]")];

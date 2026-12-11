@@ -3,6 +3,7 @@ name: Validate MATA-PAY Client
 on:
   push:
     branches:
+      - main
       - stabilisation-pwa-client-2026-12-04
   pull_request:
     branches:

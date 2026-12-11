@@ -1035,7 +1035,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <div id="gate-photo-step" class="gate-photo-step" hidden>
         <div class="gate-photo-symbol" aria-hidden="true">◎</div>
         <h2>Ajoutez votre photo de profil</h2>
-        <p>Cette étape est obligatoire pour terminer votre inscription et accéder à MATA-PAY.</p>
+        <p>Ajoutez une photo si vous le souhaitez. Vous pourrez aussi le faire plus tard depuis votre compte.</p>
         <div class="gate-photo-preview" id="gate-photo-preview">M</div>
         <input id="gate-photo-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <button type="button" class="customer-auth-primary" id="gate-photo-choose">Choisir une photo</button>
@@ -2199,9 +2199,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       document.getElementById("gate-login-email").value=data.email;
       document.getElementById("gate-login-password").value="";
       document.getElementById("customer-auth-gate").classList.remove("verification-step");
-      showGatePhotoStep(false);
-      document.getElementById("customer-auth-title").textContent="Adresse e-mail confirmée";
-      document.getElementById("customer-auth-subtitle").textContent="Votre adresse est confirmée. Ajoutez maintenant votre photo de profil pour terminer votre inscription.";
+document.getElementById("customer-auth-title").textContent="Adresse e-mail confirmée";
+      document.getElementById("customer-auth-subtitle").textContent="Votre adresse est confirmée. Vous pouvez maintenant vous connecter à MATA-PAY.";
     }
   }));
   document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
@@ -2230,13 +2229,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     customerApiLogout.hidden=false;
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent="Session ouverte. Le jeton reste uniquement en mémoire jusqu’au rechargement de la page.";
-    if(!hasLocalProfilePhoto()){
-      showGatePhotoStep(true);
-      document.getElementById("customer-auth-title").textContent="Une dernière étape";
-      document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";
-      return;
-    }
-    activateCustomerApp();
+activateCustomerApp();
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
@@ -2472,7 +2465,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const gate=document.getElementById("customer-auth-gate");
     gate.classList.add("photo-step");gate.classList.remove("verification-step");
     document.getElementById("gate-photo-step").hidden=false;
-    document.getElementById("gate-photo-continue").disabled=!hasLocalProfilePhoto();
+    document.getElementById("gate-photo-continue").disabled=false;
     let saved=null;try{saved=localStorage.getItem(GATE_PROFILE_PHOTO_KEY);}catch(_){}
     const preview=document.getElementById("gate-photo-preview");
     if(saved)preview.innerHTML='<img src="'+saved+'" alt="Aperçu de la photo de profil">';else preview.textContent="M";
@@ -2505,14 +2498,13 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     reader.onerror=()=>{alert("La lecture de la photo a échoué.");gatePhotoFile.value="";};reader.readAsDataURL(file);
   });
   document.getElementById("gate-photo-continue").addEventListener("click",()=>{
-    if(!hasLocalProfilePhoto()){document.getElementById("gate-status").textContent="Ajoutez une photo de profil pour continuer.";return;}
     document.getElementById("customer-auth-gate").classList.remove("photo-step");
     document.getElementById("gate-photo-step").hidden=true;
     if(pendingPhotoLogin){activateCustomerApp();pendingPhotoLogin=false;return;}
     setGateMode("login");
-    document.getElementById("customer-auth-title").textContent="Photo de profil enregistrée";
+    document.getElementById("customer-auth-title").textContent=hasLocalProfilePhoto()?"Photo de profil enregistrée":"Inscription terminée";
     document.getElementById("customer-auth-subtitle").textContent="Votre inscription est terminée. Connectez-vous pour accéder à MATA-PAY.";
-    document.getElementById("gate-status").textContent="Votre photo est enregistrée sur cet appareil. Vous pouvez maintenant vous connecter.";
+    document.getElementById("gate-status").textContent=hasLocalProfilePhoto()?"Votre photo est enregistrée sur cet appareil.":"Vous avez choisi de continuer sans photo. Vous pourrez en ajouter une plus tard.";
   });
   function activateDemoApp(){
     document.body.classList.add("customer-authenticated","demo-mode-active");

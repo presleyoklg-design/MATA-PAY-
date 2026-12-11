@@ -2045,7 +2045,9 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const payload=await response.json().catch(()=>({message:"Réponse du serveur illisible."}));
     if(!response.ok){
       const details=Array.isArray(payload.message)?payload.message.filter(Boolean).join(" · "):typeof payload.message==="string"?payload.message:typeof payload.error==="string"?payload.error:"";
-      throw new Error(details||"La requête a échoué (HTTP "+response.status+").");
+      const failure=new Error(details||"La requête a échoué (HTTP "+response.status+").");
+      failure.status=response.status;
+      throw failure;
     }
     return payload;
   }
@@ -2686,7 +2688,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       customerApiLogout.hidden=false;customerApiStatus.textContent="Session restaurée sur cet appareil.";
       if(!hasLocalProfilePhoto()){showGatePhotoStep(true);document.getElementById("customer-auth-title").textContent="Une dernière étape";document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";return}
       activateCustomerApp();
-    }catch(error){customerSessionToken=null;try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}deactivateCustomerApp();customerApiStatus.textContent="Votre session a expiré. Connectez-vous à nouveau."}
+    }catch(error){
+      if(error&&[401,403].includes(error.status)){
+        customerSessionToken=null;try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}
+        deactivateCustomerApp();customerApiStatus.textContent="Votre session a expiré ou a été révoquée. Connectez-vous à nouveau.";
+      }else{
+        customerApiStatus.textContent="Le serveur est momentanément indisponible. Votre session est conservée sur cet appareil. Réessayez en actualisant la page.";
+      }
+    }
   }
   restoreCustomerSession();
 </script>

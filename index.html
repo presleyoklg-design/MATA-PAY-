@@ -2032,6 +2032,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     finally{apiCheckButton.disabled=false;}
   });
 
+  const CUSTOMER_SESSION_STORAGE_KEY="mata-pay-customer-session-v1";
   let customerSessionToken=null;
   const customerApiStatus=document.getElementById("customer-api-status");
   const customerApiProfile=document.getElementById("customer-api-profile");
@@ -2222,12 +2223,13 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     if(!identifier||!data.password)throw new Error(smsMode?"Saisissez votre numéro et votre mot de passe.":"Saisissez votre adresse e-mail et votre mot de passe.");
     const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify(smsMode?{phone:identifier,password:data.password}:{email:identifier,password:data.password})});
     customerSessionToken=session.accessToken;
+    localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
     const profile=await customerApiRequest("/customers/me",{method:"GET"});
     applyCustomerProfile(profile);
     customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"") +" · "+profile.status;
     customerApiLogout.hidden=false;
     document.getElementById("customer-api-password").value="";
-    customerApiStatus.textContent="Session ouverte. Le jeton reste uniquement en mémoire jusqu’au rechargement de la page.";
+    customerApiStatus.textContent="Session ouverte. Vous resterez connecté sur cet appareil jusqu’à la déconnexion ou l’expiration de la session.";
     if(!hasLocalProfilePhoto()){
       showGatePhotoStep(true);
       document.getElementById("customer-auth-title").textContent="Une dernière étape";
@@ -2238,7 +2240,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
-    customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
+    customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
     customerApiStatus.textContent="Session fermée.";deactivateCustomerApp();
   }));
 
@@ -2605,7 +2607,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   });
   document.getElementById("customer-api-switch").addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
-    customerSessionToken=null;customerApiProfile.textContent="Aucun compte client connecté.";
+    customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);customerApiProfile.textContent="Aucun compte client connecté.";
     customerApiLogout.hidden=true;deactivateCustomerApp();
   }));
 
@@ -2673,6 +2675,20 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     showSlide(0); startAuto();
   });
 
+  async function restoreCustomerSession(){
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)||"null")}catch{}
+    if(!saved||typeof saved.accessToken!=="string"||!saved.expiresAt||Date.parse(saved.expiresAt)<=Date.now()){try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}return}
+    customerSessionToken=saved.accessToken;
+    try{
+      const profile=await customerApiRequest("/customers/me",{method:"GET"});
+      applyCustomerProfile(profile);
+      customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
+      customerApiLogout.hidden=false;customerApiStatus.textContent="Session restaurée sur cet appareil.";
+      if(!hasLocalProfilePhoto()){showGatePhotoStep(true);document.getElementById("customer-auth-title").textContent="Une dernière étape";document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";return}
+      activateCustomerApp();
+    }catch(error){customerSessionToken=null;try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}deactivateCustomerApp();customerApiStatus.textContent="Votre session a expiré. Connectez-vous à nouveau."}
+  }
+  restoreCustomerSession();
 </script>
 
 <script>

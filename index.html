@@ -1031,12 +1031,17 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       </section>
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
-        <div class="form-grid">
-          <div class="field"><label for="gate-password">Création du mot de passe</label><div class="password-visibility-wrap"><input id="gate-password" type="password" autocomplete="new-password" minlength="12" placeholder="12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
-          <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><div class="password-visibility-wrap"><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" placeholder="Répétez les 12 caractères minimum" required><button class="password-visibility-toggle" type="button" data-password-toggle="gate-confirm-password" aria-label="Afficher la confirmation du mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
-        </div>
+        <p class="customer-auth-note">MATA-PAY génère automatiquement un mot de passe sécurisé. Il sera affiché une seule fois après l’enregistrement réussi de votre demande.</p>
+        <input id="gate-password" type="hidden" autocomplete="new-password">
+        <input id="gate-confirm-password" type="hidden" autocomplete="new-password">
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
+      <section id="generated-password-panel" class="account-form-section" hidden aria-live="polite">
+        <h3>Votre mot de passe MATA-PAY</h3>
+        <p>Conservez-le immédiatement dans un endroit sûr. Il ne sera plus affiché après avoir quitté cette page.</p>
+        <p id="generated-password-value" style="font-weight:800;font-size:1.1rem;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all"></p>
+        <button type="button" class="customer-auth-primary" id="generated-password-copy">Copier mon mot de passe</button>
+      </section>
       <div id="gate-photo-step" class="gate-photo-step" hidden>
         <div class="gate-photo-symbol" aria-hidden="true">◎</div>
         <h2>Ajoutez votre photo de profil</h2>
@@ -2161,6 +2166,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       district:data.district,neighborhood:data.neighborhood
     };
     const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
+    if(pendingGeneratedRegistrationPassword){
+      document.getElementById("generated-password-value").textContent=pendingGeneratedRegistrationPassword;
+      document.getElementById("generated-password-panel").hidden=false;
+      pendingGeneratedRegistrationPassword="";
+    }
     customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
     document.getElementById("customer-api-password").value="";
     document.getElementById("customer-api-password-confirm").value="";
@@ -2549,6 +2559,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
   document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
+  let pendingGeneratedRegistrationPassword="";
+  function generateCustomerPassword(){
+    const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*-_";
+    const bytes=new Uint8Array(24);
+    if(!window.crypto||typeof window.crypto.getRandomValues!=="function")throw new Error("La génération sécurisée du mot de passe n’est pas disponible sur cet appareil.");
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes,byte=>alphabet[byte%alphabet.length]).join("");
+  }
   document.getElementById("gate-register").addEventListener("click",()=>{
     const status=document.getElementById("gate-status");
     const registrationFields=document.getElementById("gate-register-fields");
@@ -2560,27 +2578,25 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       invalidField.reportValidity();
       return;
     }
-    const password=document.getElementById("gate-password").value;
-    const confirmation=document.getElementById("gate-confirm-password").value;
-    if(password.length<12){
-      status.textContent="Le mot de passe doit contenir au moins 12 caractères.";
-      document.getElementById("gate-password").focus();
-      return;
-    }
-    if(password!==confirmation){
-      status.textContent="Les deux mots de passe ne correspondent pas.";
-      document.getElementById("gate-confirm-password").setCustomValidity("Les mots de passe doivent être identiques.");
-      document.getElementById("gate-confirm-password").focus();
-      document.getElementById("gate-confirm-password").reportValidity();
-      return;
-    }
-    document.getElementById("gate-confirm-password").setCustomValidity("");
-    status.textContent="Vérification de vos informations et connexion au serveur MATA-PAY…";
     try{
+      if(!pendingGeneratedRegistrationPassword)pendingGeneratedRegistrationPassword=generateCustomerPassword();
+      document.getElementById("gate-password").value=pendingGeneratedRegistrationPassword;
+      document.getElementById("gate-confirm-password").value=pendingGeneratedRegistrationPassword;
+      status.textContent="Mot de passe sécurisé généré. Vérification de vos informations et connexion au serveur MATA-PAY…";
       copyGateRegistrationFields();
       document.getElementById("customer-api-register").click();
     }catch(error){
       status.textContent="Impossible de lancer l’inscription : "+(error instanceof Error?error.message:"erreur technique.");
+    }
+  });
+  document.getElementById("generated-password-copy").addEventListener("click",async()=>{
+    const value=document.getElementById("generated-password-value").textContent||"";
+    if(!value)return;
+    try{
+      await navigator.clipboard.writeText(value);
+      document.getElementById("gate-status").textContent="Mot de passe copié. Conservez-le dans un endroit sûr.";
+    }catch(_){
+      document.getElementById("gate-status").textContent="Sélectionnez le mot de passe affiché pour le copier manuellement.";
     }
   });
   document.getElementById("gate-verify").addEventListener("click",()=>{

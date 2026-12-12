@@ -1744,6 +1744,16 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e7ece7}.row span{color:#7c8980}.status{color:#124b35;font-weight:bold}
 .note{color:#7c8980;font-size:12px;line-height:1.6;margin-top:24px}button{background:#124b35;color:white;border:0;border-radius:8px;padding:13px 18px;margin-top:20px;font-weight:bold}
 @media print{body{background:#fff;padding:0}.receipt{border:0;margin:0 auto}button{display:none}}
+
+/* Les images de présentation ne sont pas des éléments interactifs ni téléchargeables au toucher. */
+img{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  user-drag:none;
+  pointer-events:none;
+}
 </style></head><body><main class="receipt">
 <h1>MATA-PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
 <div class="row"><span>Formule</span><strong>${safe(operation.product)}</strong></div><div class="row"><span>Date et heure</span><strong>${safe(operation.date)}</strong></div>${operation.maturityDate?`<div class="row"><span>Échéance indicative (un an)</span><strong>${safe(operation.maturityDate)}</strong></div>`:""}
@@ -2839,6 +2849,19 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 })();
 </script>
 
+
+<script id="matapay-protect-display-images">
+(function(){
+  // Bloquer le menu contextuel et le glissement d'images du navigateur.
+  document.addEventListener("contextmenu",function(event){
+    if(event.target && event.target.closest && event.target.closest("img")) event.preventDefault();
+  });
+  document.addEventListener("dragstart",function(event){
+    if(event.target && event.target.closest && event.target.closest("img")) event.preventDefault();
+  });
+  document.querySelectorAll("img").forEach(function(img){img.draggable=false;});
+})();
+</script>
 </body>
 </html>
 

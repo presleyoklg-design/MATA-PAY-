@@ -1031,9 +1031,9 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       </section>
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
-        <p class="customer-auth-note">Votre mot de passe est généré automatiquement par MATA-PAY. Les deux champs se rempliront au lancement de l’inscription. Le mot de passe complet sera affiché une seule fois après l’enregistrement réussi de votre demande.</p>
-        <div class="field"><label for="gate-password">Mot de passe généré</label><input id="gate-password" type="password" autocomplete="new-password" readonly aria-readonly="true" placeholder="Généré automatiquement"></div>
-        <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><input id="gate-confirm-password" type="password" autocomplete="new-password" readonly aria-readonly="true" placeholder="Remplie automatiquement"></div>
+        <p class="customer-auth-note">Choisissez votre mot de passe, puis saisissez-le une deuxième fois pour le confirmer. Les deux saisies doivent être identiques.</p>
+        <div class="field"><label for="gate-password">Créer mon mot de passe</label><input id="gate-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="12 caractères minimum" required></div>
+        <div class="field"><label for="gate-confirm-password">Confirmer mon mot de passe</label><input id="gate-confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Répétez votre mot de passe" required></div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
       <div id="gate-photo-step" class="gate-photo-step" hidden>
@@ -1046,19 +1046,18 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <button type="button" class="customer-auth-primary" id="gate-photo-continue" disabled>Continuer</button>
         <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
       </div>
-      <p class="customer-auth-note">Aucun fournisseur d’e-mail n’est nécessaire. Pour chaque nouveau compte, le code est généré automatiquement par MATA-PAY et communiqué par MATA-PAY ADMIN après vérification. Une adresse déjà liée à un compte ne peut pas créer un doublon. La création de compte est réservée aux personnes majeures.</p>
+      <p class="customer-auth-note">Aucun e-mail ni SMS n’est envoyé. Après vérification de vos informations et de votre mot de passe, MATA-PAY génère automatiquement un code d’activation à 6 chiffres et l’affiche ici. Une adresse déjà liée à un compte ne peut pas créer de doublon. La création de compte est réservée aux personnes majeures.</p>
     </div>
-      <section id="generated-password-panel" class="account-form-section" hidden aria-live="polite">
-        <h3>Votre mot de passe MATA-PAY</h3>
-        <p>Conservez-le immédiatement dans un endroit sûr. Il ne sera plus affiché après avoir quitté cette page.</p>
-        <p id="generated-password-value" style="font-weight:800;font-size:1.1rem;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all"></p>
-        <button type="button" class="customer-auth-primary" id="generated-password-copy">Copier mon mot de passe</button>
+      <section id="verification-code-panel" class="account-form-section" hidden aria-live="polite">
+        <h3>Votre code d’activation MATA-PAY</h3>
+        <p>Ce code est valable pendant 10 minutes et ne peut être utilisé qu’une seule fois.</p>
+        <p id="verification-code-value" style="font-weight:800;font-size:1.4rem;letter-spacing:.18em;overflow-wrap:anywhere;user-select:all"></p>
+        <button type="button" class="customer-auth-primary" id="verification-code-copy">Copier le code</button>
       </section>
     <div class="customer-auth-verification">
-      <label for="gate-code">Code de confirmation communiqué par MATA-PAY ADMIN</label>
+      <label for="gate-code">Code d’activation MATA-PAY</label>
       <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
       <button type="button" id="gate-verify">Activer mon compte</button>
-      <button type="button" id="gate-resend">Demander de l’aide à MATA-PAY ADMIN</button>
     </div>
     <div id="gate-login-fields" hidden>
       <label for="gate-login-email">Adresse e-mail</label>
@@ -2166,31 +2165,28 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       district:data.district,neighborhood:data.neighborhood
     };
     const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
-    if(pendingGeneratedRegistrationPassword){
-      document.getElementById("generated-password-value").textContent=pendingGeneratedRegistrationPassword;
-      document.getElementById("generated-password-panel").hidden=false;
-      pendingGeneratedRegistrationPassword="";
-    }
     customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
     document.getElementById("customer-api-password").value="";
     document.getElementById("customer-api-password-confirm").value="";
-    customerApiStatus.textContent=smsMode
-      ?"Le parcours de vérification SMS n’est pas activé."
-      :"Votre demande est enregistrée. Aucun e-mail de confirmation n’est envoyé : le code est généré automatiquement par MATA-PAY et communiqué par MATA-PAY ADMIN après vérification.";
-    if(!smsMode){
+    if(!smsMode&&result.verificationCode){
+      document.getElementById("verification-code-value").textContent=result.verificationCode;
+      document.getElementById("verification-code-panel").hidden=false;
+      customerApiStatus.textContent="Votre code d’activation est affiché dans MATA-PAY. Saisissez-le ci-dessous dans les 10 minutes.";
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
       document.getElementById("customer-auth-title").textContent="Activation de votre compte";
-      document.getElementById("customer-auth-subtitle").textContent="Saisissez le code communiqué par MATA-PAY ADMIN après vérification. Le code expire après 10 minutes.";
+      document.getElementById("customer-auth-subtitle").textContent="Saisissez le code d’activation affiché par MATA-PAY. Il expire après 10 minutes.";
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
+    }else{
+      customerApiStatus.textContent="La demande n’a pas généré de nouveau code. Cette adresse est peut-être déjà associée à un compte : essayez de vous connecter.";
     }
   }));
   document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
     const code=verificationCodeField.value.trim();
     const smsMode=verificationMethod.value==="sms";
-    if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le numéro ou l’e-mail utilisé et le code à 6 chiffres communiqué par MATA-PAY ADMIN.");
+    if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le code d’activation à 6 chiffres affiché dans MATA-PAY.");
     await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
     customerApiStatus.textContent=smsMode
       ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."
@@ -2551,10 +2547,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   function setGateMode(mode){
     const registering=mode==="register";
     if(!registering){
-      const generatedPanel=document.getElementById("generated-password-panel");
-      const generatedValue=document.getElementById("generated-password-value");
-      if(generatedPanel)generatedPanel.hidden=true;
-      if(generatedValue)generatedValue.textContent="";
+      const verificationPanel=document.getElementById("verification-code-panel");
+      const verificationValue=document.getElementById("verification-code-value");
+      if(verificationPanel)verificationPanel.hidden=true;
+      if(verificationValue)verificationValue.textContent="";
     }
     document.getElementById("gate-register-fields").hidden=!registering;
     document.getElementById("gate-login-fields").hidden=registering;
@@ -2565,14 +2561,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   document.getElementById("gate-mode-register").addEventListener("click",()=>setGateMode("register"));
   document.getElementById("gate-mode-login").addEventListener("click",()=>setGateMode("login"));
-  let pendingGeneratedRegistrationPassword="";
-  function generateCustomerPassword(){
-    const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*-_";
-    const bytes=new Uint8Array(24);
-    if(!window.crypto||typeof window.crypto.getRandomValues!=="function")throw new Error("La génération sécurisée du mot de passe n’est pas disponible sur cet appareil.");
-    window.crypto.getRandomValues(bytes);
-    return Array.from(bytes,byte=>alphabet[byte%alphabet.length]).join("");
-  }
   document.getElementById("gate-register").addEventListener("click",()=>{
     const status=document.getElementById("gate-status");
     const registrationFields=document.getElementById("gate-register-fields");
@@ -2584,26 +2572,19 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       invalidField.reportValidity();
       return;
     }
-    try{
-      if(!pendingGeneratedRegistrationPassword)pendingGeneratedRegistrationPassword=generateCustomerPassword();
-      document.getElementById("gate-password").value=pendingGeneratedRegistrationPassword;
-      document.getElementById("gate-confirm-password").value=pendingGeneratedRegistrationPassword;
-      status.textContent="Mot de passe sécurisé généré et champs de sécurité remplis automatiquement. Vérification de vos informations et connexion au serveur MATA-PAY…";
-      copyGateRegistrationFields();
-      document.getElementById("customer-api-register").click();
-    }catch(error){
-      status.textContent="Impossible de lancer l’inscription : "+(error instanceof Error?error.message:"erreur technique.");
-    }
+    const password=document.getElementById("gate-password").value;
+    const confirmation=document.getElementById("gate-confirm-password").value;
+    if(password.length<12){status.textContent="Votre mot de passe doit contenir au moins 12 caractères.";document.getElementById("gate-password").focus();return;}
+    if(password!==confirmation){status.textContent="Les deux mots de passe ne correspondent pas.";document.getElementById("gate-confirm-password").focus();return;}
+    copyGateRegistrationFields();
+    status.textContent="Vos informations et votre mot de passe sont prêts. Vérification auprès du serveur MATA-PAY…";
+    document.getElementById("customer-api-register").click();
   });
-  document.getElementById("generated-password-copy").addEventListener("click",async()=>{
-    const value=document.getElementById("generated-password-value").textContent||"";
+  document.getElementById("verification-code-copy").addEventListener("click",async()=>{
+    const value=document.getElementById("verification-code-value").textContent||"";
     if(!value)return;
-    try{
-      await navigator.clipboard.writeText(value);
-      document.getElementById("gate-status").textContent="Mot de passe copié. Conservez-le dans un endroit sûr.";
-    }catch(_){
-      document.getElementById("gate-status").textContent="Sélectionnez le mot de passe affiché pour le copier manuellement.";
-    }
+    try{await navigator.clipboard.writeText(value);document.getElementById("gate-status").textContent="Code copié. Saisissez-le pour activer votre compte.";}
+    catch(_){document.getElementById("gate-status").textContent="Sélectionnez le code affiché pour le copier manuellement.";}
   });
   document.getElementById("gate-verify").addEventListener("click",()=>{
     document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();

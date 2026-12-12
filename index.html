@@ -878,7 +878,13 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     }
     .topbar > .topbar-brand-logo { grid-column: 1; grid-row: 1; visibility: visible !important; opacity: 1 !important; }
     .topbar > #page-title { grid-column: 2; grid-row: 1; justify-self: start; min-width: 0; }
-    .topbar > .topbar-profile-button { grid-column: 3; grid-row: 1; justify-self: center; }
+    .topbar > .topbar-profile-wrap { grid-column: 3; grid-row: 1; justify-self: center; position: relative; }
+    .topbar-profile-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:30;display:flex;flex-direction:column;gap:7px;min-width:165px;padding:9px;background:#fff;border:1px solid #D8E5DB;border-radius:13px;box-shadow:0 8px 24px rgba(18,75,53,.18)}
+    .topbar-profile-menu[hidden]{display:none}
+    .topbar-profile-menu button{width:100%;padding:11px 12px;border:0;border-radius:9px;background:#F2F7F3;color:#124B35;text-align:left;font:600 12px sans-serif;cursor:pointer}
+    .topbar-profile-menu button:active{background:#E5EFE7}
+    body.dark-mode .topbar-profile-menu{background:#14221b;border-color:#2a3b31}
+    body.dark-mode .topbar-profile-menu button{background:#203b2b;color:#e5eee8}
     .topbar > .settings-corner { grid-column: 4; grid-row: 1; justify-self: end; margin-left: 0; width: auto; }
 
 
@@ -1096,7 +1102,13 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     <header class="topbar">
       <img class="topbar-brand-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="44" height="44">
       <h2 id="page-title">Tableau de bord</h2>
-      <button class="topbar-profile-button" type="button" data-profile-view="true" aria-label="Afficher ma photo de profil" title="Ma photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span></button>
+      <div class="topbar-profile-wrap">
+        <button class="topbar-profile-button" type="button" id="topbar-profile-toggle" aria-label="Personnaliser ma photo de profil" title="Personnaliser ma photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span></button>
+        <div class="topbar-profile-menu" id="topbar-profile-menu" hidden>
+          <button type="button" id="topbar-profile-gallery">Choisir une photo</button>
+          <button type="button" id="topbar-profile-camera">Prendre une photo</button>
+        </div>
+      </div>
       <div class="user settings-corner">
         <button class="settings-icon-button" type="button" data-page="account" aria-label="Paramètres" title="Paramètres">
           <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
@@ -1520,7 +1532,15 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     profilePhotoViewer.hidden=false;
     document.body.style.overflow="hidden";
   }
-  const topbarProfileButton=document.querySelector("[data-profile-view]");
+  const topbarProfileButton=document.getElementById("topbar-profile-toggle");
+  const topbarProfileMenu=document.getElementById("topbar-profile-menu");
+  if(topbarProfileButton&&topbarProfileMenu){
+    topbarProfileButton.addEventListener("click",()=>{topbarProfileMenu.hidden=!topbarProfileMenu.hidden;});
+    document.getElementById("topbar-profile-gallery").addEventListener("click",()=>{topbarProfileMenu.hidden=true;profilePhotoInput.click();});
+    document.getElementById("topbar-profile-camera").addEventListener("click",()=>{topbarProfileMenu.hidden=true;profileCameraInput.click();});
+    document.addEventListener("click",event=>{if(!event.target.closest(".topbar-profile-wrap"))topbarProfileMenu.hidden=true;});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")topbarProfileMenu.hidden=true;});
+  }
   if(topbarProfileButton)topbarProfileButton.addEventListener("click",openProfilePhoto);
   profilePhotoTrigger.addEventListener("click",()=>{profileActions.hidden=!profileActions.hidden;profilePhotoChoices.hidden=true;});
   document.getElementById("account-edit-photo").addEventListener("click",()=>{profileActions.hidden=false;profilePhotoChoices.hidden=false;document.getElementById("profile-gallery-button").focus();});

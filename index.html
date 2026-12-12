@@ -2794,7 +2794,16 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   button.textContent="Installer MATA-PAY";
   button.setAttribute("aria-label","Installer MATA-PAY sur cet appareil");
   button.style.cssText="position:fixed;z-index:9999;right:14px;bottom:14px;background:#124B35;color:#fff;border:2px solid #D9AD45;border-radius:24px;padding:12px 16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.2);";
+  function isInstalled(){
+    return window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      navigator.standalone === true;
+  }
+  function syncInstallButton(){
+    button.hidden=isInstalled();
+  }
   button.addEventListener("click",async function(){
+    if(isInstalled()){button.hidden=true;return;}
     if(!installPrompt){
       if(statusText())statusText("Pour installer MATA-PAY : ouvrez le menu ⋮ de Chrome puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
       else alert("Pour installer MATA-PAY : ouvrez le menu ⋮ de Chrome puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
@@ -2803,19 +2812,29 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     installPrompt.prompt();
     await installPrompt.userChoice.catch(()=>null);
     installPrompt=null;
-    button.hidden=true;
+    syncInstallButton();
   });
   function statusText(message){
     const el=document.getElementById("gate-status");
     if(el){el.textContent=message;return true;}
     return false;
   }
-  function installed(){button.hidden=true;}
-  button.hidden=false;
-  document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(button);});
+  function installed(){installPrompt=null;button.hidden=true;}
+  syncInstallButton();
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.appendChild(button);
+    syncInstallButton();
+  });
   if(document.body)document.body.appendChild(button);
-  window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();installPrompt=event;button.hidden=false;button.textContent="Installer MATA-PAY";});
+  window.addEventListener("beforeinstallprompt",function(event){
+    event.preventDefault();
+    if(isInstalled())return;
+    installPrompt=event;
+    button.hidden=false;
+    button.textContent="Installer MATA-PAY";
+  });
   window.addEventListener("appinstalled",installed);
+  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",syncInstallButton);
 })();
 </script>
 

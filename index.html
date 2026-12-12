@@ -1647,6 +1647,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", "my-account":"Mon compte", account:"Paramètres" };
 
   let lastExitBackPress=0;
+  let allowExitBackNavigation=false;
   let backHintTimer=null;
   function showExitBackHint(){
     let hint=document.getElementById("matapay-back-hint");
@@ -1681,6 +1682,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     updateInterface();
   }
   window.addEventListener("popstate",event=>{
+    if(allowExitBackNavigation){allowExitBackNavigation=false;return;}
     if(!document.body.classList.contains("customer-authenticated"))return;
     const state=event.state;
     if(state&&state.matapay&&Object.prototype.hasOwnProperty.call(titles,state.page)){
@@ -1698,6 +1700,9 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     const now=Date.now();
     if(now-lastExitBackPress<=2000){
       lastExitBackPress=0;
+      allowExitBackNavigation=true;
+      history.back();
+      setTimeout(()=>{allowExitBackNavigation=false;},700);
       return;
     }
     lastExitBackPress=now;

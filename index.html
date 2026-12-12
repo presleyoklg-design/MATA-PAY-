@@ -1031,9 +1031,9 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       </section>
       <section class="account-form-section">
         <h3>Sécurité du compte</h3>
-        <p class="customer-auth-note">MATA-PAY génère automatiquement un mot de passe sécurisé. Il sera affiché une seule fois après l’enregistrement réussi de votre demande.</p>
-        <input id="gate-password" type="hidden" autocomplete="new-password">
-        <input id="gate-confirm-password" type="hidden" autocomplete="new-password">
+        <p class="customer-auth-note">Votre mot de passe est généré automatiquement par MATA-PAY. Les deux champs se rempliront au lancement de l’inscription. Le mot de passe complet sera affiché une seule fois après l’enregistrement réussi de votre demande.</p>
+        <div class="field"><label for="gate-password">Mot de passe généré</label><input id="gate-password" type="password" autocomplete="new-password" readonly aria-readonly="true" placeholder="Généré automatiquement"></div>
+        <div class="field"><label for="gate-confirm-password">Confirmation du mot de passe</label><input id="gate-confirm-password" type="password" autocomplete="new-password" readonly aria-readonly="true" placeholder="Remplie automatiquement"></div>
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
       <div id="gate-photo-step" class="gate-photo-step" hidden>
@@ -2588,7 +2588,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       if(!pendingGeneratedRegistrationPassword)pendingGeneratedRegistrationPassword=generateCustomerPassword();
       document.getElementById("gate-password").value=pendingGeneratedRegistrationPassword;
       document.getElementById("gate-confirm-password").value=pendingGeneratedRegistrationPassword;
-      status.textContent="Mot de passe sécurisé généré. Vérification de vos informations et connexion au serveur MATA-PAY…";
+      status.textContent="Mot de passe sécurisé généré et champs de sécurité remplis automatiquement. Vérification de vos informations et connexion au serveur MATA-PAY…";
       copyGateRegistrationFields();
       document.getElementById("customer-api-register").click();
     }catch(error){

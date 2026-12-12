@@ -1023,7 +1023,7 @@ body.dark-mode .nav-btn .nav-icon{color:inherit}
 <body>
 <section id="customer-auth-gate" class="customer-auth-gate" aria-labelledby="customer-auth-title">
   <div class="customer-auth-card">
-    <div class="customer-auth-brand"><img class="customer-auth-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="64" height="64"><div class="customer-auth-brand-copy">MATA-PAY <span>ÉPARGNE &amp; MICROFINANCE</span></div></div>
+    <div class="customer-auth-brand"><img class="customer-auth-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="64" height="64"><div class="customer-auth-brand-copy">MATA-PAY <span>ÉPARGNE &amp; MICROFINANCE</span></div><label class="language-picker language-picker-auth"><span class="sr-only">Langue</span><select class="matapay-language-select" aria-label="Choisir la langue"><option value="fr">🇨🇬 Français</option><option value="en">🇬🇧 English</option><option value="ln">🇨🇬 Lingála</option></select></label></div>
     <div class="customer-auth-heading">
       <h1 id="customer-auth-title">Bienvenue chez MATA-PAY</h1>
       <p id="customer-auth-subtitle">Créez votre compte pour accéder à votre espace personnel.</p>
@@ -1472,7 +1472,7 @@ body.dark-mode .nav-btn .nav-icon{color:inherit}
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🔔</span><span class="settings-row-copy"><strong>Notifications</strong><small>Préférence pour les alertes dans l’application</small></span><label class="settings-switch" aria-label="Activer les notifications dans l’application"><input type="checkbox" id="setting-notifications" checked><span></span></label></div>
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🔊</span><span class="settings-row-copy"><strong>Effets sonores</strong><small>Préférence pour les sons de l’application</small></span><label class="settings-switch" aria-label="Activer les effets sonores"><input type="checkbox" id="setting-sounds"><span></span></label></div>
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🌙</span><span class="settings-row-copy"><strong>Mode sombre</strong><small>Activer une apparence sombre dans MATA-PAY</small></span><label class="settings-switch" aria-label="Activer le mode sombre"><input type="checkbox" id="setting-dark-mode"><span></span></label></div>
-            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🌐</span><span class="settings-row-copy"><strong>Langue</strong><small>Langue d’affichage de l’application</small></span><span class="settings-row-value">Français</span></div>
+            <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🌐</span><span class="settings-row-copy"><strong>Langue</strong><small>Langue d’affichage de l’application</small></span><label class="language-picker"><span class="sr-only">Langue de l’application</span><select class="matapay-language-select" aria-label="Langue de l’application"><option value="fr">🇨🇬 Français</option><option value="en">🇬🇧 English</option><option value="ln">🇨🇬 Lingála</option></select></label></div>
           </div>
         </section>
         <section class="settings-group" aria-labelledby="settings-account-title">
@@ -1905,6 +1905,9 @@ img{
   user-drag:none;
   pointer-events:none;
 }
+
+/* Sélecteur multilingue MATA-PAY */
+.language-picker{display:inline-flex;align-items:center}.language-picker select{max-width:150px;padding:9px 28px 9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface,#fff);color:var(--text);font:600 12px system-ui,sans-serif}.language-picker-auth{margin-left:auto}.language-picker-auth select{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.28)}.language-picker-auth option{color:#20352a;background:#fff}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}body.dark-mode .language-picker select{background:#14221b;color:#f2f5f2;border-color:#2a3b31}
 </style></head><body><main class="receipt">
 <h1>MATA-PAY</h1><div class="subtitle">Reçu de dépôt — Prototype de démonstration</div><div class="amount">+${safe(money(operation.amount))}</div>
 <div class="row"><span>Formule</span><strong>${safe(operation.product)}</strong></div><div class="row"><span>Date et heure</span><strong>${safe(operation.date)}</strong></div>${operation.maturityDate?`<div class="row"><span>Échéance indicative (un an)</span><strong>${safe(operation.maturityDate)}</strong></div>`:""}
@@ -3019,6 +3022,90 @@ img{
     if(event.target && event.target.closest && event.target.closest("img")) event.preventDefault();
   });
   document.querySelectorAll("img").forEach(function(img){img.draggable=false;});
+})();
+</script>
+
+<script id="matapay-multilingual">
+(function(){
+  const STORAGE_KEY="matapay-language-v1";
+  const translations={
+    en:{
+      "Tableau de bord":"Dashboard","Mon épargne":"My savings","Carte Mobikisi":"Mobikisi card","Simulation crédit":"Loan simulation","Historique":"History","Mon compte":"My account","Paramètres":"Settings",
+      "Bienvenue chez MATA-PAY":"Welcome to MATA-PAY","Découvrez MATA-PAY":"Discover MATA-PAY","Des solutions d’épargne et des services conçus pour vous accompagner.":"Savings solutions and services designed to support you.",
+      "Les supports visuels de présentation de nos formules et services.":"Visual guides to our savings plans and services.","Épargne simple":"Simple savings","Compte bloqué":"Fixed savings","Retrait mensuel":"Monthly withdrawal","Engagement sur 1 an":"1-year commitment","Contribution quotidienne":"Daily contribution","Compte sélectionné : Épargne simple":"Selected account: Simple savings",
+      "Enregistrer une opération d’épargne":"Record a savings transaction","Contribution quotidienne Mobikisi":"Mobikisi daily contribution","Montants de référence repris des affiches.":"Reference amounts shown in the information materials.","Montant du dépôt (FCFA)":"Deposit amount (FCFA)","Saisissez un montant entier en FCFA.":"Enter a whole amount in FCFA.","Description (facultatif)":"Description (optional)","Exemple : Contribution du jour":"Example: Today's contribution","Enregistrer l’opération":"Save transaction",
+      "Compte Mobikisi — contributions quotidiennes":"Mobikisi account — daily contributions","Choisissez votre montant quotidien dans le formulaire ci-dessus. Consultez ici les jours où une contribution Mobikisi a été enregistrée. Les autres formules conservent leurs propres modalités.":"Choose your daily amount in the form above. See here the days when a Mobikisi contribution was recorded. Other plans keep their own terms.","Montants de référence : 300, 500, 1 000 ou 2 000 FCFA par jour.":"Reference amounts: 300, 500, 1,000 or 2,000 FCFA per day.",
+      "Paramètres":"Settings","Personnalisez vos préférences et gérez la sécurité de votre expérience MATA-PAY.":"Customize your preferences and manage your MATA-PAY security.","Préférences":"Preferences","Notifications":"Notifications","Préférence pour les alertes dans l’application":"In-app alert preferences","Effets sonores":"Sound effects","Préférence pour les sons de l’application":"App sound preferences","Mode sombre":"Dark mode","Activer une apparence sombre dans MATA-PAY":"Enable dark appearance in MATA-PAY","Langue":"Language","Langue d’affichage de l’application":"App display language","Compte et sécurité":"Account and security","Consulter votre profil, votre photo et vos informations personnelles":"View your account name and profile photo","Sécurité et accès":"Security and access","Retrouver les options de connexion à votre compte":"Find your account sign-in options","Confidentialité":"Privacy","Vos informations restent dans votre espace de compte sur cet appareil dans cette version de démonstration.":"Your information stays in your account space on this device in this demo version.","Aide et informations":"Help and information","Historique de mes opérations":"My transaction history","Consulter les mouvements enregistrés":"View recorded transactions","À propos de MATA-PAY":"About MATA-PAY","Prototype de démonstration · Version 1.0":"Demo prototype · Version 1.0","MATA-PAY · Les opérations financières de cette version restent simulées.":"MATA-PAY · Financial transactions in this version are simulated.",
+      "Bienvenue chez MATA-PAY":"Welcome to MATA-PAY","Créez votre compte pour accéder à votre espace personnel.":"Create your account to access your personal space.","Créer un compte":"Create an account","Se connecter":"Sign in","Informations personnelles":"Personal information","Nom (s)":"Last name(s)","Prénom (s)":"First name(s)","Date de naissance":"Date of birth","Jour":"Day","Année":"Year","Type de profil":"Profile type","Sélectionner":"Select","Homme":"Man","Femme":"Woman","Entreprise":"Business","Coordonnées":"Contact details","Adresse e-mail":"Email address","Téléphone":"Phone","Adresse et localisation":"Address and location","Pays":"Country","Choisissez votre pays":"Choose your country","Ville":"City","Arrondissement":"District","Quartier":"Neighborhood","Mot de passe":"Password","Confirmer le mot de passe":"Confirm password","Votre compte est activé et votre session est ouverte.":"Your account is active and you are signed in.",
+      "Choisir une photo":"Choose a photo","Prendre une photo":"Take a photo","Photo de profil":"Profile photo","Modifier la photo":"Change photo","Agrandir la photo":"Enlarge photo","Vue d’ensemble":"Overview","À propos":"About","Activité":"Activity","Compte client MATA-PAY":"MATA-PAY customer account","Votre espace personnel sécurisé":"Your secure personal space","Appuyez encore une fois sur Retour pour quitter MATA-PAY.":"Press Back once more to exit MATA-PAY."
+    },
+    ln:{
+      "Tableau de bord":"Etando ya liboso","Mon épargne":"Mbongo na ngai ya kobomba","Carte Mobikisi":"Karte Mobikisi","Simulation crédit":"Ndakisa ya kodefa","Historique":"Lisolo ya misala","Mon compte":"Konti na ngai","Paramètres":"Bobongisi",
+      "Bienvenue chez MATA-PAY":"Boyei malamu na MATA-PAY","Découvrez MATA-PAY":"Yeba MATA-PAY","Des solutions d’épargne et des services conçus pour vous accompagner.":"Mayele ya kobomba mbongo mpe misala mpo na kosunga yo.",
+      "Les supports visuels de présentation de nos formules et services.":"Bililingi oyo ezali kolakisa ndenge ya kobomba mbongo mpe misala na biso.","Épargne simple":"Bobombi ya pete","Compte bloqué":"Konti ekangami","Retrait mensuel":"Kobimisa mbongo sanza na sanza","Engagement sur 1 an":"Boyokani ya mbula moko","Contribution quotidienne":"Kotia mbongo mokolo na mokolo","Compte sélectionné : Épargne simple":"Konti oponi: Bobombi ya pete",
+      "Enregistrer une opération d’épargne":"Kokoma mosala ya bobombi","Contribution quotidienne Mobikisi":"Mbongo ya Mobikisi mokolo na mokolo","Montants de référence repris des affiches.":"Motango ya mbongo oyo elakisami na bapapye.","Montant du dépôt (FCFA)":"Motango ya mbongo okotisi (FCFA)","Saisissez un montant entier en FCFA.":"Komá motango mobimba ya FCFA.","Description (facultatif)":"Ndimbola (soki olingi te, tika)","Exemple : Contribution du jour":"Ndakisa: Mbongo ya lelo","Enregistrer l’opération":"Kokoma mosala",
+      "Compte Mobikisi — contributions quotidiennes":"Konti Mobikisi — kotia mbongo mokolo na mokolo","Choisissez votre montant quotidien dans le formulaire ci-dessus. Consultez ici les jours où une contribution Mobikisi a été enregistrée. Les autres formules conservent leurs propres modalités.":"Pona motango ya mbongo ya mokolo na eteni oyo ezali likolo. Tala awa mikolo oyo okotisaki mbongo ya Mobikisi. Mitindo mosusu ezali na mibeko na yango.","Montants de référence : 300, 500, 1 000 ou 2 000 FCFA par jour.":"Motango ya mbongo: 300, 500, 1 000 to 2 000 FCFA na mokolo.",
+      "Paramètres":"Bobongisi","Personnalisez vos préférences et gérez la sécurité de votre expérience MATA-PAY.":"Bongisa ndenge olingi kosalela MATA-PAY mpe batela bokengi ya konti na yo.","Préférences":"Oyo oponi","Notifications":"Mayebisi","Préférence pour les alertes dans l’application":"Mayebisi ya kati ya application","Effets sonores":"Makelele","Préférence pour les sons de l’application":"Makelele ya application","Mode sombre":"Lolenge ya molili","Activer une apparence sombre dans MATA-PAY":"Lakisa MATA-PAY na molili","Langue":"Lokota","Langue d’affichage de l’application":"Lokota ya application","Compte et sécurité":"Konti mpe bokengi","Consulter votre profil, votre photo et vos informations personnelles":"Tala nkombo mpe foto ya konti na yo","Sécurité et accès":"Bokengi mpe kokota","Retrouver les options de connexion à votre compte":"Tala ndenge ya kokota na konti na yo","Confidentialité":"Sekele","Vos informations restent dans votre espace de compte sur cet appareil dans cette version de démonstration.":"Makambo na yo etikalaka na konti na yo na telefone oyo, na version oyo ya komeka.","Aide et informations":"Lisungi mpe sango","Historique de mes opérations":"Lisolo ya misala na ngai","Consulter les mouvements enregistrés":"Tala misala oyo ekomami","À propos de MATA-PAY":"Mpo na MATA-PAY","Prototype de démonstration · Version 1.0":"Version ya komeka · Version 1.0","MATA-PAY · Les opérations financières de cette version restent simulées.":"MATA-PAY · Misala ya mbongo na version oyo ezali ya komeka.",
+      "Créez votre compte pour accéder à votre espace personnel.":"Fungola konti mpo okota na esika na yo.","Créer un compte":"Fungola konti","Se connecter":"Kota na konti","Informations personnelles":"Makambo na yo","Nom (s)":"Nkombo","Prénom (s)":"Kombo ya liboso","Date de naissance":"Mokolo ya kobotama","Jour":"Mokolo","Année":"Mobu","Type de profil":"Lolenge ya konti","Sélectionner":"Pona","Homme":"Mobali","Femme":"Mwasi","Entreprise":"Entreprise","Coordonnées":"Nzela ya kosolola","Adresse e-mail":"Email","Téléphone":"Telefone","Adresse et localisation":"Adresi mpe esika","Pays":"Mboka","Choisissez votre pays":"Pona mboka na yo","Ville":"Engumba","Arrondissement":"Arrondissement","Quartier":"Quartier","Mot de passe":"Mot de passe","Confirmer le mot de passe":"Tia lisusu mot de passe","Votre compte est activé et votre session est ouverte.":"Konti na yo efungwami mpe okoti.",
+      "Choisir une photo":"Pona foto","Prendre une photo":"Kanga foto","Photo de profil":"Foto ya konti","Modifier la photo":"Bongola foto","Agrandir la photo":"Monisa foto monene","Vue d’ensemble":"Botali mobimba","À propos":"Mpo na yango","Activité":"Misala","Compte client MATA-PAY":"Konti ya client MATA-PAY","Votre espace personnel sécurisé":"Esika na yo ya sekele mpe ya bokengi","Appuyez encore une fois sur Retour pour quitter MATA-PAY.":"Finá lisusu Retour mbala moko mpo obima na MATA-PAY."
+    }
+  };
+  const attrMap={
+    "Personnaliser ma photo de profil":{en:"Customize my profile photo",ln:"Bongola foto ya konti na ngai"},
+    "Paramètres":{en:"Settings",ln:"Bobongisi"},
+    "Activer les notifications dans l’application":{en:"Enable in-app notifications",ln:"Fungola mayebisi ya application"},
+    "Activer les effets sonores":{en:"Enable sound effects",ln:"Fungola makelele"},
+    "Activer le mode sombre":{en:"Enable dark mode",ln:"Fungola lolenge ya molili"},
+    "Langue de l’application":{en:"App language",ln:"Lokota ya application"},
+    "Choisir la langue":{en:"Choose language",ln:"Pona lokota"}
+  };
+  let currentLanguage="fr";
+  const reverseMaps={};
+  Object.keys(translations).forEach(lang=>{reverseMaps[lang]={};Object.entries(translations[lang]).forEach(([fr,value])=>{reverseMaps[lang][value]=fr;});});
+  function translateTextNode(node){
+    const value=node.nodeValue;
+    if(!value||!value.trim())return;
+    const trimmed=value.trim();
+    const original=reverseMaps.en[trimmed]?reverseMaps.en[trimmed]:reverseMaps.ln[trimmed]?reverseMaps.ln[trimmed]:trimmed;
+    const translated=translations[currentLanguage]?.[original]||original;
+    if(translated!==trimmed)node.nodeValue=value.replace(trimmed,translated);
+  }
+  function translateElement(root){
+    if(root.nodeType===Node.TEXT_NODE){translateTextNode(root);return;}
+    if(root.nodeType!==Node.ELEMENT_NODE&&root!==document)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;while((node=walker.nextNode()))translateTextNode(node);
+    if(root.querySelectorAll){
+      root.querySelectorAll("input[placeholder],textarea[placeholder],button[aria-label],label[aria-label],[title],img[alt]").forEach(el=>{
+        ["placeholder","aria-label","title","alt"].forEach(attr=>{
+          if(!el.hasAttribute(attr))return;
+          const value=el.getAttribute(attr);
+          const original=attrMap[value]?value:Object.keys(attrMap).find(key=>Object.values(attrMap[key]).includes(value))||value;
+          const translated=attrMap[original]?.[currentLanguage]||original;
+          if(translated!==value)el.setAttribute(attr,translated);
+        });
+      });
+    }
+  }
+  function setLanguage(language){
+    currentLanguage=translations[language]?language:"fr";
+    try{localStorage.setItem(STORAGE_KEY,currentLanguage);}catch(error){}
+    document.documentElement.lang=currentLanguage==="ln"?"ln":currentLanguage;
+    document.querySelectorAll(".matapay-language-select").forEach(select=>{select.value=currentLanguage;});
+    translateElement(document);
+    const title=document.getElementById("page-title");
+    const page=document.querySelector(".page.active");
+    const pageNames={"dashboard":"Tableau de bord","savings":"Mon épargne","mobikisi":"Carte Mobikisi","credit":"Simulation crédit","history":"Historique","my-account":"Mon compte","account":"Paramètres"};
+    if(title&&page)title.textContent=translations[currentLanguage]?.[pageNames[page.id]]||pageNames[page.id]||title.textContent;
+  }
+  document.querySelectorAll(".matapay-language-select").forEach(select=>select.addEventListener("change",()=>setLanguage(select.value)));
+  const observer=new MutationObserver(records=>records.forEach(record=>{
+    if(record.type==="characterData")translateTextNode(record.target);
+    record.addedNodes?.forEach(node=>translateElement(node));
+  }));
+  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  let saved="fr";try{saved=localStorage.getItem(STORAGE_KEY)||"fr";}catch(error){}
+  setLanguage(saved);
 })();
 </script>
 </body>

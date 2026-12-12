@@ -1103,7 +1103,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <img class="topbar-brand-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="44" height="44">
       <h2 id="page-title">Tableau de bord</h2>
       <div class="topbar-profile-wrap">
-        <button class="topbar-profile-button" type="button" id="topbar-profile-toggle" aria-label="Personnaliser ma photo de profil" title="Personnaliser ma photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span></button>
+        <button class="topbar-profile-button" type="button" id="topbar-profile-toggle" aria-label="Personnaliser ma photo de profil" title="Personnaliser ma photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true"></span></button>
         <div class="topbar-profile-menu" id="topbar-profile-menu" hidden>
           <button type="button" id="topbar-profile-gallery">Choisir une photo</button>
           <button type="button" id="topbar-profile-camera">Prendre une photo</button>
@@ -1290,7 +1290,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
           <div class="account-cover-art" aria-label="Bannière MATA-PAY"></div>
           <div class="account-profile-row">
             <div class="profile-photo-panel">
-            <button class="avatar profile-avatar-centered" type="button" id="profile-photo-trigger" aria-label="Ouvrir les options du profil" title="Voir le profil ou modifier la photo">M</button>
+            <button class="avatar profile-avatar-centered" type="button" id="profile-photo-trigger" aria-label="Ouvrir les options du profil" title="Voir le profil ou modifier la photo"></button>
             <p>Photo de profil</p>
             <small>Appuyez pour voir votre profil ou gérer votre photo</small>
             <div class="profile-actions" id="profile-actions" hidden>
@@ -1484,28 +1484,34 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
 </nav>
 
  <script>
-  // PHOTO DE PROFIL — stockage local sur cet appareil (prototype)
+  // PHOTO DE PROFIL — stockage séparé pour chaque compte sur cet appareil.
   const profilePhotoTrigger=document.getElementById("profile-photo-trigger");
   const profilePhotoInput=document.getElementById("profile-photo-input");
-  const PROFILE_PHOTO_KEY="matapay-profile-photo-v1";
-  function applyProfilePhoto(dataUrl){
-    profilePhotoTrigger.replaceChildren();
-    const image=document.createElement("img");
-    image.src=dataUrl;
-    image.alt="Photo de profil";
-    profilePhotoTrigger.appendChild(image);
-    const navAvatar=document.getElementById("profile-nav-avatar");
-    if(navAvatar){
-      const navImage=document.createElement("img");
-      navImage.src=dataUrl;
-      navImage.alt="";
-      navAvatar.replaceChildren(navImage);
-    }
+  const PROFILE_PHOTO_KEY_PREFIX="matapay-profile-photo-v2:";
+  function currentProfilePhotoKey(){
+    const email=(document.getElementById("profile-email")?.value||"").trim().toLowerCase();
+    const phone=(document.getElementById("profile-phone")?.value||"").replace(/[^+0-9]/g,"");
+    const identity=email||phone;
+    return identity?PROFILE_PHOTO_KEY_PREFIX+encodeURIComponent(identity):null;
   }
-  try{
-    const savedPhoto=localStorage.getItem(PROFILE_PHOTO_KEY);
-    if(savedPhoto)applyProfilePhoto(savedPhoto);
-  }catch(error){console.warn("Photo de profil locale indisponible :",error);}
+  function applyProfilePhoto(dataUrl){
+    [profilePhotoTrigger,document.getElementById("profile-nav-avatar")].forEach(target=>{
+      if(!target)return;
+      target.replaceChildren();
+      if(dataUrl){
+        const image=document.createElement("img");
+        image.src=dataUrl;
+        image.alt=target===profilePhotoTrigger?"Photo de profil":"";
+        target.appendChild(image);
+      }
+    });
+  }
+  function loadCurrentAccountPhoto(){
+    let savedPhoto=null;
+    try{const key=currentProfilePhotoKey();if(key)savedPhoto=localStorage.getItem(key);}catch(error){console.warn("Photo de profil locale indisponible :",error);}
+    applyProfilePhoto(savedPhoto);
+  }
+  applyProfilePhoto(null);
   const profileActions=document.getElementById("profile-actions");
   const profilePhotoChoices=document.getElementById("profile-photo-choices");
   const profilePhotoViewer=document.getElementById("profile-photo-viewer");
@@ -1590,7 +1596,9 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
           context.drawImage(sourceImage,0,0,canvas.width,canvas.height);
           const optimizedPhoto=canvas.toDataURL("image/jpeg",0.78);
           try{
-            localStorage.setItem(PROFILE_PHOTO_KEY,optimizedPhoto);
+            const photoKey=currentProfilePhotoKey();
+            if(!photoKey)throw new Error("Connectez-vous pour associer votre photo à votre compte.");
+            localStorage.setItem(photoKey,optimizedPhoto);
             applyProfilePhoto(optimizedPhoto);
             profileActions.hidden=true;profilePhotoChoices.hidden=true;
           }catch(error){
@@ -2131,6 +2139,7 @@ img{
     const contact=document.getElementById("account-display-contact");
     if(name)name.textContent=profile.fullName||"Mon compte";
     if(contact)contact.textContent=[profile.email,profile.phone].filter(Boolean).join(" · ");
+    loadCurrentAccountPhoto();
   }
   async function withCustomerApiAction(action){
     const buttons=["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login","customer-api-logout"].map(id=>document.getElementById(id)).filter(Boolean);
@@ -2261,7 +2270,7 @@ img{
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
-    customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
+    customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);applyProfilePhoto(null);customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
     customerApiStatus.textContent="Session fermée.";deactivateCustomerApp();
   }));
 

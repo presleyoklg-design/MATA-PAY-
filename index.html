@@ -1038,10 +1038,10 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <button type="button" class="customer-auth-primary" id="gate-photo-continue" disabled>Continuer</button>
         <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
       </div>
-      <p class="customer-auth-note">Le code est envoyé automatiquement pour une nouvelle adresse e-mail. Une adresse déjà liée à un compte ne peut pas créer un doublon. La création de compte est réservée aux personnes majeures.</p>
+      <p class="customer-auth-note">Pour chaque nouveau compte, le code est généré automatiquement et communiqué par MATA-PAY ADMIN après vérification. Une adresse déjà liée à un compte ne peut pas créer un doublon. La création de compte est réservée aux personnes majeures.</p>
     </div>
     <div class="customer-auth-verification">
-      <label for="gate-code">Code de confirmation reçu par e-mail</label>
+      <label for="gate-code">Code de confirmation communiqué par MATA-PAY ADMIN</label>
       <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
       <button type="button" id="gate-verify">Confirmer mon e-mail</button>
       <button type="button" id="gate-resend">Demander de l’aide à MATA-PAY ADMIN</button>
@@ -2109,11 +2109,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const smsMode=verificationMethod.value==="sms";
     emailField.required=!smsMode;
     emailField.closest(".field").querySelector("label").textContent=smsMode?"Adresse e-mail (facultative)":"Adresse e-mail";
-    verificationCodeField.closest(".field").querySelector("label").textContent=smsMode?"Code reçu par SMS":"Code de confirmation reçu par e-mail";
+    verificationCodeField.closest(".field").querySelector("label").textContent=smsMode?"Code reçu par SMS":"Code de confirmation communiqué par MATA-PAY ADMIN";
     verificationCodeField.placeholder="Code à 6 chiffres";
     customerApiStatus.textContent=smsMode
       ?"Le parcours SMS n’est pas activé."
-      :"Pour une adresse nouvelle, le code est envoyé automatiquement par e-mail. Si l’adresse est déjà liée à un compte, connectez-vous ou contactez MATA-PAY ADMIN.";
+      :"Le code est généré automatiquement pour chaque nouveau compte et communiqué par MATA-PAY ADMIN après vérification.";
   }
   verificationMethod.addEventListener("change",updateVerificationMode);
   updateVerificationMode();
@@ -2157,12 +2157,12 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("customer-api-password-confirm").value="";
     customerApiStatus.textContent=smsMode
       ?"Le parcours de vérification SMS n’est pas activé."
-      :"Si cette adresse est nouvelle, un code de confirmation est envoyé par e-mail. Si elle est déjà liée à un compte, aucun doublon ni nouveau code automatique ne sera créé : connectez-vous ou contactez MATA-PAY ADMIN.";
+      :"Votre demande est enregistrée. Le code de confirmation est généré automatiquement et communiqué par MATA-PAY ADMIN après vérification.";
     if(!smsMode){
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
       document.getElementById("customer-auth-title").textContent="Confirmation de votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Si cette adresse est nouvelle, saisissez le code reçu par e-mail. Le code expire après 10 minutes. Si vous avez déjà un compte, connectez-vous ou contactez MATA-PAY ADMIN.";
+      document.getElementById("customer-auth-subtitle").textContent="Saisissez le code communiqué par MATA-PAY ADMIN après vérification. Le code expire après 10 minutes.";
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
     }
@@ -2171,7 +2171,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const data=customerApiFields();
     const code=verificationCodeField.value.trim();
     const smsMode=verificationMethod.value==="sms";
-    if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le numéro ou l’e-mail utilisé et le code à 6 chiffres reçu.");
+    if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le numéro ou l’e-mail utilisé et le code à 6 chiffres communiqué par MATA-PAY ADMIN.");
     await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
     customerApiStatus.textContent=smsMode
       ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."

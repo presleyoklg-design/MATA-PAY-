@@ -1,8 +1,9 @@
-const CACHE_NAME = "matapay-client-shell-v12";
+const CACHE_NAME = "matapay-client-shell-v13";
 const APP_SHELL = "./";
 const CORE_ASSETS = [
   "./",
   "./manifest.webmanifest",
+  "./matapay-icon.svg",
   "./matapay-logo.png",
   "./assets/js/app.js",
   "./assets/js/credit.js"

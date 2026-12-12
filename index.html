@@ -2157,9 +2157,9 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     };
     const result=await customerApiRequest(smsMode?"/customers/register-phone":"/customers/register",{method:"POST",body:JSON.stringify(payload)});
     customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
-    document.getElementById("customer-api-password").value="";
-    document.getElementById("customer-api-password-confirm").value="";
     if(!smsMode&&result.verificationCode){
+      document.getElementById("customer-api-password").value="";
+      document.getElementById("customer-api-password-confirm").value="";
       document.getElementById("verification-code-value").textContent=result.verificationCode;
       document.getElementById("verification-code-panel").hidden=false;
       customerApiStatus.textContent="Votre code d’activation est affiché dans MATA-PAY. Saisissez-le ci-dessous dans les 10 minutes.";
@@ -2170,7 +2170,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
     }else{
-      customerApiStatus.textContent="La demande n’a pas généré de nouveau code. Cette adresse est peut-être déjà associée à un compte : essayez de vous connecter.";
+      customerApiStatus.textContent=result.message||"Aucun code n’a été généré. Vérifiez les informations saisies ou connectez-vous si votre compte est déjà activé.";
     }
   }));
   document.getElementById("customer-api-verify").addEventListener("click",()=>withCustomerApiAction(async()=>{

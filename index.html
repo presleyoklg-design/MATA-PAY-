@@ -2179,14 +2179,14 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const smsMode=verificationMethod.value==="sms";
     if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le code d’activation à 6 chiffres affiché dans MATA-PAY.");
     const session=await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
-    if(!session||typeof session.accessToken!=="string"||!session.expiresAt)throw new Error("Le compte est activé, mais la session automatique n’a pas pu être ouverte. Contactez MATA-PAY.");
+    if(!session||typeof session.accessToken!=="string"||session.accessToken.length<20)throw new Error("Le compte est activé, mais le serveur n’a pas fourni de jeton de session valide. Réessayez de vous connecter.");
     customerSessionToken=session.accessToken;
     localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
     const profile=await customerApiRequest("/customers/me",{method:"GET"});
     applyCustomerProfile(profile);
     customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
     customerApiLogout.hidden=false;
-    customerApiStatus.textContent="Compte activé. Vous êtes connecté automatiquement ; votre session sera conservée sur cet appareil pendant 30 jours.";
+    customerApiStatus.textContent="Compte activé. Vous êtes connecté automatiquement ; votre session reste ouverte sur cet appareil jusqu’à votre déconnexion.";
     verificationCodeField.value="";
     document.getElementById("gate-code").value="";
     document.getElementById("verification-code-panel").hidden=true;

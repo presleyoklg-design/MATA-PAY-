@@ -1547,7 +1547,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     document.addEventListener("click",event=>{if(!event.target.closest(".topbar-profile-wrap"))topbarProfileMenu.hidden=true;});
     document.addEventListener("keydown",event=>{if(event.key==="Escape")topbarProfileMenu.hidden=true;});
   }
-  if(topbarProfileButton)topbarProfileButton.addEventListener("click",openProfilePhoto);
   profilePhotoTrigger.addEventListener("click",()=>{profileActions.hidden=!profileActions.hidden;profilePhotoChoices.hidden=true;});
   document.getElementById("account-edit-photo").addEventListener("click",()=>{profileActions.hidden=false;profilePhotoChoices.hidden=false;document.getElementById("profile-gallery-button").focus();});
   function closeProfilePhoto(){

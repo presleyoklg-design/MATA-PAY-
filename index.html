@@ -873,12 +873,13 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
   <style id="mata-pay-topbar-centering-fix">
     .topbar {
       display: grid !important;
-      grid-template-columns: auto minmax(0, 1fr) auto !important;
+      grid-template-columns: auto minmax(0, 1fr) auto auto !important;
       align-items: center;
     }
     .topbar > .topbar-brand-logo { grid-column: 1; grid-row: 1; visibility: visible !important; opacity: 1 !important; }
     .topbar > #page-title { grid-column: 2; grid-row: 1; justify-self: start; min-width: 0; }
-    .topbar > .settings-corner { grid-column: 3; grid-row: 1; justify-self: end; margin-left: 0; width: auto; }
+    .topbar > .topbar-profile-button { grid-column: 3; grid-row: 1; justify-self: center; }
+    .topbar > .settings-corner { grid-column: 4; grid-row: 1; justify-self: end; margin-left: 0; width: auto; }
 
 
 /* Organisation des informations personnelles dans Mon compte */

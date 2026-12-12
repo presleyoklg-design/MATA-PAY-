@@ -2653,9 +2653,16 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 
   async function restoreCustomerSession(){
     let saved=null;try{saved=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)||"null")}catch{}
-    const hasNoExpiry=saved?.expiresAt===null;
+    // Une session permanente peut être renvoyée avec expiresAt=null ou sans
+    // propriété expiresAt. Le jeton reste toujours validé par l'API serveur.
+    const hasNoExpiry=saved?.expiresAt===null||typeof saved?.expiresAt==="undefined";
     const hasValidExpiry=typeof saved?.expiresAt==="string"&&Number.isFinite(Date.parse(saved.expiresAt))&&Date.parse(saved.expiresAt)>Date.now();
-    if(!saved||typeof saved.accessToken!=="string"||saved.accessToken.length<20||(!hasNoExpiry&&!hasValidExpiry)){try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}return}
+    if(!saved||typeof saved.accessToken!=="string"||saved.accessToken.length<20||(!hasNoExpiry&&!hasValidExpiry)){
+      try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}
+      const gateStatus=document.getElementById("gate-status");
+      if(gateStatus)gateStatus.textContent="Aucune session enregistrée sur cet appareil. Connectez-vous pour accéder à votre compte.";
+      return;
+    }
     customerSessionToken=saved.accessToken;
     try{
       const profile=await customerApiRequest("/customers/me",{method:"GET"});
@@ -2668,7 +2675,10 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
         customerSessionToken=null;try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}
         deactivateCustomerApp();customerApiStatus.textContent="Votre session a expiré ou a été révoquée. Connectez-vous à nouveau.";
       }else{
-        customerApiStatus.textContent="Le serveur est momentanément indisponible. Votre session est conservée sur cet appareil. Réessayez en actualisant la page.";
+        const message="Le serveur ne peut pas encore confirmer votre session. Votre jeton est conservé sur cet appareil. Vérifiez votre connexion puis actualisez la page.";
+        customerApiStatus.textContent=message;
+        const gateStatus=document.getElementById("gate-status");
+        if(gateStatus)gateStatus.textContent=message;
       }
     }
   }

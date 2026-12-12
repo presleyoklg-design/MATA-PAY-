@@ -2680,8 +2680,9 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 
   async function restoreCustomerSession(){
     let saved=null;try{saved=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)||"null")}catch{}
-    // Une session permanente peut être renvoyée avec expiresAt=null ou sans
-    // propriété expiresAt. Le jeton reste toujours validé par l'API serveur.
+    // À l'ouverture, proposer d'abord la connexion (et non une nouvelle inscription).
+    setGateMode("login");
+    // Une session permanente peut être renvoyée avec expiresAt=null ou sans propriété expiresAt.
     const hasNoExpiry=saved?.expiresAt===null||typeof saved?.expiresAt==="undefined";
     const hasValidExpiry=typeof saved?.expiresAt==="string"&&Number.isFinite(Date.parse(saved.expiresAt))&&Date.parse(saved.expiresAt)>Date.now();
     if(!saved||typeof saved.accessToken!=="string"||saved.accessToken.length<20||(!hasNoExpiry&&!hasValidExpiry)){
@@ -2691,21 +2692,21 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       return;
     }
     customerSessionToken=saved.accessToken;
+    // Afficher immédiatement l'espace et ses icônes pendant la vérification serveur.
+    // Une réponse 401/403 ferme ensuite l'espace; une panne réseau temporaire ne détruit pas la session locale.
+    activateCustomerApp();
+    customerApiStatus.textContent="Restauration de votre session…";
     try{
       const profile=await customerApiRequest("/customers/me",{method:"GET"});
       applyCustomerProfile(profile);
       customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
       customerApiLogout.hidden=false;customerApiStatus.textContent="Session restaurée sur cet appareil.";
-      activateCustomerApp();
     }catch(error){
       if(error&&[401,403].includes(error.status)){
         customerSessionToken=null;try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}
         deactivateCustomerApp();customerApiStatus.textContent="Votre session a expiré ou a été révoquée. Connectez-vous à nouveau.";
       }else{
-        const message="Le serveur ne peut pas encore confirmer votre session. Votre jeton est conservé sur cet appareil. Vérifiez votre connexion puis actualisez la page.";
-        customerApiStatus.textContent=message;
-        const gateStatus=document.getElementById("gate-status");
-        if(gateStatus)gateStatus.textContent=message;
+        customerApiStatus.textContent="Connexion au serveur momentanément indisponible. Votre session locale est conservée; réessayez lorsque le réseau sera rétabli.";
       }
     }
   }

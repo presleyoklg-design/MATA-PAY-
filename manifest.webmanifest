@@ -4,7 +4,7 @@
   "short_name": "MATA-PAY",
   "description": "MATA-PAY — services d’épargne et de gestion financière.",
   "lang": "fr",
-  "start_url": "./?source=pwa",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

@@ -1057,7 +1057,10 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <label for="gate-login-email">Adresse e-mail</label>
       <input id="gate-login-email" type="email" autocomplete="username" placeholder="Votre adresse e-mail">
       <label for="gate-login-password">Mot de passe</label>
-      <input id="gate-login-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+      <div class="password-visibility-wrap">
+        <input id="gate-login-password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+        <button class="password-visibility-toggle" type="button" data-password-toggle="gate-login-password" aria-label="Afficher le mot de passe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+      </div>
       <button class="customer-auth-primary" type="button" id="gate-login">Se connecter</button>
     </div>
     <p class="customer-auth-status" id="gate-status" role="status" aria-live="polite">Vos informations restent privées. Connectez-vous pour accéder aux services.</p>
@@ -2576,11 +2579,26 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
     document.getElementById("customer-api-resend").click();
   });
-  document.getElementById("gate-login").addEventListener("click",()=>{
-    document.getElementById("profile-email").value=document.getElementById("gate-login-email").value.trim();
-    document.getElementById("customer-api-password").value=document.getElementById("gate-login-password").value;
-    document.getElementById("customer-api-login").click();
-  });
+  document.getElementById("gate-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
+    const email=document.getElementById("gate-login-email").value.trim();
+    const password=document.getElementById("gate-login-password").value;
+    if(!email||!password)throw new Error("Saisissez votre adresse e-mail et votre mot de passe.");
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error("Saisissez une adresse e-mail valide.");
+    customerApiStatus.textContent="Connexion en cours…";
+    document.getElementById("profile-email").value=email;
+    document.getElementById("customer-api-password").value=password;
+    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email,password})});
+    customerSessionToken=session.accessToken;
+    localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
+    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    applyCustomerProfile(profile);
+    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||"") +" · "+profile.status;
+    customerApiLogout.hidden=false;
+    document.getElementById("customer-api-password").value="";
+    document.getElementById("gate-login-password").value="";
+    customerApiStatus.textContent="Session ouverte sur cet appareil jusqu’à votre déconnexion.";
+    activateCustomerApp();
+  }));
   document.getElementById("customer-api-switch").addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
     customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);customerApiProfile.textContent="Aucun compte client connecté.";

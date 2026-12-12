@@ -1036,12 +1036,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <input id="gate-confirm-password" type="hidden" autocomplete="new-password">
       </section>
       <button class="customer-auth-primary" type="button" id="gate-register">Créer mon compte</button>
-      <section id="generated-password-panel" class="account-form-section" hidden aria-live="polite">
-        <h3>Votre mot de passe MATA-PAY</h3>
-        <p>Conservez-le immédiatement dans un endroit sûr. Il ne sera plus affiché après avoir quitté cette page.</p>
-        <p id="generated-password-value" style="font-weight:800;font-size:1.1rem;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all"></p>
-        <button type="button" class="customer-auth-primary" id="generated-password-copy">Copier mon mot de passe</button>
-      </section>
       <div id="gate-photo-step" class="gate-photo-step" hidden>
         <div class="gate-photo-symbol" aria-hidden="true">◎</div>
         <h2>Ajoutez votre photo de profil</h2>
@@ -1054,6 +1048,12 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       </div>
       <p class="customer-auth-note">Pour chaque nouveau compte, le code est généré automatiquement et communiqué par MATA-PAY ADMIN après vérification. Une adresse déjà liée à un compte ne peut pas créer un doublon. La création de compte est réservée aux personnes majeures.</p>
     </div>
+      <section id="generated-password-panel" class="account-form-section" hidden aria-live="polite">
+        <h3>Votre mot de passe MATA-PAY</h3>
+        <p>Conservez-le immédiatement dans un endroit sûr. Il ne sera plus affiché après avoir quitté cette page.</p>
+        <p id="generated-password-value" style="font-weight:800;font-size:1.1rem;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all"></p>
+        <button type="button" class="customer-auth-primary" id="generated-password-copy">Copier mon mot de passe</button>
+      </section>
     <div class="customer-auth-verification">
       <label for="gate-code">Code de confirmation communiqué par MATA-PAY ADMIN</label>
       <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">

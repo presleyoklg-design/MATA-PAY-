@@ -524,12 +524,20 @@
 .mobikisi-card-empty h2{margin:0 0 10px;color:#183B2A;font-size:1.25rem}
 .mobikisi-card-empty p{margin:0;color:#64736A;line-height:1.6}
 
-/* MON COMPTE — inscription et accès au compte client */
-#my-account .account-cover-card,#my-account .account-tabs,#my-account .account-content-grid{display:none!important}
-#my-account .account-profile-information{max-width:900px;margin:8px auto 24px;padding:clamp(20px,4vw,32px)}
-#my-account .account-section-heading{margin-bottom:26px}
-
-#my-account .account-profile-information .account-private-note{margin-top:22px;padding:14px 16px;background:#F5F8F5;border-radius:12px}
+/* MON COMPTE — affichage minimal : uniquement le nom du compte */
+#my-account .account-tabs,
+#my-account .account-content-grid,
+#my-account .account-profile-information,
+#my-account .account-security-section{display:none!important}
+#my-account .account-cover-card{display:block!important;max-width:900px;margin:8px auto 24px;background:transparent!important;border:0!important;box-shadow:none!important}
+#my-account .account-cover-art,
+#my-account .profile-photo-panel,
+#my-account .account-identity p,
+#my-account .account-type-pill,
+#my-account .account-cover-footer{display:none!important}
+#my-account .account-profile-row{display:block;min-height:0;padding:0}
+#my-account .account-identity{padding:12px 0;min-width:0}
+#my-account .account-identity h1{margin:0;color:var(--text);font-size:clamp(22px,3vw,30px)}
 
 /* MATA-PAY CLIENT — REFONTE VISUELLE */
 :root{--green:#124B35;--green-light:#EAF3ED;--gold:#D9AD45;--gold-light:#FBF4E3;--bg:#F4F7F3;--text:#20352A;--muted:#738177;--border:#E3EAE4;--shadow:0 12px 32px rgba(18,75,53,.075)}

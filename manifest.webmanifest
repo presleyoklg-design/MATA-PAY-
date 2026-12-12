@@ -1,10 +1,10 @@
 {
   "id": "./",
-  "name": "MATA-PAY Client",
+  "name": "MATA-PAY",
   "short_name": "MATA-PAY",
-  "description": "Prototype de démonstration MATA-PAY : épargne, Mobikisi et simulation de crédit.",
+  "description": "MATA-PAY — services d’épargne et de gestion financière.",
   "lang": "fr",
-  "start_url": "./",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -12,10 +12,16 @@
   "theme_color": "#124B35",
   "icons": [
     {
-      "src": "./matapay-logo.png",
+      "src": "./matapay-icon.svg?v=20261212",
       "sizes": "any",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./matapay-icon.svg?v=20261212",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }

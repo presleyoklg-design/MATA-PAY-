@@ -2745,8 +2745,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 
 <script id="matapay-login-recovery">
 (function(){
-  // Capture indépendante : garantit un retour visible même si un autre
-  // gestionnaire de connexion du script principal ne s'est pas initialisé.
+  // Le formulaire de connexion historique délègue désormais à la même
+  // session et aux mêmes fonctions d'interface que le parcours principal.
   document.addEventListener("click", async function(event){
     const button=event.target && event.target.closest ? event.target.closest("#gate-login") : null;
     if(!button)return;
@@ -2770,17 +2770,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       const me=await fetch(base+"/customers/me",{headers:{"Accept":"application/json","Authorization":"Bearer "+payload.accessToken},credentials:"omit",cache:"no-store"});
       if(!me.ok)throw new Error("Connexion reçue, mais le profil n'a pas pu être chargé (HTTP "+me.status+").");
       const profile=await me.json();
-      document.body.classList.add("customer-authenticated");
-      const gate=document.getElementById("customer-auth-gate");
-      if(gate)gate.hidden=true;
-      ["customer-api-register","customer-api-verify","customer-api-resend","customer-api-login"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
-      const logout=document.getElementById("customer-api-logout");if(logout)logout.hidden=false;
-      const name=document.getElementById("account-display-name");if(name)name.textContent=profile.fullName||"Mon compte";
-      const contact=document.getElementById("account-display-contact");if(contact)contact.textContent=[profile.email,profile.phone].filter(Boolean).join(" · ");
+      // Synchroniser la variable utilisée par les appels API et utiliser le
+      // rendu commun (navigation, icônes, profil et boutons de session).
+      customerSessionToken=payload.accessToken;
+      applyCustomerProfile(profile);
+      customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
+      customerApiStatus.textContent="Connexion réussie. Votre session est enregistrée sur cet appareil.";
       if(passwordField)passwordField.value="";
-      if(status)status.textContent="Connexion réussie. Votre session est enregistrée sur cet appareil.";
-      const dashboard=document.querySelector('[data-page="dashboard"], [data-section="dashboard"]');
-      if(dashboard)dashboard.click();
+      activateCustomerApp();
+      if(status)status.textContent="Connexion réussie.";
     }catch(error){
       if(status)status.textContent=error && error.message ? error.message : "Connexion impossible. Vérifiez votre connexion et réessayez.";
     }finally{button.disabled=false;}

@@ -2519,6 +2519,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   function deactivateCustomerApp(){
     document.body.classList.remove("customer-authenticated");
+    const authGate=document.getElementById("customer-auth-gate");
+    if(authGate)authGate.hidden=false;
     document.getElementById("customer-api-register").hidden=false;
     document.getElementById("customer-api-verify").hidden=false;
     document.getElementById("customer-api-resend").hidden=false;

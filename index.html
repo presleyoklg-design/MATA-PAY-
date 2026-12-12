@@ -1095,6 +1095,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     <header class="topbar">
       <img class="topbar-brand-logo" src="./matapay-logo.png" alt="Logo MATA-PAY" width="44" height="44">
       <h2 id="page-title">Tableau de bord</h2>
+      <button class="topbar-profile-button" type="button" data-profile-view="true" aria-label="Afficher ma photo de profil" title="Ma photo de profil"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span></button>
       <div class="user settings-corner">
         <button class="settings-icon-button" type="button" data-page="account" aria-label="Paramètres" title="Paramètres">
           <span class="nav-icon" data-icon="settings" aria-hidden="true"></span>
@@ -1427,7 +1428,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <section class="settings-group" aria-labelledby="settings-account-title">
           <h2 id="settings-account-title">Compte et sécurité</h2>
           <div class="settings-list">
-            <button class="settings-row settings-row-button" type="button" data-go="my-account"><span class="profile-nav-avatar" id="profile-nav-avatar" aria-hidden="true">M</span><span class="settings-row-copy"><strong>Mon compte</strong><small>Consulter votre profil, votre photo et vos informations personnelles</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
+            <button class="settings-row settings-row-button" type="button" data-go="my-account"><span class="settings-row-icon" aria-hidden="true">👤</span><span class="settings-row-copy"><strong>Mon compte</strong><small>Consulter votre profil, votre photo et vos informations personnelles</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
             <button class="settings-row settings-row-button" type="button" data-go="my-account"><span class="settings-row-icon" aria-hidden="true">🔐</span><span class="settings-row-copy"><strong>Sécurité et accès</strong><small>Retrouver les options de connexion à votre compte</small></span><span class="settings-chevron" aria-hidden="true">›</span></button>
             <div class="settings-row"><span class="settings-row-icon" aria-hidden="true">🛡️</span><span class="settings-row-copy"><strong>Confidentialité</strong><small>Vos informations restent dans votre espace de compte sur cet appareil dans cette version de démonstration.</small></span></div>
           </div>
@@ -1467,7 +1468,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
   <button type="button" data-page="mobikisi"><span data-icon="credit-card" aria-hidden="true"></span><span class="mobile-label">Mobikisi</span></button>
   <button type="button" data-page="credit"><span data-icon="calculator" aria-hidden="true"></span><span class="mobile-label">Crédit</span></button>
   <button type="button" data-page="history"><span data-icon="history" aria-hidden="true"></span><span class="mobile-label">Historique</span></button>
-  <button type="button" data-page="my-account"><span data-icon="user-round" aria-hidden="true"></span><span class="mobile-label">Compte</span></button>
 </nav>
 
  <script>
@@ -1519,6 +1519,8 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     profilePhotoViewer.hidden=false;
     document.body.style.overflow="hidden";
   }
+  const topbarProfileButton=document.querySelector("[data-profile-view]");
+  if(topbarProfileButton)topbarProfileButton.addEventListener("click",openProfilePhoto);
   profilePhotoTrigger.addEventListener("click",()=>{profileActions.hidden=!profileActions.hidden;profilePhotoChoices.hidden=true;});
   document.getElementById("account-edit-photo").addEventListener("click",()=>{profileActions.hidden=false;profilePhotoChoices.hidden=false;document.getElementById("profile-gallery-button").focus();});
   function closeProfilePhoto(){

@@ -2579,26 +2579,35 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
     document.getElementById("customer-api-resend").click();
   });
-  document.getElementById("gate-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
+  document.getElementById("gate-login").addEventListener("click",async()=>{
+    const button=document.getElementById("gate-login");
+    const status=document.getElementById("gate-status");
     const email=document.getElementById("gate-login-email").value.trim();
     const password=document.getElementById("gate-login-password").value;
-    if(!email||!password)throw new Error("Saisissez votre adresse e-mail et votre mot de passe.");
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))throw new Error("Saisissez une adresse e-mail valide.");
-    customerApiStatus.textContent="Connexion en cours…";
-    document.getElementById("profile-email").value=email;
-    document.getElementById("customer-api-password").value=password;
-    const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email,password})});
-    customerSessionToken=session.accessToken;
-    localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
-    const profile=await customerApiRequest("/customers/me",{method:"GET"});
-    applyCustomerProfile(profile);
-    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||"") +" · "+profile.status;
-    customerApiLogout.hidden=false;
-    document.getElementById("customer-api-password").value="";
-    document.getElementById("gate-login-password").value="";
-    customerApiStatus.textContent="Session ouverte sur cet appareil jusqu’à votre déconnexion.";
-    activateCustomerApp();
-  }));
+    if(!email||!password){status.textContent="Saisissez votre adresse e-mail et votre mot de passe.";return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Saisissez une adresse e-mail valide.";return;}
+    button.disabled=true;
+    status.textContent="Connexion en cours…";
+    try{
+      const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email,password})});
+      if(!session||typeof session.accessToken!=="string"||session.accessToken.length<20)throw new Error("Le serveur n’a pas fourni de session valide. Réessayez.");
+      customerSessionToken=session.accessToken;
+      localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt??null}));
+      const profile=await customerApiRequest("/customers/me",{method:"GET"});
+      applyCustomerProfile(profile);
+      customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||"") +" · "+profile.status;
+      customerApiLogout.hidden=false;
+      document.getElementById("customer-api-password").value="";
+      document.getElementById("gate-login-password").value="";
+      customerApiStatus.textContent="Session ouverte sur cet appareil jusqu’à votre déconnexion.";
+      status.textContent=customerApiStatus.textContent;
+      activateCustomerApp();
+    }catch(error){
+      status.textContent=error instanceof Error?error.message:"Connexion impossible. Vérifiez votre connexion puis réessayez.";
+    }finally{
+      button.disabled=false;
+    }
+  });
   document.getElementById("customer-api-switch").addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
     customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);customerApiProfile.textContent="Aucun compte client connecté.";

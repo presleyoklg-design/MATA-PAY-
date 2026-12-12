@@ -2207,6 +2207,7 @@ img{
   const customerApiStatus=document.getElementById("customer-api-status");
   const customerApiProfile=document.getElementById("customer-api-profile");
   const customerApiLogout=document.getElementById("customer-api-logout");
+  function saveCustomerSession(session){ if(!session||typeof session.accessToken!=="string"||session.accessToken.length<20) throw new Error("Session client invalide."); const record={accessToken:session.accessToken,expiresAt:session.expiresAt??null}; localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify(record)); const saved=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)||"null"); if(saved?.accessToken!==record.accessToken) throw new Error("La session n’a pas pu être conservée sur cet appareil."); if(navigator.storage&&typeof navigator.storage.persist==="function") navigator.storage.persist().catch(()=>false); }
   async function customerApiRequest(path,options={}){
     const headers={Accept:"application/json","Content-Type":"application/json",...(options.headers||{})};
     if(customerSessionToken)headers.Authorization="Bearer "+customerSessionToken;
@@ -2349,7 +2350,7 @@ img{
     const session=await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
     if(!session||typeof session.accessToken!=="string"||session.accessToken.length<20)throw new Error("Le compte est activé, mais le serveur n’a pas fourni de jeton de session valide. Réessayez de vous connecter.");
     customerSessionToken=session.accessToken;
-    localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
+    saveCustomerSession(session);
     const profile=await customerApiRequest("/customers/me",{method:"GET"});
     applyCustomerProfile(profile);
     customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
@@ -2386,7 +2387,7 @@ img{
     if(!identifier||!data.password)throw new Error(smsMode?"Saisissez votre numéro et votre mot de passe.":"Saisissez votre adresse e-mail et votre mot de passe.");
     const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify(smsMode?{phone:identifier,password:data.password}:{email:identifier,password:data.password})});
     customerSessionToken=session.accessToken;
-    localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
+    saveCustomerSession(session);
     const profile=await customerApiRequest("/customers/me",{method:"GET"});
     applyCustomerProfile(profile);
     customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"") +" · "+profile.status;
@@ -2766,7 +2767,7 @@ img{
       const session=await customerApiRequest("/customers/login",{method:"POST",body:JSON.stringify({email,password})});
       if(!session||typeof session.accessToken!=="string"||session.accessToken.length<20)throw new Error("Le serveur n’a pas fourni de session valide. Réessayez.");
       customerSessionToken=session.accessToken;
-      localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt??null}));
+      saveCustomerSession(session);
       const profile=await customerApiRequest("/customers/me",{method:"GET"});
       applyCustomerProfile(profile);
       customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||"") +" · "+profile.status;
@@ -2858,7 +2859,8 @@ img{
     setGateMode("login");
     // Une session permanente peut être renvoyée avec expiresAt=null ou sans propriété expiresAt.
     const hasNoExpiry=saved?.expiresAt===null||typeof saved?.expiresAt==="undefined";
-    const hasValidExpiry=typeof saved?.expiresAt==="string"&&Number.isFinite(Date.parse(saved.expiresAt))&&Date.parse(saved.expiresAt)>Date.now();
+    const expiryValue=typeof saved?.expiresAt==="number"?(saved.expiresAt<1e12?saved.expiresAt*1000:saved.expiresAt):Date.parse(saved?.expiresAt);
+    const hasValidExpiry=Number.isFinite(expiryValue)&&expiryValue>Date.now();
     if(!saved||typeof saved.accessToken!=="string"||saved.accessToken.length<20||(!hasNoExpiry&&!hasValidExpiry)){
       try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}
       const gateStatus=document.getElementById("gate-status");
@@ -2940,7 +2942,7 @@ img{
       const payload=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(typeof payload.message==="string"?payload.message:Array.isArray(payload.message)?payload.message.join(" · "):"Connexion refusée (HTTP "+response.status+").");
       if(!payload.accessToken||typeof payload.accessToken!=="string")throw new Error("Le serveur n'a pas fourni de jeton de connexion.");
-      localStorage.setItem("mata-pay-customer-session-v1",JSON.stringify({accessToken:payload.accessToken,expiresAt:payload.expiresAt??null}));
+      saveCustomerSession({accessToken:payload.accessToken,expiresAt:payload.expiresAt??null});
       const me=await fetch(base+"/customers/me",{headers:{"Accept":"application/json","Authorization":"Bearer "+payload.accessToken},credentials:"omit",cache:"no-store"});
       if(!me.ok)throw new Error("Connexion reçue, mais le profil n'a pas pu être chargé (HTTP "+me.status+").");
       const profile=await me.json();

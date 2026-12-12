@@ -1046,7 +1046,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <button type="button" class="customer-auth-primary" id="gate-photo-continue" disabled>Continuer</button>
         <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
       </div>
-      <p class="customer-auth-note">Pour chaque nouveau compte, le code est généré automatiquement et communiqué par MATA-PAY ADMIN après vérification. Une adresse déjà liée à un compte ne peut pas créer un doublon. La création de compte est réservée aux personnes majeures.</p>
+      <p class="customer-auth-note">Aucun fournisseur d’e-mail n’est nécessaire. Pour chaque nouveau compte, le code est généré automatiquement par MATA-PAY et communiqué par MATA-PAY ADMIN après vérification. Une adresse déjà liée à un compte ne peut pas créer un doublon. La création de compte est réservée aux personnes majeures.</p>
     </div>
       <section id="generated-password-panel" class="account-form-section" hidden aria-live="polite">
         <h3>Votre mot de passe MATA-PAY</h3>
@@ -1057,7 +1057,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     <div class="customer-auth-verification">
       <label for="gate-code">Code de confirmation communiqué par MATA-PAY ADMIN</label>
       <input id="gate-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Code à 6 chiffres">
-      <button type="button" id="gate-verify">Confirmer mon e-mail</button>
+      <button type="button" id="gate-verify">Activer mon compte</button>
       <button type="button" id="gate-resend">Demander de l’aide à MATA-PAY ADMIN</button>
     </div>
     <div id="gate-login-fields" hidden>
@@ -2176,11 +2176,11 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("customer-api-password-confirm").value="";
     customerApiStatus.textContent=smsMode
       ?"Le parcours de vérification SMS n’est pas activé."
-      :"Votre demande est enregistrée. Le code de confirmation est généré automatiquement et communiqué par MATA-PAY ADMIN après vérification.";
+      :"Votre demande est enregistrée. Aucun e-mail de confirmation n’est envoyé : le code est généré automatiquement par MATA-PAY et communiqué par MATA-PAY ADMIN après vérification.";
     if(!smsMode){
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Confirmation de votre adresse e-mail";
+      document.getElementById("customer-auth-title").textContent="Activation de votre compte";
       document.getElementById("customer-auth-subtitle").textContent="Saisissez le code communiqué par MATA-PAY ADMIN après vérification. Le code expire après 10 minutes.";
       document.getElementById("gate-code").value="";
       document.getElementById("gate-code").focus();
@@ -2194,15 +2194,15 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
     customerApiStatus.textContent=smsMode
       ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."
-      :"Adresse e-mail confirmée. Votre compte est activé ; vous pouvez maintenant vous connecter.";
+      :"Compte activé. Vous pouvez maintenant vous connecter.";
     verificationCodeField.value="";
     if(!smsMode){
       document.getElementById("gate-login-email").value=data.email;
       document.getElementById("gate-login-password").value="";
       document.getElementById("customer-auth-gate").classList.remove("verification-step");
       showGatePhotoStep(false);
-      document.getElementById("customer-auth-title").textContent="Adresse e-mail confirmée";
-      document.getElementById("customer-auth-subtitle").textContent="Votre adresse est confirmée. Ajoutez maintenant votre photo de profil pour terminer votre inscription.";
+      document.getElementById("customer-auth-title").textContent="Compte activé";
+      document.getElementById("customer-auth-subtitle").textContent="Votre compte est activé. Ajoutez maintenant votre photo de profil pour terminer votre inscription.";
     }
   }));
   document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{

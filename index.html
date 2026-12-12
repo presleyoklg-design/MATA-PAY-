@@ -2653,7 +2653,9 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 
   async function restoreCustomerSession(){
     let saved=null;try{saved=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)||"null")}catch{}
-    if(!saved||typeof saved.accessToken!=="string"||!saved.expiresAt||Date.parse(saved.expiresAt)<=Date.now()){try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}return}
+    const hasNoExpiry=saved?.expiresAt===null;
+    const hasValidExpiry=typeof saved?.expiresAt==="string"&&Number.isFinite(Date.parse(saved.expiresAt))&&Date.parse(saved.expiresAt)>Date.now();
+    if(!saved||typeof saved.accessToken!=="string"||saved.accessToken.length<20||(!hasNoExpiry&&!hasValidExpiry)){try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}return}
     customerSessionToken=saved.accessToken;
     try{
       const profile=await customerApiRequest("/customers/me",{method:"GET"});

@@ -1646,9 +1646,31 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
   // Les icônes de l’espace client sont créées uniquement après authentification.
   const titles = { dashboard:"Tableau de bord", savings:"Mon épargne", mobikisi:"Carte Mobikisi", credit:"Simulation crédit", history:"Historique", "my-account":"Mon compte", account:"Paramètres" };
 
-  function navigate(page) {
+  let lastExitBackPress=0;
+  let backHintTimer=null;
+  function showExitBackHint(){
+    let hint=document.getElementById("matapay-back-hint");
+    if(!hint){
+      hint=document.createElement("div");
+      hint.id="matapay-back-hint";
+      hint.setAttribute("role","status");
+      hint.setAttribute("aria-live","polite");
+      hint.textContent="Appuyez encore une fois sur Retour pour quitter MATA-PAY.";
+      hint.style.cssText="position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:12px;background:#20352A;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.22);";
+      document.body.appendChild(hint);
+    }
+    hint.hidden=false;
+    clearTimeout(backHintTimer);
+    backHintTimer=setTimeout(()=>{hint.hidden=true;},2200);
+  }
+  function navigate(page,manageHistory=true){
     const target=document.getElementById(page);
     if(!target||!Object.prototype.hasOwnProperty.call(titles,page))return;
+    const currentPage=document.querySelector(".page.active")?.id;
+    if(manageHistory&&document.body.classList.contains("customer-authenticated")&&currentPage!==page){
+      history.pushState({matapay:true,page},"",location.href);
+      lastExitBackPress=0;
+    }
     document.querySelectorAll(".page").forEach(section=>section.classList.toggle("active",section===target));
     document.getElementById("page-title").textContent=titles[page];
     document.querySelectorAll("[data-page]").forEach(button=>{
@@ -1658,8 +1680,32 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
     updateInterface();
   }
-  document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.page)));
-  document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",()=>navigate(button.dataset.go)));
+  window.addEventListener("popstate",event=>{
+    if(!document.body.classList.contains("customer-authenticated"))return;
+    const state=event.state;
+    if(state&&state.matapay&&Object.prototype.hasOwnProperty.call(titles,state.page)){
+      navigate(state.page,false);
+      lastExitBackPress=0;
+      return;
+    }
+    const currentPage=document.querySelector(".page.active")?.id;
+    if(currentPage&&currentPage!=="dashboard"){
+      navigate("dashboard",false);
+      history.pushState({matapay:true,page:"dashboard",exitGuard:true},"",location.href);
+      lastExitBackPress=0;
+      return;
+    }
+    const now=Date.now();
+    if(now-lastExitBackPress<=2000){
+      lastExitBackPress=0;
+      return;
+    }
+    lastExitBackPress=now;
+    showExitBackHint();
+    history.pushState({matapay:true,page:"dashboard",exitGuard:true},"",location.href);
+  });
+  document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.page)));
+  document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.go)));
 
   // Préférences locales de l'application.
   const SETTINGS_KEY="matapay-app-settings-v1";
@@ -2544,7 +2590,13 @@ img{
     document.getElementById("gate-status").textContent="Votre photo est enregistrée sur cet appareil. Vous pouvez maintenant vous connecter.";
   });
   function activateCustomerApp(){
+    const wasAuthenticated=document.body.classList.contains("customer-authenticated");
     document.body.classList.add("customer-authenticated");
+    if(!wasAuthenticated){
+      history.replaceState({matapayBase:true},"",location.href);
+      history.pushState({matapay:true,page:"dashboard",exitGuard:true},"",location.href);
+      lastExitBackPress=0;
+    }
     renderAppIcons();
     document.getElementById("customer-api-register").hidden=true;
     document.getElementById("customer-api-verify").hidden=true;
@@ -2552,7 +2604,7 @@ img{
     document.getElementById("customer-api-login").hidden=true;
     document.getElementById("customer-api-logout").hidden=false;
     const switchButton=document.getElementById("customer-api-switch");if(switchButton)switchButton.hidden=false;
-    navigate("dashboard");
+    navigate("dashboard",false);
   }
   function deactivateCustomerApp(){
     document.body.classList.remove("customer-authenticated");

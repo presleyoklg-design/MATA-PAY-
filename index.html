@@ -2550,6 +2550,12 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   }
   function setGateMode(mode){
     const registering=mode==="register";
+    if(!registering){
+      const generatedPanel=document.getElementById("generated-password-panel");
+      const generatedValue=document.getElementById("generated-password-value");
+      if(generatedPanel)generatedPanel.hidden=true;
+      if(generatedValue)generatedValue.textContent="";
+    }
     document.getElementById("gate-register-fields").hidden=!registering;
     document.getElementById("gate-login-fields").hidden=registering;
     document.getElementById("gate-mode-register").classList.toggle("active",registering);

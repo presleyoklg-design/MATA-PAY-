@@ -2179,19 +2179,25 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const code=verificationCodeField.value.trim();
     const smsMode=verificationMethod.value==="sms";
     if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le code d’activation à 6 chiffres affiché dans MATA-PAY.");
-    await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
-    customerApiStatus.textContent=smsMode
-      ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."
-      :"Compte activé. Vous pouvez maintenant vous connecter.";
+    const session=await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
+    if(!session||typeof session.accessToken!=="string"||!session.expiresAt)throw new Error("Le compte est activé, mais la session automatique n’a pas pu être ouverte. Contactez MATA-PAY.");
+    customerSessionToken=session.accessToken;
+    localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:session.expiresAt}));
+    const profile=await customerApiRequest("/customers/me",{method:"GET"});
+    applyCustomerProfile(profile);
+    customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
+    customerApiLogout.hidden=false;
+    customerApiStatus.textContent="Compte activé. Vous êtes connecté automatiquement ; votre session sera conservée sur cet appareil pendant 30 jours.";
     verificationCodeField.value="";
-    if(!smsMode){
-      document.getElementById("gate-login-email").value=data.email;
-      document.getElementById("gate-login-password").value="";
-      document.getElementById("customer-auth-gate").classList.remove("verification-step");
-      showGatePhotoStep(false);
-      document.getElementById("customer-auth-title").textContent="Compte activé";
-      document.getElementById("customer-auth-subtitle").textContent="Votre compte est activé. Ajoutez maintenant votre photo de profil pour terminer votre inscription.";
-    }
+    document.getElementById("gate-code").value="";
+    document.getElementById("verification-code-panel").hidden=true;
+    document.getElementById("verification-code-value").textContent="";
+    const gate=document.getElementById("customer-auth-gate");
+    gate.classList.remove("verification-step","photo-step");
+    document.getElementById("gate-photo-step").hidden=true;
+    document.getElementById("customer-auth-title").textContent="Compte activé";
+    document.getElementById("customer-auth-subtitle").textContent="Votre compte est activé et votre session est ouverte.";
+    activateCustomerApp();
   }));
   document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
     const data=customerApiFields();
@@ -2220,12 +2226,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     customerApiLogout.hidden=false;
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent="Session ouverte. Vous resterez connecté sur cet appareil jusqu’à la déconnexion ou l’expiration de la session.";
-    if(!hasLocalProfilePhoto()){
-      showGatePhotoStep(true);
-      document.getElementById("customer-auth-title").textContent="Une dernière étape";
-      document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";
-      return;
-    }
     activateCustomerApp();
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
@@ -2661,7 +2661,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       applyCustomerProfile(profile);
       customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
       customerApiLogout.hidden=false;customerApiStatus.textContent="Session restaurée sur cet appareil.";
-      if(!hasLocalProfilePhoto()){showGatePhotoStep(true);document.getElementById("customer-auth-title").textContent="Une dernière étape";document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";return}
       activateCustomerApp();
     }catch(error){
       if(error&&[401,403].includes(error.status)){

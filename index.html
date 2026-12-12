@@ -2577,7 +2577,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("customer-api-code-email").value=document.getElementById("gate-code").value.trim();
     document.getElementById("customer-api-verify").click();
   });
-  document.getElementById("gate-resend").addEventListener("click",()=>{
+  const gateResendButton=document.getElementById("gate-resend");
+  if(gateResendButton)gateResendButton.addEventListener("click",()=>{
     document.getElementById("profile-email").value=document.getElementById("gate-email").value.trim();
     document.getElementById("customer-api-resend").click();
   });

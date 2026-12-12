@@ -858,6 +858,24 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
 }
 .mobile-nav button.active{color:var(--green)!important}
 
+/* Barre de navigation adaptée au mode sombre */
+body.dark-mode .mobile-nav{
+  background:#14221b!important;
+  border-top-color:#2a3b31!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.28)!important;
+}
+body.dark-mode .mobile-nav button{color:#a2b3a8!important}
+body.dark-mode .mobile-nav button [data-icon]{color:#a2b3a8!important}
+body.dark-mode .mobile-nav button.active,
+body.dark-mode .mobile-nav button.active [data-icon]{
+  color:#e3c36f!important;
+}
+body.dark-mode .sidebar{background:linear-gradient(180deg,#0b2118,#102d20 62%,#091b13)!important}
+body.dark-mode .nav-btn{color:#c3d2c8}
+body.dark-mode .nav-btn.active,
+body.dark-mode .nav-btn:hover{color:#f2d27f;background:rgba(255,255,255,.09)}
+body.dark-mode .nav-btn .nav-icon{color:inherit}
+
 
 /* Logo MATA-PAY dans l'en-tête supérieur */
 .topbar{display:flex;align-items:center;gap:14px}

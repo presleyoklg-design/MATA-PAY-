@@ -12,9 +12,9 @@
   "theme_color": "#124B35",
   "icons": [
     {
-      "src": "./matapay-logo.png",
+      "src": "./assets/icons/matapay-client-round.svg",
       "sizes": "any",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]

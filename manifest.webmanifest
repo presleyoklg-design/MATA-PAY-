@@ -12,13 +12,13 @@
   "theme_color": "#124B35",
   "icons": [
     {
-      "src": "./matapay-icon.svg?v=20261212",
+      "src": "./matapay-icon.svg?v=20261216",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./matapay-icon.svg?v=20261212",
+      "src": "./matapay-icon-maskable.svg?v=20261216",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

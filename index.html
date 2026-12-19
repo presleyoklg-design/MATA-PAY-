@@ -2194,17 +2194,19 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       document.getElementById("gate-code").focus();
       return;
     }
-    customerApiProfile.textContent="Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
+    const activationCode=typeof result?.verificationCode==="string"&&/^\\d{6}$/.test(result.verificationCode)?result.verificationCode:"";
+    customerApiProfile.textContent=result?.status==="ACCOUNT_ALREADY_ACTIVE"?"Ce compte est déjà activé : "+data.email: "Demande d’inscription reçue pour "+data.fullName+" · "+(smsMode?data.phone:data.email)+".";
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent=smsMode
-      ?"Un code à 6 chiffres a été envoyé par SMS. Saisissez-le puis confirmez votre numéro."
-      :"Un code à 6 chiffres a été envoyé à votre adresse e-mail. Saisissez-le puis confirmez votre adresse.";
-    if(!smsMode){
+      ?"La vérification par SMS n’est pas encore disponible. Choisissez la vérification par e-mail."
+      :activationCode?"Votre code d’activation MATA-PAY : "+activationCode+". Il expire dans 10 minutes. Saisissez-le pour activer votre compte.":(result?.message||"Aucun nouveau code n’a été généré. Si votre compte est déjà actif, connectez-vous.");
+    if(!smsMode&&activationCode){
       const gate=document.getElementById("customer-auth-gate");
       gate.classList.add("verification-step");
-      document.getElementById("customer-auth-title").textContent="Vérifiez votre adresse e-mail";
-      document.getElementById("customer-auth-subtitle").textContent="Votre inscription est enregistrée. Saisissez le code à 6 chiffres envoyé à "+data.email+".";
-      document.getElementById("gate-code").value="";
+      document.getElementById("customer-auth-title").textContent="Votre code d’activation";
+      document.getElementById("customer-auth-subtitle").textContent="Voici votre code MATA-PAY : "+activationCode+". Il est valable pendant 10 minutes.";
+      document.getElementById("gate-code").value=activationCode;
+      verificationCodeField.value=activationCode;
       document.getElementById("gate-code").focus();
     }
   }));
@@ -2236,8 +2238,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       customerApiStatus.textContent="Si un compte est en attente pour ce numéro, un nouveau code a été demandé. Vérifiez vos SMS.";
     }else{
       if(!data.email)throw new Error("Saisissez l’adresse e-mail utilisée lors de l’inscription.");
-      await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
-      customerApiStatus.textContent="Si un compte est en attente pour cette adresse, un nouveau code a été envoyé. Vérifiez votre boîte e-mail.";
+      const resend=await customerApiRequest("/customers/resend-verification",{method:"POST",body:JSON.stringify({email:data.email})});
+      customerApiStatus.textContent=resend?.message||"Le renvoi du code doit être effectué par MATA-PAY ADMIN.";
     }
   }));
   document.getElementById("customer-api-login").addEventListener("click",()=>withCustomerApiAction(async()=>{
@@ -2701,7 +2703,8 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
 
   async function restoreCustomerSession(){
     let saved=null;try{saved=JSON.parse(localStorage.getItem(CUSTOMER_SESSION_STORAGE_KEY)||"null")}catch{}
-    if(!saved||typeof saved.accessToken!=="string"||!saved.expiresAt||Date.parse(saved.expiresAt)<=Date.now()){try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}return}
+    const hasExpiry=saved&&saved.expiresAt!==null&&saved.expiresAt!==undefined&&saved.expiresAt!=="";const expiryTime=hasExpiry?Date.parse(saved.expiresAt):null;
+    if(!saved||typeof saved.accessToken!=="string"||!saved.accessToken||(hasExpiry&&(!Number.isFinite(expiryTime)||expiryTime<=Date.now()))){try{localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY)}catch{}return}
     customerSessionToken=saved.accessToken;
     try{
       const profile=await customerApiRequest("/customers/me",{method:"GET"});

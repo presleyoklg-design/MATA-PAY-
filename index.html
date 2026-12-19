@@ -1065,7 +1065,7 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
         <button type="button" class="customer-auth-primary" id="gate-photo-continue" disabled>Continuer</button>
         <p class="customer-auth-note">Formats acceptés : JPG, PNG ou WEBP. Taille maximale : 5 Mo. Dans cette version prototype, la photo est enregistrée sur cet appareil uniquement.</p>
       </div>
-      <p class="customer-auth-note">La confirmation de l'adresse e-mail est nécessaire avant la connexion. La création de compte est réservée aux personnes majeures.</p>
+      <p class="customer-auth-note">Un code à 6 chiffres est généré dans MATA-PAY après l'inscription. Il est valable 10 minutes. La photo de profil est facultative. La création de compte est réservée aux personnes majeures.</p>
     </div>
     <div class="customer-auth-verification">
       <label for="gate-code">Code reçu par e-mail</label>
@@ -1081,8 +1081,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
       <button class="customer-auth-primary" type="button" id="gate-login">Se connecter</button>
     </div>
     <p class="customer-auth-status" id="gate-status" role="status" aria-live="polite">Vos informations restent privées. Connectez-vous pour accéder aux services.</p>
-    <button class="customer-demo-entry" type="button" id="gate-demo">Explorer MATA-PAY en mode démo</button>
-    <p class="customer-demo-note">Accès immédiat, sans inscription. Toutes les opérations sont fictives et restent sur cet appareil.</p>
   </div>
 </section>
 
@@ -1092,7 +1090,6 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
     <div class="brand">
       MATA-PAY
       <small>ÉPARGNE & MICROFINANCE</small>
-      <small class="demo-mode-label">MODE DÉMO · OPÉRATIONS SIMULÉES</small>
     </div>
 
     <div class="menu-label">MENU PRINCIPAL</div>
@@ -2295,18 +2292,23 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     const code=verificationCodeField.value.trim();
     const smsMode=verificationMethod.value==="sms";
     if(!(smsMode?data.phone:data.email)||!/^\d{6}$/.test(code))throw new Error("Saisissez le numéro ou l’e-mail utilisé et le code à 6 chiffres reçu.");
-    await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
-    customerApiStatus.textContent=smsMode
-      ?"Numéro confirmé. Votre compte est activé ; vous pouvez maintenant vous connecter."
-      :"Adresse e-mail confirmée. Votre compte est activé ; vous pouvez maintenant vous connecter.";
-    verificationCodeField.value="";
+    const verification=await customerApiRequest(smsMode?"/customers/verify-phone":"/customers/verify-email",{method:"POST",body:JSON.stringify(smsMode?{phone:data.phone,code}:{email:data.email,code})});
     if(!smsMode){
-      document.getElementById("gate-login-email").value=data.email;
-      document.getElementById("gate-login-password").value="";
+      if(!verification||verification.status!=="VERIFIED"||typeof verification.accessToken!=="string"||!verification.accessToken)throw new Error("Le compte a été vérifié, mais la session automatique n’a pas pu être ouverte. Connectez-vous pour continuer.");
+      customerSessionToken=verification.accessToken;
+      localStorage.setItem(CUSTOMER_SESSION_STORAGE_KEY,JSON.stringify({accessToken:customerSessionToken,expiresAt:verification.expiresAt??null}));
+      const profile=await customerApiRequest("/customers/me",{method:"GET"});
+      applyCustomerProfile(profile);
+      customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
+      customerApiLogout.hidden=false;
+      await refreshCustomerSavingsAccounts();
+      customerApiStatus.textContent="Compte activé. Votre session est ouverte automatiquement et enregistrée sur cet appareil.";
+      verificationCodeField.value="";
+      document.getElementById("gate-code").value="";
       document.getElementById("customer-auth-gate").classList.remove("verification-step");
-      showGatePhotoStep(false);
-      document.getElementById("customer-auth-title").textContent="Adresse e-mail confirmée";
-      document.getElementById("customer-auth-subtitle").textContent="Votre adresse est confirmée. Ajoutez maintenant votre photo de profil pour terminer votre inscription.";
+      activateCustomerApp();
+    }else{
+      customerApiStatus.textContent="La vérification par SMS n’est pas encore disponible. Choisissez la vérification par e-mail.";
     }
   }));
   document.getElementById("customer-api-resend").addEventListener("click",()=>withCustomerApiAction(async()=>{
@@ -2337,12 +2339,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     await refreshCustomerSavingsAccounts();
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent="Session ouverte. Vous resterez connecté sur cet appareil jusqu’à la déconnexion ou l’expiration de la session.";
-    if(!hasLocalProfilePhoto()){
-      showGatePhotoStep(true);
-      document.getElementById("customer-auth-title").textContent="Une dernière étape";
-      document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";
-      return;
-    }
     activateCustomerApp();
   }));
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
@@ -2622,16 +2618,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     document.getElementById("customer-auth-subtitle").textContent="Votre inscription est terminée. Connectez-vous pour accéder à MATA-PAY.";
     document.getElementById("gate-status").textContent="Votre photo est enregistrée sur cet appareil. Vous pouvez maintenant vous connecter.";
   });
-  function activateDemoApp(){
-    document.body.classList.add("customer-authenticated","demo-mode-active");
-    renderAppIcons();
-    const apiCard=document.getElementById("customer-account-api-card");
-    if(apiCard)apiCard.hidden=true;
-    const status=document.getElementById("gate-status");
-    if(status)status.textContent="Mode démo actif : vous explorez les fonctionnalités avec des données fictives. Aucune opération réelle n'est effectuée.";
-    navigate("dashboard");
-  }
-  document.getElementById("gate-demo").addEventListener("click",activateDemoApp);
   function activateCustomerApp(){
     document.body.classList.add("customer-authenticated");
     renderAppIcons();
@@ -2794,7 +2780,6 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
       customerApiLogout.hidden=false;customerApiStatus.textContent="Session restaurée sur cet appareil.";
       await refreshCustomerSavingsAccounts();
-      if(!hasLocalProfilePhoto()){showGatePhotoStep(true);document.getElementById("customer-auth-title").textContent="Une dernière étape";document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";return}
       activateCustomerApp();
     }catch(error){
       if(error&&[401,403].includes(error.status)){

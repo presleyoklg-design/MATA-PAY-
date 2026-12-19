@@ -749,6 +749,11 @@ button:focus-visible{outline:3px solid rgba(217,173,69,.55);outline-offset:3px}
 }
 
   
+/* Comptes d'épargne reliés au dossier client central */
+.customer-savings-accounts-list{display:grid;gap:10px;margin:14px 0}
+.customer-savings-account-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--green-light);color:var(--text);font-size:13px}
+.customer-savings-account-row strong{color:var(--green)}
+#customer-savings-open-status{margin-top:10px;line-height:1.6}
 /* Sélecteur de comptes d'épargne */
 .savings-product-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 10px}
 .savings-product-tab{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:16px 14px;border:1px solid var(--border);border-radius:15px;background:#fff;color:var(--green);text-align:left;box-shadow:var(--shadow);transition:all .18s}
@@ -1184,6 +1189,14 @@ body.dark-mode .receipt{background:#14221b;color:#e5eee8}
           <button type="button" class="savings-product-tab" data-savings-product="Compte Mobikisi" aria-pressed="false"><span class="savings-tab-icon">▤</span><strong>Mobikisi</strong><small>Contribution quotidienne</small></button>
         </section>
         <p class="savings-selected-caption" id="savings-selected-caption">Compte sélectionné : Épargne simple</p>
+        <section class="card" id="customer-savings-accounts-card" aria-labelledby="customer-savings-accounts-title">
+          <h3 class="section-title" id="customer-savings-accounts-title">Mes comptes MATA-PAY</h3>
+          <p class="stat-note">Les comptes ouverts ici sont enregistrés dans votre dossier client et consultables par les agents autorisés dans MATA-PAY ADMIN.</p>
+          <p id="customer-savings-accounts-status" class="stat-note" role="status" aria-live="polite">Connectez-vous à votre compte client pour consulter vos comptes.</p>
+          <div id="customer-savings-accounts-list" class="customer-savings-accounts-list"></div>
+          <button class="btn" type="button" id="customer-savings-open-account">Ouvrir le compte sélectionné</button>
+          <p id="customer-savings-open-status" class="stat-note" role="status" aria-live="polite"></p>
+        </section>
         <div class="card" id="savings-operation-card">
           <h3 class="section-title">Enregistrer une opération d’épargne</h3>
           <input type="hidden" id="deposit-product" value="Épargne Simple">
@@ -2073,6 +2086,73 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     }
     return payload;
   }
+  const customerSavingsProductTypes={"Épargne Simple":"SIMPLE","Épargne Bloquée":"BLOCKED","Compte Mobikisi":"MOBIKISI"};
+  const customerSavingsProductLabels={SIMPLE:"Épargne simple",BLOCKED:"Épargne bloquée",MOBIKISI:"Compte Mobikisi"};
+  const customerSavingsAccountsStatus=document.getElementById("customer-savings-accounts-status");
+  const customerSavingsAccountsList=document.getElementById("customer-savings-accounts-list");
+  const customerSavingsOpenButton=document.getElementById("customer-savings-open-account");
+  const customerSavingsOpenStatus=document.getElementById("customer-savings-open-status");
+  async function refreshCustomerSavingsAccounts(){
+    if(!customerSessionToken){
+      customerSavingsAccountsStatus.textContent="Connectez-vous à votre compte client pour consulter vos comptes.";
+      customerSavingsAccountsList.replaceChildren();
+      customerSavingsOpenButton.disabled=true;
+      return [];
+    }
+    customerSavingsOpenButton.disabled=false;
+    customerSavingsAccountsStatus.textContent="Chargement de vos comptes…";
+    customerSavingsAccountsList.replaceChildren();
+    try{
+      const accounts=await customerApiRequest("/customers/me/savings-accounts",{method:"GET"});
+      const safeAccounts=Array.isArray(accounts)?accounts:[];
+      customerSavingsAccountsStatus.textContent=safeAccounts.length
+        ? safeAccounts.length+" compte(s) enregistré(s) dans votre dossier client."
+        : "Aucun compte d’épargne n’est encore ouvert.";
+      safeAccounts.forEach(account=>{
+        const row=document.createElement("div");
+        row.className="customer-savings-account-row";
+        const identity=document.createElement("div");
+        const name=document.createElement("strong");
+        name.textContent=customerSavingsProductLabels[account.productType]||"Compte d’épargne";
+        const number=document.createElement("div");
+        number.textContent=account.accountNumber||"Numéro en attente";
+        identity.append(name,number);
+        const state=document.createElement("div");
+        state.textContent=(account.status||"").replace(/_/g," ")+" · "+(account.currency||"XAF");
+        row.append(identity,state);
+        customerSavingsAccountsList.appendChild(row);
+      });
+      return safeAccounts;
+    }catch(error){
+      customerSavingsAccountsStatus.textContent=error instanceof Error?error.message:"Impossible de charger vos comptes.";
+      return [];
+    }
+  }
+  customerSavingsOpenButton.addEventListener("click",async()=>{
+    if(!customerSessionToken){
+      customerSavingsOpenStatus.textContent="Connectez-vous d’abord à votre compte client.";
+      return;
+    }
+    const selectedProduct=document.getElementById("deposit-product").value;
+    const productType=customerSavingsProductTypes[selectedProduct];
+    if(!productType){
+      customerSavingsOpenStatus.textContent="Sélectionnez une formule d’épargne valide.";
+      return;
+    }
+    customerSavingsOpenButton.disabled=true;
+    customerSavingsOpenStatus.textContent="Ouverture du compte en cours…";
+    try{
+      const account=await customerApiRequest("/customers/me/savings-accounts",{
+        method:"POST",body:JSON.stringify({productType})
+      });
+      customerSavingsOpenStatus.textContent="Compte ouvert et ajouté à votre dossier : "+(account.accountNumber||"numéro en cours d’attribution")+".";
+      await refreshCustomerSavingsAccounts();
+    }catch(error){
+      customerSavingsOpenStatus.textContent=error instanceof Error?error.message:"L’ouverture du compte a échoué.";
+    }finally{
+      customerSavingsOpenButton.disabled=!customerSessionToken;
+    }
+  });
   function customerApiFields(){
     const phoneRaw=document.getElementById("profile-phone").value.trim();
     let phone=phoneRaw.replace(/[\s().-]/g,"");
@@ -2254,6 +2334,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
     applyCustomerProfile(profile);
     customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"") +" · "+profile.status;
     customerApiLogout.hidden=false;
+    await refreshCustomerSavingsAccounts();
     document.getElementById("customer-api-password").value="";
     customerApiStatus.textContent="Session ouverte. Vous resterez connecté sur cet appareil jusqu’à la déconnexion ou l’expiration de la session.";
     if(!hasLocalProfilePhoto()){
@@ -2267,6 +2348,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
   customerApiLogout.addEventListener("click",()=>withCustomerApiAction(async()=>{
     await customerApiRequest("/customers/logout",{method:"POST"});
     customerSessionToken=null;localStorage.removeItem(CUSTOMER_SESSION_STORAGE_KEY);customerApiProfile.textContent="Aucun compte client connecté.";customerApiLogout.hidden=true;
+    await refreshCustomerSavingsAccounts();
     customerApiStatus.textContent="Session fermée.";deactivateCustomerApp();
   }));
 
@@ -2711,6 +2793,7 @@ h1{color:#124b35;margin:0 0 6px}.subtitle{color:#7c8980;font-size:13px}.amount{f
       applyCustomerProfile(profile);
       customerApiProfile.textContent="Connecté : "+profile.fullName+" · "+(profile.email||profile.phone||"")+" · "+profile.status;
       customerApiLogout.hidden=false;customerApiStatus.textContent="Session restaurée sur cet appareil.";
+      await refreshCustomerSavingsAccounts();
       if(!hasLocalProfilePhoto()){showGatePhotoStep(true);document.getElementById("customer-auth-title").textContent="Une dernière étape";document.getElementById("customer-auth-subtitle").textContent="Ajoutez votre photo de profil avant d’accéder à votre espace MATA-PAY.";return}
       activateCustomerApp();
     }catch(error){
